@@ -1,0 +1,36 @@
+diff -Naur a/foundation/multimodalinput/input/libudev/src/udev_device.cpp b/foundation/multimodalinput/input/libudev/src/udev_device.cpp
+--- a/foundation/multimodalinput/input/libudev/src/udev_device.cpp	2025-11-13 15:20:30.000000000 +0800
++++ b/foundation/multimodalinput/input/libudev/src/udev_device.cpp	2025-11-13 19:54:44.000000000 +0800
+@@ -497,6 +497,15 @@
+             isMouse = true;
+         }
+ 
++        if (GetProperty("NAME").find("TouchScreen") != std::string::npos){
++            MMI_HILOGE("Name %s", GetProperty("NAME").c_str());
++            isTouchscreen = true;
++            isMouse = false;
++            isTouchpad = false;
++            isJoystick = false;
++            isTablet = false;
++        }
++
+         UpdateProByStatus(isMouse, isTouchpad, isTouchscreen, isJoystick, isTablet);
+ 
+         return isTablet || isMouse || isTouchpad || isTouchscreen || isJoystick || CheckPointingStick(prop);
+diff -Naur a/foundation/multimodalinput/input/service/window_manager/src/input_windows_manager.cpp b/foundation/multimodalinput/input/service/window_manager/src/input_windows_manager.cpp
+--- a/foundation/multimodalinput/input/service/window_manager/src/input_windows_manager.cpp	2025-11-13 15:20:30.000000000 +0800
++++ b/foundation/multimodalinput/input/service/window_manager/src/input_windows_manager.cpp	2025-11-13 19:54:44.000000000 +0800
+@@ -2341,6 +2341,13 @@
+         std::vector<Rect> windowHotAreas;
+         int32_t windowId = windowInfo.id;
+         Rect windowArea = windowInfo.area;
++
++        if (windowInfo.transform.empty() || windowInfo.pointerChangeAreas.empty())
++        {
++            MMI_HILOGW("UpdatePointerChangeAreas transform or pointerChangeAreas is empty, windowId:%{public}d", windowId);
++            continue;
++        }
++
+         windowArea.width = windowInfo.transform[SCALE_X] != 0 ? windowInfo.area.width / windowInfo.transform[SCALE_X]
+             : windowInfo.area.width;
+         windowArea.height = windowInfo.transform[SCALE_Y] != 0 ?  windowInfo.area.height / windowInfo.transform[SCALE_Y]

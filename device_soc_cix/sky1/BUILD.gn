@@ -1,0 +1,70 @@
+#
+#  Copyright 2024 Cix Technology Group Co., Ltd.
+#
+#  Licensed under the Apache License, Version 2.0 (the "License");
+#  you may not use this file except in compliance with the License.
+#  You may obtain a copy of the License at
+#
+#       http://www.apache.org/licenses/LICENSE-2.0
+#
+#  Unless required by applicable law or agreed to in writing, software
+#  distributed under the License is distributed on an "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#  See the License for the specific language governing permissions and
+#  limitations under the License.
+#
+
+import("//build/ohos.gni")
+
+declare_args() {
+    enable_prebuild = true
+}
+print("sky1_soc_group in")
+
+
+group("kernel_modules"){
+    deps = [
+        "gpu_kernel_build:gpu_kernel",
+        "vpu_driver_build:build_vpu_driver",
+        "npu_driver_build:build_npu_driver",
+        "wlan_driver_build:build_wlan_driver",
+    ]
+}
+
+group("sky1_soc_group") {
+    deps = [
+        "kernel:build_kernel",
+        "display:display_buffer_model",
+        "display:display_composer_model",
+    ]
+    if(enable_prebuild){
+        deps += [
+            "prebuild:cix_prebuild",
+        ]
+    }
+
+    gpu_ddk_path = "//component/cix_private/gpu"
+    check_file_script = "//build/ohos/file_exists.py"
+    ddk_exist = exec_script(check_file_script,
+        ["--filename",rebase_path("$gpu_ddk_path/BUILD.gn")], "string")
+    if (ddk_exist == "True") {
+        print("Warning: Folder $gpu_ddk_path exist")
+        deps += [ "$gpu_ddk_path:gpu_ddk_group" ]
+    } else {
+        print("Warning: Folder $gpu_ddk_path does not exist")
+        deps += [
+            "prebuild:mali_csffw",
+            "prebuild:mali-cix",
+            "prebuild:mali_vulkan",
+        ]
+    }
+
+    cix_omx_path = "//component/cix_private/cix_omx"
+    omx_exist = exec_script(check_file_script,
+        ["--filename",rebase_path("$cix_omx_path/BUILD.gn")], "string")
+    if (omx_exist == "True") {
+        deps += [ "$cix_omx_path:lib_omx" ]
+    } else {
+        deps += [ "prebuild/cix_omx:omx_prebuild" ]
+    }
+}

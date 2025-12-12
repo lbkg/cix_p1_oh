@@ -1,0 +1,23 @@
+diff -Naur a/foundation/communication/dsoftbus/components/nstackx/nstackx_ctrl/core/coap_discover/coap_discover.c b/foundation/communication/dsoftbus/components/nstackx/nstackx_ctrl/core/coap_discover/coap_discover.c
+--- a/foundation/communication/dsoftbus/components/nstackx/nstackx_ctrl/core/coap_discover/coap_discover.c	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/dsoftbus/components/nstackx/nstackx_ctrl/core/coap_discover/coap_discover.c	2025-11-13 19:54:04.000000000 +0800
+@@ -178,7 +178,7 @@
+     }
+ 
+     dst.size = (uint32_t)res;
+-    dst.addr.sin.sin_port = htons(COAP_DEFAULT_PORT);
++    dst.addr.sin.sin_port = htons(COAP_SRV_DEFAULT_PORT_NUM);
+     coapServerParameter.proto = COAP_PROTO_UDP;
+     coapServerParameter.dst = &dst;
+     session = CoapGetSession(ctx->ctx, GetLocalIfaceIpStr(ctx->iface), COAP_SRV_DEFAULT_PORT, &coapServerParameter);
+diff -Naur a/foundation/communication/dsoftbus/components/nstackx/nstackx_ctrl/include/coap_discover/coap_app.h b/foundation/communication/dsoftbus/components/nstackx/nstackx_ctrl/include/coap_discover/coap_app.h
+--- a/foundation/communication/dsoftbus/components/nstackx/nstackx_ctrl/include/coap_discover/coap_app.h	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/dsoftbus/components/nstackx/nstackx_ctrl/include/coap_discover/coap_app.h	2025-11-13 19:54:04.000000000 +0800
+@@ -26,6 +26,7 @@
+ #endif
+ 
+ #define COAP_SRV_DEFAULT_PORT "5684"
++#define COAP_SRV_DEFAULT_PORT_NUM 5684
+ #define COAP_SRV_DEFAULT_ADDR "0.0.0.0"
+ 
+ #define MAX_COAP_SOCKET_NUM 64

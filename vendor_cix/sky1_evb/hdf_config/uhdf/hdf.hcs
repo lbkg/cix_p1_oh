@@ -1,0 +1,8 @@
+
+#include "device_info.hcs"
+#include "usb_pnp_device.hcs"
+#include "usb_ecm_acm.hcs"
+#include "media_codec/media_codec_capabilities.hcs"
+root {
+    module = "default";
+}

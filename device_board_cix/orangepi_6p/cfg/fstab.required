@@ -1,0 +1,4 @@
+# fstab file.
+#<src>                                                  <mnt_point> <type>    <mnt_flags and options>                              <fs_mgr_flags>
+/dev/block/by-name/system               /usr       ext4     ro,barrier=1  wait,required
+/dev/block/by-name/vendor              /vendor        ext4     ro,barrier=1  wait,required

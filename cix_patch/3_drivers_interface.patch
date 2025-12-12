@@ -1,0 +1,89 @@
+diff -Naur a/drivers/interface/display/composer/v1_0/hdi_impl/display_composer_hdi_impl.h b/drivers/interface/display/composer/v1_0/hdi_impl/display_composer_hdi_impl.h
+--- a/drivers/interface/display/composer/v1_0/hdi_impl/display_composer_hdi_impl.h	2025-11-13 15:20:03.000000000 +0800
++++ b/drivers/interface/display/composer/v1_0/hdi_impl/display_composer_hdi_impl.h	2025-11-13 19:53:30.000000000 +0800
+@@ -73,9 +73,7 @@
+         : hdi_(hdi),
+         req_(req),
+         hotPlugCb_(nullptr),
+-        vBlankCb_(nullptr),
+         hotPlugCbData_(nullptr),
+-        vBlankCbData_(nullptr),
+         recipient_(nullptr) {
+             vsyncEnableCount_.clear();
+         }
+@@ -236,8 +234,8 @@
+ 
+     virtual int32_t RegDisplayVBlankCallback(uint32_t devId, VBlankCallback cb, void *data) override
+     {
+-        vBlankCb_ = cb;
+-        vBlankCbData_ = data;
++        mVBlankCbs.emplace(devId, cb);
++        mVBlankCbDatas.emplace(devId, data);
+         COMPOSER_CHECK_NULLPTR_RETURN(hdi_);
+         return ToDispErrCode(hdi_->RegDisplayVBlankCallback(devId, this));
+     }
+@@ -502,14 +500,16 @@
+     {
+         DISPLAY_TRACE;
+ 
+-        int32_t ret = HDF_SUCCESS;
+-        if (vBlankCb_ != nullptr) {
+-            vBlankCb_(sequence, ns, vBlankCbData_);
+-        } else {
+-            HDF_LOGE("error: vblank callback fn is nullptr");
+-            ret = HDF_FAILURE;
++        int32_t ret = HDF_FAILURE;
++        auto iter = mVBlankCbs.find(sequence);
++        auto iter2 = mVBlankCbDatas.find(sequence);
++        if (iter != mVBlankCbs.end() && iter2 != mVBlankCbDatas.end())
++        {
++            if(iter->second != nullptr) {
++                iter->second(0, ns, iter2->second);
++                ret = HDF_SUCCESS;
++            }
+         }
+-
+         return ret;
+     }
+ 
+@@ -571,11 +571,11 @@
+     sptr<CompHdi> hdi_;
+     std::shared_ptr<CmdReq> req_;
+     HotPlugCallback hotPlugCb_;
+-    VBlankCallback vBlankCb_;
+     void *hotPlugCbData_;
+-    void *vBlankCbData_;
+     sptr<IRemoteObject::DeathRecipient> recipient_;
+     std::unordered_map<uint32_t, uint32_t> vsyncEnableCount_;
++    std::unordered_map<uint32_t, void*> mVBlankCbDatas;
++    std::unordered_map<uint32_t, VBlankCallback> mVBlankCbs;
+ };
+ using HdiDisplayComposer = DisplayComposerHdiImpl<IDisplayComposerInterface, IDisplayComposer, HdiDisplayCmdRequester>;
+ } // namespace V1_0
+diff -Naur a/drivers/interface/display/composer/v1_2/display_command/display_cmd_responser.h b/drivers/interface/display/composer/v1_2/display_command/display_cmd_responser.h
+--- a/drivers/interface/display/composer/v1_2/display_command/display_cmd_responser.h	2025-11-13 15:20:03.000000000 +0800
++++ b/drivers/interface/display/composer/v1_2/display_command/display_cmd_responser.h	2025-11-13 19:53:30.000000000 +0800
+@@ -104,12 +104,12 @@
+         int32_t ret = HDF_SUCCESS;
+         uint32_t vectSize = 0;
+ 
+-        HdifdParcelable fdParcel(commitInfo.fence);
++        // HdifdParcelable fdParcel(commitInfo.fence);
+         DISPLAY_CHK_CONDITION(ret, HDF_SUCCESS,
+             CmdUtils::StartSection(REPLY_CMD_COMMIT_AND_GET_RELEASE_FENCE, replyPacker_),
+             HDF_LOGE("%{public}s, StartSection error", __func__));
+ 
+-        DISPLAY_CHK_CONDITION(ret, HDF_SUCCESS, CmdUtils::FileDescriptorPack(fdParcel.GetFd(), replyPacker_, outFds),
++        DISPLAY_CHK_CONDITION(ret, HDF_SUCCESS, CmdUtils::FileDescriptorPack(commitInfo.fence, replyPacker_, outFds),
+             HDF_LOGE("%{public}s, FileDescriptorPack error", __func__));
+ 
+         DISPLAY_CHECK(replyPacker_.WriteInt32(commitInfo.skipRet) == false,
+@@ -145,7 +145,7 @@
+         replyCommandCnt_++;
+ 
+ #ifndef DISPLAY_COMMUNITY
+-        fdParcel.Move();
++        // fdParcel.Move();
+ #endif // DISPLAY_COMMUNITY
+ 
+         if (ret != HDF_SUCCESS) {

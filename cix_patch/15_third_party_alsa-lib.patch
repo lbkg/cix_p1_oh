@@ -1,0 +1,11 @@
+diff -Naur a/third_party/alsa-lib/BUILD.gn b/third_party/alsa-lib/BUILD.gn
+--- a/third_party/alsa-lib/BUILD.gn	2025-11-13 15:21:07.000000000 +0800
++++ b/third_party/alsa-lib/BUILD.gn	2025-11-13 19:57:22.000000000 +0800
+@@ -189,6 +189,7 @@
+   ]
+   public_configs = [ ":alsa_lib_header" ]
+   output_extension = "so"
++  relative_install_dir = "chipsetsdk"
+   install_images = [ chipset_base_dir ]
+   install_enable = true
+   part_name = "alsa-lib"

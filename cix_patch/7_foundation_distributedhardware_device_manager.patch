@@ -1,0 +1,12 @@
+diff -Naur a/foundation/distributedhardware/device_manager/services/service/src/device_manager_service.cpp b/foundation/distributedhardware/device_manager/services/service/src/device_manager_service.cpp
+--- a/foundation/distributedhardware/device_manager/services/service/src/device_manager_service.cpp	2025-11-13 15:20:17.000000000 +0800
++++ b/foundation/distributedhardware/device_manager/services/service/src/device_manager_service.cpp	2025-11-13 19:54:15.000000000 +0800
+@@ -52,7 +52,7 @@
+ constexpr const char* LIB_IMPL_NAME = "libdevicemanagerserviceimpl.z.so";
+ using namespace OHOS::EventFwk;
+ #else
+-constexpr const char* LIB_IMPL_NAME = "libdevicemanagerserviceimpl.so";
++constexpr const char* LIB_IMPL_NAME = "libdevicemanagerserviceimpl.z.so";
+ #endif
+ constexpr const char* LIB_DM_ADAPTER_NAME = "libdevicemanageradapter.z.so";
+ 

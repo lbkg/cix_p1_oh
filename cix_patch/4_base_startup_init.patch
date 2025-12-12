@@ -1,0 +1,32 @@
+diff -Naur a/base/startup/init/services/init/standard/init_firststage.c b/base/startup/init/services/init/standard/init_firststage.c
+--- a/base/startup/init/services/init/standard/init_firststage.c	2025-11-13 15:19:37.000000000 +0800
++++ b/base/startup/init/services/init/standard/init_firststage.c	2025-11-13 19:52:05.000000000 +0800
+@@ -89,6 +89,15 @@
+         return -1;
+     }
+     RetriggerUevent(ueventSockFd, requiredDevices, num);
++
++    struct stat sourceInfo = {0};
++    while ((stat(requiredDevices[0], &sourceInfo) < 0) && (errno == ENOENT))
++    {
++        INIT_LOGE("not found %s try again", requiredDevices[0]);
++        usleep(50 * 1000);
++        RetriggerUevent(ueventSockFd, requiredDevices, num);
++    }
++
+     close(ueventSockFd);
+     return 0;
+ }
+diff -Naur a/base/startup/init/services/modules/seccomp/seccomp_policy/app.seccomp.policy b/base/startup/init/services/modules/seccomp/seccomp_policy/app.seccomp.policy
+--- a/base/startup/init/services/modules/seccomp/seccomp_policy/app.seccomp.policy	2025-11-13 15:19:37.000000000 +0800
++++ b/base/startup/init/services/modules/seccomp/seccomp_policy/app.seccomp.policy	2025-11-13 19:52:05.000000000 +0800
+@@ -257,6 +257,9 @@
+ faccessat2;all
+ process_madvise;all
+ set_robust_list;all
++io_uring_setup;all
++io_uring_enter;all
++io_uring_register;all
+ fork;arm
+ open;arm
+ creat;arm

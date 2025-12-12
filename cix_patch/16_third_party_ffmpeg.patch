@@ -1,0 +1,30 @@
+diff -Naur a/third_party/ffmpeg/BUILD.gn b/third_party/ffmpeg/BUILD.gn
+--- a/third_party/ffmpeg/BUILD.gn	2025-11-13 15:21:11.000000000 +0800
++++ b/third_party/ffmpeg/BUILD.gn	2025-11-13 19:57:37.000000000 +0800
+@@ -1051,6 +1051,12 @@
+     # "//third_party/ffmpeg/libavcodec/yop.c",
+     # "//third_party/ffmpeg/libavcodec/yuv4dec.c",
+     # "//third_party/ffmpeg/libavcodec/yuv4enc.c",
++    "//third_party/ffmpeg/libavcodec/v4l2_m2m_dec.c",
++    "//third_party/ffmpeg/libavcodec/v4l2_m2m_enc.c",
++    "//third_party/ffmpeg/libavcodec/v4l2_m2m.c",
++    "//third_party/ffmpeg/libavcodec/v4l2_context.c",
++    "//third_party/ffmpeg/libavcodec/v4l2_buffers.c",
++    "//third_party/ffmpeg/libavcodec/v4l2_fmt.c",
+     "//third_party/ffmpeg/libavfilter/allfilters.c",
+     "//third_party/ffmpeg/libavfilter/audio.c",
+     "//third_party/ffmpeg/libavfilter/avfilter.c",
+diff -Naur a/third_party/ffmpeg/ohos_config.sh b/third_party/ffmpeg/ohos_config.sh
+--- a/third_party/ffmpeg/ohos_config.sh	2025-11-13 15:21:11.000000000 +0800
++++ b/third_party/ffmpeg/ohos_config.sh	2025-11-13 19:57:39.000000000 +0800
+@@ -54,8 +54,8 @@
+     --enable-muxer=mp4,h264,ipod,amr,mpegts,mp3,wav,flac,av3a
+     --enable-parser=h263,h264,mpeg4video,vp8,vp9,mpegvideo
+     --enable-parser=mpegaudio,aac,aac_latm,av3a,amr,opus
+-    --enable-decoder=h263,h264,mpeg2video,mpeg4,vp8,vp9
+-    --enable-decoder=mp2,mp3,mp3float,aac,aac_latm,ape,flac,vorbis,opus,amrnb,amrwb
++    --enable-decoder=h263,h264,mpeg2video,mpeg4,vp8,vp9,h264_v4l2m2m
++    --enable-decoder=p2,mp3,mp3float,aac,aac_latm,ape,flac,vorbis,opus,amrnb,amrwb
+     --enable-decoder=png,bmp
+     --enable-encoder=aac,aac_latm,opus,flac
+     --enable-encoder=mpeg4,h263

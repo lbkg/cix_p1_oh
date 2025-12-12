@@ -1,0 +1,460 @@
+diff -Naur a/foundation/multimedia/av_codec/services/engine/codec/video/fcodec/fcodec.cpp b/foundation/multimedia/av_codec/services/engine/codec/video/fcodec/fcodec.cpp
+--- a/foundation/multimedia/av_codec/services/engine/codec/video/fcodec/fcodec.cpp	2025-11-13 15:20:21.000000000 +0800
++++ b/foundation/multimedia/av_codec/services/engine/codec/video/fcodec/fcodec.cpp	2025-11-13 19:54:27.000000000 +0800
+@@ -62,8 +62,9 @@
+     const std::string_view mimeType;
+     const char *ffmpegCodec;
+     const bool isEncoder;
++    const bool isHardware;
+ } SUPPORT_VCODEC[] = {
+-    {AVCodecCodecName::VIDEO_DECODER_AVC_NAME, CodecMimeType::VIDEO_AVC, "h264", false},
++    {AVCodecCodecName::VIDEO_DECODER_AVC_NAME, CodecMimeType::VIDEO_AVC, "h264_v4l2m2m", false, true},
+ };
+ constexpr uint32_t SUPPORT_VCODEC_NUM = sizeof(SUPPORT_VCODEC) / sizeof(SUPPORT_VCODEC[0]);
+ } // namespace
+@@ -121,8 +122,86 @@
+ }
+ #endif // BUILD_ENG_VERSION
+ 
++#define AV_LOG_QUIET    -8
++
++/**
++ * Something went really wrong and we will crash now.
++ */
++#define AV_LOG_PANIC     0
++
++/**
++ * Something went wrong and recovery is not possible.
++ * For example, no header was found for a format which depends
++ * on headers or an illegal combination of parameters is used.
++ */
++#define AV_LOG_FATAL     8
++
++/**
++ * Something went wrong and cannot losslessly be recovered.
++ * However, not all future data is affected.
++ */
++#define AV_LOG_ERROR    16
++
++/**
++ * Something somehow does not look correct. This may or may not
++ * lead to problems. An example would be the use of '-vstrict -2'.
++ */
++#define AV_LOG_WARNING  24
++
++/**
++ * Standard information.
++ */
++#define AV_LOG_INFO     32
++
++/**
++ * Detailed information.
++ */
++#define AV_LOG_VERBOSE  40
++
++/**
++ * Stuff which is only useful for libav* developers.
++ */
++#define AV_LOG_DEBUG    48
++
++/**
++ * Extremely verbose debugging, useful for libav* development.
++ */
++#define AV_LOG_TRACE    56
++
++#define AV_LOG_MAX_OFFSET (AV_LOG_TRACE - AV_LOG_QUIET)
++
++void FfmpegLogPrintWithLevel(void* avcl, int level, const char* fmt, va_list vl)
++{
++    (void)avcl;
++    char buf[500] = {0}; // 500
++    int ret = vsnprintf_s(buf, sizeof(buf), sizeof(buf), fmt, vl);
++    if (ret < 0) {
++        return;
++    }
++    switch (level) {
++        case AV_LOG_WARNING:
++            AVCODEC_LOGW("[FFmpeg Log %d WARN] %s", level, buf);
++            break;
++        case AV_LOG_ERROR:
++            AVCODEC_LOGE("[FFmpeg Log %d ERROR] %s ", level, buf);
++            break;
++        case AV_LOG_FATAL:
++            AVCODEC_LOGF("[FFmpeg Log %d FATAL] %s ", level, buf);
++            break;
++        case AV_LOG_INFO:
++            AVCODEC_LOGI("[FFmpeg Log %d INFO] %s ", level, buf);
++            break;
++        case AV_LOG_DEBUG:
++            AVCODEC_LOGD("[FFmpeg Log %d DEBUG] %s", level, buf);
++            break;
++        default:
++            break;
++    }
++}
++
+ int32_t FCodec::Initialize()
+ {
++    av_log_set_callback(FfmpegLogPrintWithLevel);
+     AVCODEC_SYNC_TRACE;
+     CHECK_AND_RETURN_RET_LOG(!codecName_.empty(), AVCS_ERR_INVALID_VAL, "Init codec failed:  empty name");
+     std::string fcodecName;
+@@ -226,10 +305,10 @@
+     format_.PutIntValue(OHOS::Media::Tag::VIDEO_SLICE_HEIGHT, height_);
+     format_.PutIntValue(OHOS::Media::Tag::VIDEO_PIC_WIDTH, width_);
+     format_.PutIntValue(OHOS::Media::Tag::VIDEO_PIC_HEIGHT, height_);
+-
+     avCodecContext_->width = width_;
+     avCodecContext_->height = height_;
+     avCodecContext_->thread_count = DEFAULT_THREAD_COUNT;
++    avCodecContext_->time_base = (AVRational){1, frameRate_}; 
+     return AVCS_ERR_OK;
+ }
+ 
+@@ -265,7 +344,9 @@
+             double val = 0;
+             CHECK_AND_RETURN_RET_LOG(format.GetDoubleValue(MediaDescriptionKey::MD_KEY_FRAME_RATE, val) && val > 0.0f,
+                                      AVCS_ERR_INVALID_VAL, "Cannot get frame rate!");
+-            format_.PutDoubleValue(MediaDescriptionKey::MD_KEY_FRAME_RATE, val);
++            format.GetDoubleValue(MediaDescriptionKey::MD_KEY_FRAME_RATE, val);
++            frameRate_ = val;
++            format_.PutDoubleValue(MediaDescriptionKey::MD_KEY_FRAME_RATE, frameRate_);
+         } else if (it.first == MediaDescriptionKey::MD_KEY_PIXEL_FORMAT ||
+                    it.first == MediaDescriptionKey::MD_KEY_ROTATION_ANGLE ||
+                    it.first == MediaDescriptionKey::MD_KEY_SCALE_TYPE) {
+@@ -274,7 +355,7 @@
+             AVCODEC_LOGW("Set parameter failed: size:%{public}s, unsupport key", it.first.data());
+         }
+     }
+-    AVCODEC_LOGI("current pixel format %{public}d", static_cast<int32_t>(outputPixelFmt_));
++    AVCODEC_LOGI("current pixel format %{public}d %d ", static_cast<int32_t>(outputPixelFmt_), frameRate_);
+     int32_t ret = ConfigureContext(format);
+ 
+     state_ = State::CONFIGURED;
+@@ -667,10 +748,11 @@
+     CHECK_AND_RETURN_RET_LOG(sInfo_.surface->SetQueueSize(bufferCnt) == OHOS::SurfaceError::SURFACE_ERROR_OK,
+                              AVCS_ERR_NO_MEMORY, "Surface set QueueSize=%{public}d failed", bufferCnt);
+     if (outputPixelFmt_ == VideoPixelFormat::UNKNOWN) {
+-        format_.PutIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, static_cast<int32_t>(VideoPixelFormat::NV12));
++        format_.PutIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, static_cast<int32_t>(VideoPixelFormat::RGBA));
+     }
+     int32_t val32 = 0;
+     format_.GetIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, val32);
++    AVCODEC_LOGI("SetSurfaceCfg %d ", val32);
+     GraphicPixelFormat surfacePixelFmt = TranslateSurfaceFormat(static_cast<VideoPixelFormat>(val32));
+     CHECK_AND_RETURN_RET_LOG(surfacePixelFmt != GraphicPixelFormat::GRAPHIC_PIXEL_FMT_BUTT, AVCS_ERR_UNSUPPORT,
+                              "Failed to allocate output buffer: unsupported surface format");
+@@ -999,11 +1081,22 @@
+ int32_t FCodec::FillFrameBuffer(const std::shared_ptr<FBuffer> &frameBuffer)
+ {
+     VideoPixelFormat targetPixelFmt = outputPixelFmt_;
+-    if (outputPixelFmt_ == VideoPixelFormat::UNKNOWN) {
+-        targetPixelFmt = sInfo_.surface ? VideoPixelFormat::NV12 : ConvertPixelFormatFromFFmpeg(cachedFrame_->format);
++    if (outputPixelFmt_ == VideoPixelFormat::UNKNOWN)
++    {
++        int32_t fmt = sInfo_.surface->GetWindowConfig()->format;
++        AVCODEC_LOGD("get SURFACE_FORMAT %d", fmt);
++        if (SurfaceFormatToVideoPixelFormat(fmt) == VideoPixelFormat::UNKNOWN)
++        {
++            targetPixelFmt = sInfo_.surface ? VideoPixelFormat::RGBA : ConvertPixelFormatFromFFmpeg(cachedFrame_->format);
++        }
++        else
++        {
++            targetPixelFmt = sInfo_.surface ? SurfaceFormatToVideoPixelFormat(fmt) : ConvertPixelFormatFromFFmpeg(cachedFrame_->format);
++        }
+     }
+     AVPixelFormat ffmpegFormat = ConvertPixelFormatToFFmpeg(targetPixelFmt);
+     int32_t ret;
++    AVCODEC_LOGD("target format %d %d", ffmpegFormat, static_cast<AVPixelFormat>(cachedFrame_->format));
+     if (ffmpegFormat == static_cast<AVPixelFormat>(cachedFrame_->format)) {
+         for (int32_t i = 0; i < AV_NUM_DATA_POINTERS && cachedFrame_->linesize[i] > 0; i++) {
+             scaleData_[i] = cachedFrame_->data[i];
+@@ -1032,7 +1125,7 @@
+         ret = WriteBufferData(bufferMemory, scaleData_, scaleLineSize_, format_);
+     }
+     frameBuffer->avBuffer_->pts_ = cachedFrame_->pts;
+-    AVCODEC_LOGD("Fill frame buffer successful");
++    AVCODEC_LOGD("Fill frame buffer successful %ld", frameBuffer->avBuffer_->pts_);
+     return ret;
+ }
+ 
+@@ -1414,12 +1507,15 @@
+ {
+     uint64_t surfaceId = surface->GetUniqueId();
+     wptr<FCodec> wp = this;
+-    GSError err = surface->RegisterReleaseListener([wp, surfaceId](sptr<SurfaceBuffer> &) {
++    GSError err = surface->RegisterReleaseListener([wp, surfaceId](const sptr<SurfaceBuffer> &buffer, const sptr<SyncFence> &fence) {
++        (void)buffer;
+         sptr<FCodec> codec = wp.promote();
+         if (!codec) {
+             AVCODEC_LOGD("decoder is gone");
+             return GSERROR_OK;
+         }
++        fence->Wait(3000);
++        AVCODEC_LOGD("release buffer %d", fence->Get());
+         return codec->BufferReleasedByConsumer(surfaceId);
+     });
+     return err;
+@@ -1475,7 +1571,7 @@
+         capsData.codecName = static_cast<std::string>(SUPPORT_VCODEC[i].codecName);
+         capsData.mimeType = static_cast<std::string>(SUPPORT_VCODEC[i].mimeType);
+         capsData.codecType = SUPPORT_VCODEC[i].isEncoder ? AVCODEC_TYPE_VIDEO_ENCODER : AVCODEC_TYPE_VIDEO_DECODER;
+-        capsData.isVendor = false;
++        capsData.isVendor = SUPPORT_VCODEC[i].isHardware;
+         capsData.maxInstance = VIDEO_INSTANCE_SIZE;
+         capsData.alignment.width = VIDEO_ALIGNMENT_SIZE;
+         capsData.alignment.height = VIDEO_ALIGNMENT_SIZE;
+diff -Naur a/foundation/multimedia/av_codec/services/engine/codec/video/fcodec/fcodec.h b/foundation/multimedia/av_codec/services/engine/codec/video/fcodec/fcodec.h
+--- a/foundation/multimedia/av_codec/services/engine/codec/video/fcodec/fcodec.h	2025-11-13 15:20:21.000000000 +0800
++++ b/foundation/multimedia/av_codec/services/engine/codec/video/fcodec/fcodec.h	2025-11-13 19:54:27.000000000 +0800
+@@ -142,6 +142,7 @@
+     int32_t height_ = 0;
+     int32_t inputBufferSize_ = 0;
+     int32_t outputBufferSize_ = 0;
++    int32_t frameRate_ = 60;
+     // INIT
+     std::shared_ptr<AVCodec> avCodec_ = nullptr;
+     // Config
+diff -Naur a/foundation/multimedia/av_codec/services/engine/codec/video/hcodec/BUILD.gn b/foundation/multimedia/av_codec/services/engine/codec/video/hcodec/BUILD.gn
+--- a/foundation/multimedia/av_codec/services/engine/codec/video/hcodec/BUILD.gn	2025-11-13 15:20:21.000000000 +0800
++++ b/foundation/multimedia/av_codec/services/engine/codec/video/hcodec/BUILD.gn	2025-11-13 19:54:27.000000000 +0800
+@@ -65,6 +65,7 @@
+     "$av_codec_root_dir/../../../drivers/hdf_core/interfaces/inner_api/osal/uhdf",
+     "$av_codec_root_dir/../../../commonlibrary/memory_utils/libdmabufheap/include",
+     "$av_codec_root_dir/interfaces/inner_api/native",
++    "$av_codec_root_dir/services/engine/common/include",
+   ]
+ 
+   if (defined(av_codec_support_video_processing_engine) &&
+@@ -75,6 +76,7 @@
+   deps = [
+     "$av_codec_root_dir/services/engine/base:av_codec_codec_base",
+     "$av_codec_root_dir/services/utils:av_codec_service_utils",
++    "$av_codec_root_dir/services/engine/common:av_codec_engine_common",
+   ]
+ 
+   external_deps = [
+@@ -89,6 +91,7 @@
+     "ipc:ipc_core",
+     "media_foundation:media_foundation",
+     "qos_manager:qos",
++    "ffmpeg:libohosffmpeg",
+   ]
+ 
+   if (build_variant != "user") {
+diff -Naur a/foundation/multimedia/av_codec/services/engine/codec/video/hcodec/hdecoder.cpp b/foundation/multimedia/av_codec/services/engine/codec/video/hcodec/hdecoder.cpp
+--- a/foundation/multimedia/av_codec/services/engine/codec/video/hcodec/hdecoder.cpp	2025-11-13 15:20:21.000000000 +0800
++++ b/foundation/multimedia/av_codec/services/engine/codec/video/hcodec/hdecoder.cpp	2025-11-13 19:54:27.000000000 +0800
+@@ -131,9 +131,28 @@
+     return AVCS_ERR_OK;
+ }
+ 
++GraphicPixelFormat OmxFmt2GraphicFmt(OMX_COLOR_FORMATTYPE portFmt) {
++    GraphicPixelFormat graphicFmt = GRAPHIC_PIXEL_FMT_BUTT;
++    switch (portFmt) {
++        case OMX_COLOR_FormatYUV420SemiPlanar:
++            graphicFmt = GRAPHIC_PIXEL_FMT_YCBCR_420_SP;
++            break;
++        case OMX_COLOR_FormatRawBayer10bit:
++            // graphicFmt = GRAPHIC_PIXEL_FMT_YCBCR_P010;
++            // break;
++        case OMX_COLOR_Format24bitRGB888:
++            graphicFmt = GRAPHIC_PIXEL_FMT_RGBA_8888;
++            break;
++        default: 
++            break;
++    }
++    return graphicFmt;
++}
++
+ bool HDecoder::UpdateConfiguredFmt(OMX_COLOR_FORMATTYPE portFmt)
+ {
+-    auto graphicFmt = static_cast<GraphicPixelFormat>(portFmt);
++    // auto graphicFmt = static_cast<GraphicPixelFormat>(portFmt);
++    auto graphicFmt = OmxFmt2GraphicFmt(portFmt);
+     if (graphicFmt != configuredFmt_.graphicFmt) {
+         optional<PixelFmt> fmt = TypeConverter::GraphicFmtToFmt(graphicFmt);
+         if (!fmt.has_value()) {
+@@ -162,7 +181,7 @@
+         return AVCS_ERR_UNKNOWN;
+     }
+     (void)UpdateConfiguredFmt(def.format.video.eColorFormat);
+-
++    portFmt = def.format.video.eColorFormat;
+     uint32_t w = def.format.video.nFrameWidth;
+     uint32_t h = def.format.video.nFrameHeight;
+ 
+@@ -977,6 +996,13 @@
+     info.omxBuffer->pts = info.avBuffer->pts_;
+     ChangeOwner(info, BufferOwner::OWNED_BY_US);
+     ReplyErrorCode(msg.id, AVCS_ERR_OK);
++    HLOGE("info.omxBuffer->filledLen = %d", info.omxBuffer->filledLen);
++    const sptr<SurfaceBuffer> surfaceBuffer = info.surfaceBuffer;
++    HLOGE("virAddr = %px, width = %d, height = %d, format = %d, size = %d", surfaceBuffer->GetVirAddr(), surfaceBuffer->GetWidth(), surfaceBuffer->GetHeight(), surfaceBuffer->GetFormat(), surfaceBuffer->GetSize());
++    if (portFmt == OMX_COLOR_FormatRawBayer10bit) {
++        Hcodec_ConvertVideoFrame(&scale_, AV_PIX_FMT_P010LE, (uint8_t *)surfaceBuffer->GetVirAddr(), surfaceBuffer->GetWidth(), surfaceBuffer->GetHeight(), scaleData_,
++                          scaleLineSize_);
++    }
+ 
+     if (info.omxBuffer->filledLen != 0) {
+         NotifySurfaceToRenderOutputBuffer(info);
+diff -Naur a/foundation/multimedia/av_codec/services/engine/codec/video/hcodec/hdecoder.h b/foundation/multimedia/av_codec/services/engine/codec/video/hcodec/hdecoder.h
+--- a/foundation/multimedia/av_codec/services/engine/codec/video/hcodec/hdecoder.h	2025-11-13 15:20:21.000000000 +0800
++++ b/foundation/multimedia/av_codec/services/engine/codec/video/hcodec/hdecoder.h	2025-11-13 19:54:27.000000000 +0800
+@@ -17,6 +17,7 @@
+ #define HCODEC_HDECODER_H
+ 
+ #include "hcodec.h"
++#include "codec_utils.h"
+ #ifdef USE_VIDEO_PROCESSING_ENGINE
+ #include "video_refreshrate_prediction.h"
+ #endif
+@@ -124,6 +125,10 @@
+     std::optional<ScalingMode> scaleMode_;
+     double lastFlushRate_ = 0.0;
+     double codecRate_ = 0.0;
++    uint8_t *scaleData_[AV_NUM_DATA_POINTERS] = {nullptr};
++    int32_t scaleLineSize_[AV_NUM_DATA_POINTERS] = {0};
++    std::shared_ptr<Codec::Scale> scale_ = nullptr;
++    OMX_COLOR_FORMATTYPE portFmt;
+ };
+ } // namespace OHOS::MediaAVCodec
+ #endif // HCODEC_HDECODER_H
+diff -Naur a/foundation/multimedia/av_codec/services/engine/common/codec_utils.cpp b/foundation/multimedia/av_codec/services/engine/common/codec_utils.cpp
+--- a/foundation/multimedia/av_codec/services/engine/common/codec_utils.cpp	2025-11-13 15:20:21.000000000 +0800
++++ b/foundation/multimedia/av_codec/services/engine/common/codec_utils.cpp	2025-11-13 19:54:27.000000000 +0800
+@@ -45,6 +45,28 @@
+     return (*scale)->Convert(frame->data, frame->linesize, dstData, dstLineSize);
+ }
+ 
++uint32_t Hcodec_ConvertVideoFrame(std::shared_ptr<Scale> *scale, AVPixelFormat format, uint8_t *frameData, int width, int height, uint8_t **dstData,
++                          int32_t *dstLineSize)
++{
++    uint8_t *data[AV_NUM_DATA_POINTERS] = {0};
++    int linesize[AV_NUM_DATA_POINTERS] = {0};
++    // AVFrame *pFrameyuv = av_frame_alloc();
++
++    if (*scale == nullptr) {
++        *scale = std::make_shared<Scale>();
++        ScalePara scalePara{static_cast<int32_t>(width),        static_cast<int32_t>(height),
++                            format, static_cast<int32_t>(width),
++                            static_cast<int32_t>(height),       AV_PIX_FMT_RGBA};
++        CHECK_AND_RETURN_RET_LOG((*scale)->Init(scalePara, dstData, dstLineSize) == AVCS_ERR_OK, AVCS_ERR_UNKNOWN,
++                                 "Scale init error");
++    }
++
++    av_image_fill_arrays(data, linesize, frameData, format, width, height, 1);
++    (*scale)->Convert(data, linesize, dstData, dstLineSize);
++    
++    return av_image_copy_to_buffer(frameData, width * height * 4, dstData, dstLineSize, AV_PIX_FMT_RGBA, width, height, 1);
++}
++
+ int32_t WriteYuvDataStride(const std::shared_ptr<AVMemory> &memory, uint8_t **scaleData, const int32_t *scaleLineSize,
+                            int32_t stride, const Format &format)
+ {
+@@ -261,6 +283,31 @@
+     }
+ }
+ 
++VideoPixelFormat SurfaceFormatToVideoPixelFormat(const int32_t surfaceFormat)
++{
++    switch (surfaceFormat)
++    {
++    case GraphicPixelFormat::GRAPHIC_PIXEL_FMT_YCBCR_420_P:
++    {
++        return VideoPixelFormat::YUVI420;
++    }
++    case GraphicPixelFormat::GRAPHIC_PIXEL_FMT_RGBA_8888:
++    {
++        return VideoPixelFormat::RGBA;
++    }
++    case GraphicPixelFormat::GRAPHIC_PIXEL_FMT_YCBCR_420_SP:
++    {
++        return VideoPixelFormat::NV12;
++    }
++    case GraphicPixelFormat::GRAPHIC_PIXEL_FMT_YCRCB_420_SP:
++    {
++        return VideoPixelFormat::NV21;
++    }
++    default:
++        return VideoPixelFormat::UNKNOWN;
++    }
++}
++
+ VideoPixelFormat ConvertPixelFormatFromFFmpeg(int32_t ffmpegPixelFormat)
+ {
+     auto iter = std::find_if(
+diff -Naur a/foundation/multimedia/av_codec/services/engine/common/include/codec_utils.h b/foundation/multimedia/av_codec/services/engine/common/include/codec_utils.h
+--- a/foundation/multimedia/av_codec/services/engine/common/include/codec_utils.h	2025-11-13 15:20:21.000000000 +0800
++++ b/foundation/multimedia/av_codec/services/engine/common/include/codec_utils.h	2025-11-13 19:54:27.000000000 +0800
+@@ -63,8 +63,11 @@
+ VideoPixelFormat ConvertPixelFormatFromFFmpeg(int32_t ffmpegPixelFormat);
+ AVPixelFormat ConvertPixelFormatToFFmpeg(VideoPixelFormat pixelFormat);
+ GraphicTransformType TranslateSurfaceRotation(const VideoRotation &rotation);
++VideoPixelFormat SurfaceFormatToVideoPixelFormat(const int32_t surfaceFormat);
+ int32_t ConvertVideoFrame(std::shared_ptr<Scale> *scale, std::shared_ptr<AVFrame> frame, uint8_t **dstData,
+                           int32_t *dstLineSize, AVPixelFormat dstPixFmt);
++uint32_t Hcodec_ConvertVideoFrame(std::shared_ptr<Scale> *scale, AVPixelFormat format, uint8_t *frameData, int width, int height,uint8_t **dstData,
++                          int32_t *dstLineSize);
+ int32_t WriteSurfaceData(const std::shared_ptr<AVMemory> &memory, struct SurfaceInfo &surfaceInfo,
+                          const Format &format);
+ int32_t WriteBufferData(const std::shared_ptr<AVMemory> &memory, uint8_t **scaleData, int32_t *scaleLineSize,
+diff -Naur a/foundation/multimedia/av_codec/services/engine/common/include/fsurface_memory.h b/foundation/multimedia/av_codec/services/engine/common/include/fsurface_memory.h
+--- a/foundation/multimedia/av_codec/services/engine/common/include/fsurface_memory.h	2025-11-13 15:20:21.000000000 +0800
++++ b/foundation/multimedia/av_codec/services/engine/common/include/fsurface_memory.h	2025-11-13 19:54:27.000000000 +0800
+@@ -23,9 +23,9 @@
+ namespace OHOS {
+ namespace MediaAVCodec {
+ namespace {
+-constexpr uint64_t USAGE = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA;
++constexpr uint64_t USAGE = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA | BUFFER_USAGE_HW_COMPOSER;
+ constexpr int32_t SURFACE_STRIDE_ALIGN = 8;
+-constexpr int32_t TIMEOUT = 0;
++constexpr int32_t TIMEOUT = 3000;
+ } // namespace
+ 
+ struct SurfaceControl {
+diff -Naur a/foundation/multimedia/av_codec/services/media_engine/filters/surface_encoder_adapter.cpp b/foundation/multimedia/av_codec/services/media_engine/filters/surface_encoder_adapter.cpp
+--- a/foundation/multimedia/av_codec/services/media_engine/filters/surface_encoder_adapter.cpp	2025-11-13 15:20:21.000000000 +0800
++++ b/foundation/multimedia/av_codec/services/media_engine/filters/surface_encoder_adapter.cpp	2025-11-13 19:54:27.000000000 +0800
+@@ -621,7 +621,7 @@
+ 
+ void SurfaceEncoderAdapter::ConfigureAboutRGBA(MediaAVCodec::Format &format, const std::shared_ptr<Meta> &meta)
+ {
+-    Plugins::VideoPixelFormat pixelFormat = Plugins::VideoPixelFormat::NV12;
++    Plugins::VideoPixelFormat pixelFormat = Plugins::VideoPixelFormat::NV21;
+     if (meta->Find(Tag::VIDEO_PIXEL_FORMAT) != meta->end()) {
+         meta->Get<Tag::VIDEO_PIXEL_FORMAT>(pixelFormat);
+     }
+diff -Naur a/foundation/multimedia/av_codec/services/media_engine/plugins/ffmpeg_adapter/demuxer/ffmpeg_demuxer_plugin.cpp b/foundation/multimedia/av_codec/services/media_engine/plugins/ffmpeg_adapter/demuxer/ffmpeg_demuxer_plugin.cpp
+--- a/foundation/multimedia/av_codec/services/media_engine/plugins/ffmpeg_adapter/demuxer/ffmpeg_demuxer_plugin.cpp	2025-11-13 15:20:21.000000000 +0800
++++ b/foundation/multimedia/av_codec/services/media_engine/plugins/ffmpeg_adapter/demuxer/ffmpeg_demuxer_plugin.cpp	2025-11-13 19:54:27.000000000 +0800
+@@ -97,6 +97,7 @@
+ 
+ static const std::map<AVCodecID, std::string> g_bitstreamFilterMap = {
+     { AV_CODEC_ID_H264, "h264_mp4toannexb" },
++    { AV_CODEC_ID_H265, "hevc_mp4toannexb" },
+ };
+ 
+ static const std::map<AVCodecID, StreamType> g_streamParserMap = {
+@@ -552,9 +553,9 @@
+         SetDropTag(*srcAVPacket, sample, AV_CODEC_ID_HEVC);
+     } else if (codecId == AV_CODEC_ID_VVC && streamParser_ != nullptr && streamParserInited_) {
+         ret = ConvertVvcToAnnexb(*srcAVPacket, dstSamplePacket);
+-    } else if (codecId == AV_CODEC_ID_H264 && avbsfContext_ != nullptr) {
++    } else if ((codecId == AV_CODEC_ID_H264 || codecId == AV_CODEC_ID_H265) && avbsfContext_ != nullptr) {
+         ret = ConvertAvcToAnnexb(*srcAVPacket);
+-        SetDropTag(*srcAVPacket, sample, AV_CODEC_ID_H264);
++        SetDropTag(*srcAVPacket, sample, codecId);
+     }
+     if (ioContext_.retry) {
+         ioContext_.retry = false;
+@@ -1205,7 +1206,7 @@
+     int32_t extradataSize = avStream.codecpar->extradata_size;
+     if (HaveValidParser(avStream.codecpar->codec_id) && streamParser_ != nullptr && streamParserInited_) {
+         streamParser_->ConvertPacketToAnnexb(&(extradata), extradataSize, nullptr, 0, true);
+-    } else if (avStream.codecpar->codec_id == AV_CODEC_ID_H264 && avbsfContext_ != nullptr) {
++    } else if ((avStream.codecpar->codec_id == AV_CODEC_ID_H264 || avStream.codecpar->codec_id == AV_CODEC_ID_H265) && avbsfContext_ != nullptr) {
+         if (avbsfContext_->par_out->extradata != nullptr && avbsfContext_->par_out->extradata_size > 0) {
+             extradata = avbsfContext_->par_out->extradata;
+             extradataSize = avbsfContext_->par_out->extradata_size;

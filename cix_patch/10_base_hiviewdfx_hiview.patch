@@ -1,0 +1,12 @@
+diff -Naur a/base/hiviewdfx/hiview/plugins/eventlogger/log_catcher/peer_binder_catcher.cpp b/base/hiviewdfx/hiview/plugins/eventlogger/log_catcher/peer_binder_catcher.cpp
+--- a/base/hiviewdfx/hiview/plugins/eventlogger/log_catcher/peer_binder_catcher.cpp	2025-11-13 15:19:31.000000000 +0800
++++ b/base/hiviewdfx/hiview/plugins/eventlogger/log_catcher/peer_binder_catcher.cpp	2025-11-13 19:51:18.000000000 +0800
+@@ -405,7 +405,7 @@
+             FileUtil::RemoveFile(fullPath);
+         }
+     }
+-    DoExecHiperf(fileName, pids, processId, perfCmd);
++    DoExecHiperf(fileName, pids);
+ #endif
+ }
+ #endif

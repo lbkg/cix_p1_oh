@@ -1,0 +1,32 @@
+diff -Naur a/foundation/communication/bluetooth/frameworks/js/napi/src/a2dp/napi_bluetooth_a2dp_src.cpp b/foundation/communication/bluetooth/frameworks/js/napi/src/a2dp/napi_bluetooth_a2dp_src.cpp
+--- a/foundation/communication/bluetooth/frameworks/js/napi/src/a2dp/napi_bluetooth_a2dp_src.cpp	2025-11-13 15:20:12.000000000 +0800
++++ b/foundation/communication/bluetooth/frameworks/js/napi/src/a2dp/napi_bluetooth_a2dp_src.cpp	2025-11-13 19:54:02.000000000 +0800
+@@ -210,6 +210,11 @@
+ 
+     int transport = BT_TRANSPORT_BREDR;
+     BluetoothRemoteDevice remoteDevice = BluetoothRemoteDevice(remoteAddr, transport);
++    if (remoteDevice.GetDeviceType() != DEVICE_TYPE_BREDR)
++    {
++        HILOGE("ble not support a2dp");
++        NAPI_BT_ASSERT_RETURN_FALSE(env, false, BT_ERR_INVALID_PARAM);
++    }
+     A2dpSource *profile = A2dpSource::GetProfile();
+     int32_t ret = profile->Connect(remoteDevice);
+     NAPI_BT_ASSERT_RETURN_FALSE(env, ret == BT_NO_ERROR, ret);
+diff -Naur a/foundation/communication/bluetooth/frameworks/js/napi/src/napi_bluetooth_a2dp_snk.cpp b/foundation/communication/bluetooth/frameworks/js/napi/src/napi_bluetooth_a2dp_snk.cpp
+--- a/foundation/communication/bluetooth/frameworks/js/napi/src/napi_bluetooth_a2dp_snk.cpp	2025-11-13 15:20:12.000000000 +0800
++++ b/foundation/communication/bluetooth/frameworks/js/napi/src/napi_bluetooth_a2dp_snk.cpp	2025-11-13 19:54:02.000000000 +0800
+@@ -152,7 +152,12 @@
+     }
+ 
+     A2dpSink *profile = A2dpSink::GetProfile();
+-    BluetoothRemoteDevice device(deviceId, 1);
++    BluetoothRemoteDevice device(deviceId, BT_TRANSPORT_BREDR);
++    if (device.GetTransportType() != BT_TRANSPORT_BREDR)
++    {
++        HILOGE("ble not support a2dp");
++        NAPI_BT_ASSERT_RETURN_FALSE(env, false, BT_ERR_INVALID_PARAM);
++    }
+     bool res = profile->Connect(device);
+ 
+     napi_value result = nullptr;

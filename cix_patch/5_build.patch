@@ -1,0 +1,344 @@
+diff -Naur a/build/build_scripts/release.sh b/build/build_scripts/release.sh
+--- a/build/build_scripts/release.sh	1970-01-01 08:00:00.000000000 +0800
++++ b/build/build_scripts/release.sh	2025-11-13 19:52:20.000000000 +0800
+@@ -0,0 +1,195 @@
++#!/usr/bin/env bash
++
++#  Copyright 2024 Cix Technology Group Co., Ltd.
++#  All Rights Reserved.
++#
++#  The following programs are the sole property of Cix Technology Group Co., Ltd.,
++#  and contain its proprietary and confidential information.
++#
++
++trap '
++if [[ -e "${TEMP_FILE}" ]]; then
++    rm -f "${TEMP_FILE}" || true;
++fi
++' EXIT
++
++readonly BOLD="\e[1m"
++readonly NORMAL="\e[0m"
++readonly RED="\e[31m"
++readonly GREEN="\e[32m"
++readonly YELLOW="\e[33m"
++readonly BLUE="\e[94m"
++readonly CYAN="\e[36m"
++
++SELF=$0
++WORKSPACE="$(realpath --no-symlinks "$(dirname "${BASH_SOURCE[0]}")")"
++PATH_ROOT="$(realpath --no-symlinks "${WORKSPACE}/../../")"
++
++CUSTOMER="xunlong"
++PROJECT="pc004"
++VERSION="RC1"
++
++RELEASE=""
++
++DEFAULT_XML="default.xml"
++
++PATH_REPO=""
++PATH_RELEASE=""
++
++TEMP_FILE="$(mktemp)"
++
++echo "PATH_ROOT: ${PATH_ROOT}"
++
++function do_help() {
++    echo -e "${BOLD}Usage:"
++    echo -e "    ${CYAN}$SELF -c <customer> -p <project> -v <version> -d <default xml> ${NORMAL}"
++    echo
++}
++
++function find_and_get_line_with_offset() {
++  local pos="$1" # 0: all pos, 1: begin with, 2: end with
++  local key="$2" # find with the key
++  local addLine="$3" # the offset line
++  local file="$4" # the operating file
++  local line=0
++  if [[ -e "${file}" ]]; then
++    set +E
++    local res
++    if [[ $pos == "1" ]]; then
++      res=$(grep -n -E "^${key}" "${file}")
++    elif [[ $pos == "2" ]]; then
++      res=$(grep -n -E "${key}\$" "${file}")
++    else
++      res=$(grep -n "${key}" "${file}")
++    fi
++    if [[ ${#res} -gt 0 ]]; then
++        line=`echo "${res}" | cut -d ":" -f 1`
++    fi
++    set -E
++    if [[ $line -gt 0 ]]; then
++      line=`expr $line + $addLine`
++      sed -n "${line}p" "${file}"
++    fi
++  fi
++}
++
++function find_and_replace() {
++  local pos="$1" # 0: all pos, 1: begin with, 2: end with
++  local key="$2" # find with the key
++  local src="$3" # the source string
++  local dst="$4" # the replacing string
++  local file="$5" # the operating file
++  local line=0
++  if [[ -e "${file}" ]]; then
++    set +E
++    local res
++    if [[ $pos == "1" ]]; then
++      res=$(grep -n -E "^${key}" "${file}")
++    elif [[ $pos == "2" ]]; then
++      res=$(grep -n -E "${key}\$" "${file}")
++    else
++      res=$(grep -n "${key}" "${file}")
++    fi
++    if [[ ${#res} -gt 0 ]]; then
++        line=`echo "${res}" | cut -d ":" -f 1`
++    fi
++    set -E
++    if [[ $line -gt 0 ]]; then
++      sed -i "${line}s:${src}:${dst}:g" "${file}"
++    fi
++  fi
++}
++
++function process_file() {
++  local xml=$1
++  local dest_file="${PATH_RELEASE}/${xml}"
++  local path_dest="$(dirname "${dest_file}")"
++
++  if [[ ! -e "${path_dest}" ]]; then
++    mkdir -p "${path_dest}"
++  fi
++
++  echo "process_file: ${xml}"
++  cp "${PATH_REPO}/${xml}" "${dest_file}"
++
++  cat "${dest_file}" | grep "include" | while read line; do
++    process_file "$(echo "$line" | awk -F "name=" '{print $2}' | awk -F "\"" '{print $2}')"
++  done
++
++  cat "${dest_file}" | grep "include" | while read line; do
++    local subFile="$(echo "$line" | awk -F "name=" '{print $2}' | awk -F "\"" '{print $2}')"
++    find_and_replace 0 "name=\"${subFile}\"" "${subFile}" "${RELEASE}/${subFile}" "${dest_file}"
++  done
++}
++
++function do_release() {
++  echo -e "release with customer: ${GREEN}${CUSTOMER}${NORMAL}, project: ${GREEN}${PROJECT}${NORMAL}, VERSION: ${GREEN}${VERSION}${NORMAL}"
++  RELEASE="release/${CUSTOMER}_${PROJECT}_${VERSION}"
++  PATH_REPO="${PATH_ROOT}/.repo/manifests"
++  PATH_RELEASE="${PATH_REPO}/${RELEASE}"
++
++  if  [[ ! -e "${PATH_REPO}/${DEFAULT_XML}" ]]; then
++    echo -e "${RED}${PATH_REPO}/${DEFAULT_XML}${NORMAL} does not exist."
++    do_help
++    exit 0
++  fi
++
++  if [[ ! -e "${RELEASE}" ]]; then
++    mkdir -p "${RELEASE}"
++  fi
++
++  cd "${PATH_ROOT}"
++  repo info > "${TEMP_FILE}"
++  cd -
++
++  process_file "${DEFAULT_XML}"
++
++  rm -f "${PATH_RELEASE}/chipsets/cix/bsp.xml"
++  rm -f "${PATH_RELEASE}/chipsets/cix/notdefault.xml"
++  sed -i '/<include name=/d' "${PATH_RELEASE}/chipsets/cix/sky1_evb.xml"
++
++  cat "${PATH_RELEASE}/chipsets/cix/sky1_evb.xml" | grep "<project" | while read line; do
++    local path="$(echo "$line" | awk -F " path=" '{print $2}' | awk -F "\"" '{print $2}')"
++    local name="$(echo "$line" | awk -F " revision=" '{print $2}' | awk -F "\"" '{print $2}')"
++    local commitID=$(echo "$(find_and_get_line_with_offset 2 "${PATH_ROOT}/${path}" 1 "${TEMP_FILE}")" | awk -F "revision: " '{print $2}')
++    #echo "${path}, ${name}, ${commitID}"
++    find_and_replace 0 "path=\"${path}\"" "revision=\"${name}\"" "upstream=\"${name}\" revision=\"${commitID}\"" "${PATH_RELEASE}/chipsets/cix/sky1_evb.xml"
++  done
++
++  sed -i "s: groups=\": groups=\"cix,:g" "${PATH_RELEASE}/chipsets/cix/sky1_evb.xml"
++
++  rm -f "${TEMP_FILE}"
++}
++
++while [[ $# -gt 0 ]]; do
++    case $1 in
++    ("-h" | "--help")
++        do_help
++        exit 0
++        ;;
++    ("-c" | "--customer")
++        shift
++        CUSTOMER="$1"
++        ;;
++    ("-p" | "--project")
++        shift
++        PROJECT="$1"
++        ;;
++    ("-v" | "--version")
++        shift
++        VERSION="$1"
++        ;;
++    ("-d" | "--default")
++        shift
++        DEFAULT_XML="$1"
++        ;;
++    (*)
++        echo -e "option ${RED}$1${NORMAL} is not supported."
++        do_help
++        exit 0
++        ;;
++    esac
++    shift
++done
++
++do_release
+diff -Naur a/build/compile_standard_whitelist.json b/build/compile_standard_whitelist.json
+--- a/build/compile_standard_whitelist.json	2025-11-13 15:19:41.000000000 +0800
++++ b/build/compile_standard_whitelist.json	2025-11-13 19:52:20.000000000 +0800
+@@ -38,7 +38,16 @@
+         "//foundation/arkui/napi/sample/native_module_systemtest:systemtestnapi",
+         "//ide/tools/previewer:lite_previewer",
+         "//vendor/hihope/rk3568/bluetooth:libbt_vendor",
+-        "//vendor/hihope/ipcamera/bluetooth:libbt_vendor"
++        "//vendor/hihope/ipcamera/bluetooth:libbt_vendor",
++        "//vendor/cix/sky1_evb/bluetooth:libbt_vendor",
++        "//component/cix_private/cix_omx/osal:Cix_OMX_OSAL",
++        "//component/cix_private/cix_omx/component/common:Cix_OMX_Basecomponent",
++        "//component/cix_private/cix_omx/libOMXPlugin:libOMX_Pluginhw",
++        "//component/cix_private/cix_omx/core:libOMX_Core",
++        "//component/cix_private/cix_omx/component/video/dec:libomxvpu_dec",
++        "//component/cix_private/cix_omx/component/video/enc:libomxvpu_enc",
++        "//component/cix_private/cix_omx/v4l2:libV4L2_dec",
++        "//component/cix_private/cix_omx/v4l2:libV4L2_enc"
+     ],
+     "deps_added_external_part_module": [
+         "//arkcompiler/ets_runtime/ecmascript/compiler:ark_aot_compiler",
+@@ -327,7 +336,15 @@
+         "//third_party/flutter/build/skia:ace_fontmgr_standard",
+         "//third_party/flutter/build/skia:skia_shared",
+         "//third_party/vk-gl-cts/framework/platform/ohos/rosen_context:rosen_context",
+-        "//third_party/vk-gl-cts/framework/platform:libdeqp_ohos_platform"
++        "//third_party/vk-gl-cts/framework/platform:libdeqp_ohos_platform",
++        "//component/cix_private/cix_omx/osal:Cix_OMX_OSAL",
++        "//component/cix_private/cix_omx/component/common:Cix_OMX_Basecomponent",
++        "//component/cix_private/cix_omx/libOMXPlugin:libOMX_Pluginhw",
++        "//component/cix_private/cix_omx/core:libOMX_Core",
++        "//component/cix_private/cix_omx/component/video/dec:libomxvpu_dec",
++        "//component/cix_private/cix_omx/component/video/enc:libomxvpu_enc",
++        "//component/cix_private/cix_omx/v4l2:libV4L2_dec",
++        "//component/cix_private/cix_omx/v4l2:libV4L2_enc"
+     ],
+     "external_deps_added_self_part_module": [
+         "//build/rust/tests/test_bin_crate:test_bin_crate",
+@@ -440,7 +457,16 @@
+         "//test/xts/hats/hdf/display/composer/common:disp_dev_hdi_test",
+         "//third_party/libfuse:libfuse",
+         "//vendor/hihope/rk3568/bluetooth:libbt_vendor",
+-        "//vendor/hihope/ipcamera/bluetooth:libbt_vendor"
++        "//vendor/hihope/ipcamera/bluetooth:libbt_vendor",
++        "//vendor/cix/sky1_evb/bluetooth:libbt_vendor",
++        "//component/cix_private/cix_omx/osal:Cix_OMX_OSAL",
++        "//component/cix_private/cix_omx/component/common:Cix_OMX_Basecomponent",
++        "//component/cix_private/cix_omx/libOMXPlugin:libOMX_Pluginhw",
++        "//component/cix_private/cix_omx/core:libOMX_Core",
++        "//component/cix_private/cix_omx/component/video/dec:libomxvpu_dec",
++        "//component/cix_private/cix_omx/component/video/enc:libomxvpu_enc",
++        "//component/cix_private/cix_omx/v4l2:libV4L2_dec",
++        "//component/cix_private/cix_omx/v4l2:libV4L2_enc"
+     ],
+     "third_deps_bundle_not_add": [
+         "//arkcompiler/toolchain/tooling:libark_ecma_debugger_test",
+diff -Naur a/build/component_compilation_whitelist.json b/build/component_compilation_whitelist.json
+--- a/build/component_compilation_whitelist.json	2025-11-13 15:19:41.000000000 +0800
++++ b/build/component_compilation_whitelist.json	2025-11-13 19:52:20.000000000 +0800
+@@ -12099,6 +12099,9 @@
+         ],
+         "//vendor/hihope/rk3568/bluetooth:libbt_vendor": [
+             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
++        ],
++        "//vendor/cix/sky1_evb/bluetooth:libbt_vendor": [
++            "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
+         ]
+     },
+     "innerapi_not_declare": [
+diff -Naur a/build/core/gn/ohos_exec_script_allowlist.gni b/build/core/gn/ohos_exec_script_allowlist.gni
+--- a/build/core/gn/ohos_exec_script_allowlist.gni	2025-11-13 15:19:41.000000000 +0800
++++ b/build/core/gn/ohos_exec_script_allowlist.gni	2025-11-13 19:52:21.000000000 +0800
+@@ -199,5 +199,6 @@
+     "//build_plugins/config/ios/ios_sdk.gni",
+     "//build_plugins/templates/java/rules.gni",
+     "//build_plugins/templates/java/internal_rules.gni",
++    "//device/soc/cix/sky1/BUILD.gn",
+   ]
+ }
+diff -Naur a/build/ohos/images/BUILD.gn b/build/ohos/images/BUILD.gn
+--- a/build/ohos/images/BUILD.gn	2025-11-13 15:19:41.000000000 +0800
++++ b/build/ohos/images/BUILD.gn	2025-11-13 19:52:21.000000000 +0800
+@@ -39,7 +39,7 @@
+       }
+     }
+     deps += [ ":chip_prod_image" ]
+-    if (is_standard_system && device_name == "rk3568") {
++    if (is_standard_system) {
+       deps += [ ":mk_chip_ckm_img" ]
+     }
+   } else {
+@@ -401,9 +401,9 @@
+     if (is_standard_system) {
+       deps = [
+         "//base/security/selinux_adapter:build_contexts",
+-        "//kernel/linux/common_modules:ko_build",
+         "//third_party/e2fsprogs:e2fsprogs_host_toolchain",
+         "//third_party/f2fs-tools:f2fs-tools_host_toolchain",
++        "//device/soc/cix/sky1/kernel:build_kernel",
+       ]
+     }
+     outputs = [ "$root_out_dir/packages/phone/images/chip_ckm.img" ]
+diff -Naur a/build/ohos/images/mkimage/chip_ckm.txt b/build/ohos/images/mkimage/chip_ckm.txt
+--- a/build/ohos/images/mkimage/chip_ckm.txt	2025-11-13 15:19:41.000000000 +0800
++++ b/build/ohos/images/mkimage/chip_ckm.txt	2025-11-13 19:52:21.000000000 +0800
+@@ -1,5 +1,5 @@
+ /chip_ckm
+-33554432
++209715200
+ --fs_type=ext4
+ --dac_config ../../build/ohos/images/mkimage/dac.txt
+ --file_context obj/base/security/selinux_adapter/file_contexts.bin
+diff -Naur a/build/ohos/images/mkimage/vendor_image_conf.txt b/build/ohos/images/mkimage/vendor_image_conf.txt
+--- a/build/ohos/images/mkimage/vendor_image_conf.txt	2025-11-13 15:19:41.000000000 +0800
++++ b/build/ohos/images/mkimage/vendor_image_conf.txt	2025-11-13 19:52:21.000000000 +0800
+@@ -1,5 +1,5 @@
+ /vendor
+-268434944
++500000000
+ --fs_type=ext4
+ --dac_config ../../build/ohos/images/mkimage/dac.txt
+ --file_context obj/base/security/selinux_adapter/file_contexts.bin
+diff -Naur a/build/ohos/kernel/kernel.gni b/build/ohos/kernel/kernel.gni
+--- a/build/ohos/kernel/kernel.gni	2025-11-13 15:19:41.000000000 +0800
++++ b/build/ohos/kernel/kernel.gni	2025-11-13 19:52:21.000000000 +0800
+@@ -11,5 +11,5 @@
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+ declare_args() {
+-  linux_kernel_version = "linux-5.10"
++  linux_kernel_version = "linux-6.6"
+ }
+diff -Naur a/build/prebuilts_config.json b/build/prebuilts_config.json
+--- a/build/prebuilts_config.json	2025-11-13 15:19:41.000000000 +0800
++++ b/build/prebuilts_config.json	2025-11-13 19:52:21.000000000 +0800
+@@ -218,7 +218,8 @@
+             "prompt_toolkit==1.0.14",
+             "asn1crypto",
+             "cryptography",
+-            "json5==0.9.6"
++            "json5==0.9.6",
++            "ply"
+           ]
+         },
+         {

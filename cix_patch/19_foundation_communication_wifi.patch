@@ -1,0 +1,21 @@
+diff -Naur a/foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage/wifi_sta/sta_state_machine.cpp b/foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage/wifi_sta/sta_state_machine.cpp
+--- a/foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage/wifi_sta/sta_state_machine.cpp	2025-11-13 15:20:15.000000000 +0800
++++ b/foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage/wifi_sta/sta_state_machine.cpp	2025-11-13 19:54:08.000000000 +0800
+@@ -622,11 +622,12 @@
+     }
+ 
+     if (IsWpa3Transition(config.ssid)) {
+-        if (IsInWpa3BlackMap(config.ssid)) {
+-            halDeviceConfig.keyMgmt = KEY_MGMT_WPA_PSK;
+-        } else {
+-            halDeviceConfig.keyMgmt = KEY_MGMT_SAE;
+-        }
++        // if (IsInWpa3BlackMap(config.ssid)) {
++        //     halDeviceConfig.keyMgmt = KEY_MGMT_WPA_PSK;
++        // } else {
++        //     halDeviceConfig.keyMgmt = KEY_MGMT_SAE;
++        // }
++        halDeviceConfig.keyMgmt = KEY_MGMT_WPA_PSK;
+         halDeviceConfig.isRequirePmf = false;
+     }
+ 

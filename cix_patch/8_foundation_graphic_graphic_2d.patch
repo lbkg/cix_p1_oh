@@ -1,0 +1,64 @@
+diff -Naur a/foundation/graphic/graphic_2d/frameworks/bootanimation/src/boot_animation_operation.cpp b/foundation/graphic/graphic_2d/frameworks/bootanimation/src/boot_animation_operation.cpp
+--- a/foundation/graphic/graphic_2d/frameworks/bootanimation/src/boot_animation_operation.cpp	2025-11-13 15:20:19.000000000 +0800
++++ b/foundation/graphic/graphic_2d/frameworks/bootanimation/src/boot_animation_operation.cpp	2025-11-13 19:54:21.000000000 +0800
+@@ -58,18 +58,18 @@
+     mainHandler_->PostTask([this] { this->InitRsDisplayNode(); });
+     mainHandler_->PostTask([this, &config] { this->InitRsSurfaceNode(config.rotateDegree); });
+     mainHandler_->PostTask([this] { this->StopBootAnimation(); }, duration_);
+-#ifdef PLAYER_FRAMEWORK_ENABLE
+-    if (IsBootVideoEnabled(config)) {
+-        mainHandler_->PostTask([this, &config] { this->PlayVideo(config.videoDefaultPath); });
+-        runner_->Run();
+-        LOGI("runner run has ended.");
+-        return;
+-    } else {
+-        mainHandler_->PostTask([this, &config] { this->PlaySound(config.soundPath); });
+-    }
+-#else
+-    LOGI("player framework is disabled");
+-#endif
++// #ifdef PLAYER_FRAMEWORK_ENABLE
++//     if (IsBootVideoEnabled(config)) {
++//         mainHandler_->PostTask([this, &config] { this->PlayVideo(config.videoDefaultPath); });
++//         runner_->Run();
++//         LOGI("runner run has ended.");
++//         return;
++//     } else {
++//         mainHandler_->PostTask([this, &config] { this->PlaySound(config.soundPath); });
++//     }
++// #else
++//     LOGI("player framework is disabled");
++// #endif
+     mainHandler_->PostTask([this, &config] { this->PlayPicture(config.picZipPath); });
+     runner_->Run();
+     LOGI("runner run has ended.");
+diff -Naur a/foundation/graphic/graphic_2d/graphic.cfg b/foundation/graphic/graphic_2d/graphic.cfg
+--- a/foundation/graphic/graphic_2d/graphic.cfg	2025-11-13 15:20:19.000000000 +0800
++++ b/foundation/graphic/graphic_2d/graphic.cfg	2025-11-13 19:54:21.000000000 +0800
+@@ -52,7 +52,8 @@
+             "once" : 1,
+             "uid" : "graphics",
+             "gid" : ["graphics", "data_reserve"],
+-            "secon" : "u:r:bootanimation:s0"
++            "secon" : "u:r:bootanimation:s0",
++            "start-mode" : "boot"
+         }
+     ]
+ }
+diff -Naur a/foundation/graphic/graphic_2d/rosen/modules/render_service/core/pipeline/rs_composer_adapter.cpp b/foundation/graphic/graphic_2d/rosen/modules/render_service/core/pipeline/rs_composer_adapter.cpp
+--- a/foundation/graphic/graphic_2d/rosen/modules/render_service/core/pipeline/rs_composer_adapter.cpp	2025-11-13 15:20:19.000000000 +0800
++++ b/foundation/graphic/graphic_2d/rosen/modules/render_service/core/pipeline/rs_composer_adapter.cpp	2025-11-13 19:54:22.000000000 +0800
+@@ -374,6 +374,13 @@
+     layer->SetNodeId(node->GetId());
+     layer->SetCompositionType(info.needClient ?
+         GraphicCompositionType::GRAPHIC_COMPOSITION_CLIENT : GraphicCompositionType::GRAPHIC_COMPOSITION_DEVICE);
++    if (node->GetType() == RSRenderNodeType::SURFACE_NODE) {
++        auto surfaceNode = static_cast<const RSSurfaceRenderNode*>(node);
++        if (surfaceNode->GetName() == "pointer window" &&
++            surfaceNode->GetSurfaceNodeType() == RSSurfaceNodeType::SELF_DRAWING_WINDOW_NODE) {
++            layer->SetCompositionType(GraphicCompositionType::GRAPHIC_COMPOSITION_CURSOR);
++        }
++    }
+     std::vector<GraphicIRect> visibleRegions;
+     visibleRegions.emplace_back(info.visibleRect);
+     layer->SetVisibleRegions(visibleRegions);

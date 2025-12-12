@@ -1,0 +1,5286 @@
+diff -Naur a/drivers/peripheral/bluetooth/audio/hal/hdi_config/BUILD.gn b/drivers/peripheral/bluetooth/audio/hal/hdi_config/BUILD.gn
+--- a/drivers/peripheral/bluetooth/audio/hal/hdi_config/BUILD.gn	2025-11-13 15:20:03.000000000 +0800
++++ b/drivers/peripheral/bluetooth/audio/hal/hdi_config/BUILD.gn	2025-11-13 19:53:31.000000000 +0800
+@@ -16,7 +16,7 @@
+   ohos_prebuilt_etc("hdf_a2dp_adapter_json") {
+     source = "//drivers/peripheral/bluetooth/audio/hal/hdi_config/a2dp_adapter_config.json"
+     relative_install_dir = "hdfconfig"
+-    install_images = [ chipset_base_dir ]
++    install_images = [ chip_prod_base_dir ]
+     subsystem_name = "hdf"
+     part_name = "drivers_peripheral_bluetooth"
+   }
+diff -Naur a/drivers/peripheral/bluetooth/audio/hal/hdi_passthrough/src/audio_adapter_info_common.cpp b/drivers/peripheral/bluetooth/audio/hal/hdi_passthrough/src/audio_adapter_info_common.cpp
+--- a/drivers/peripheral/bluetooth/audio/hal/hdi_passthrough/src/audio_adapter_info_common.cpp	2025-11-13 15:20:03.000000000 +0800
++++ b/drivers/peripheral/bluetooth/audio/hal/hdi_passthrough/src/audio_adapter_info_common.cpp	2025-11-13 19:53:31.000000000 +0800
+@@ -26,7 +26,7 @@
+ #define LOG_DOMAIN 0xD000105
+ 
+ namespace OHOS::HDI::Audio_Bluetooth {
+-constexpr const char *AUDIO_ADAPTER_CONFIG = "/vendor/etc/hdfconfig/a2dp_adapter_config.json";
++constexpr const char *AUDIO_ADAPTER_CONFIG = "/chip_prod/etc/hdfconfig//a2dp_adapter_config.json";
+ constexpr int ADAPTER_NAME_LEN = 32;
+ #define PORT_NAME_LEN           ADAPTER_NAME_LEN
+ constexpr int SUPPORT_ADAPTER_NUM_MAX = 8;
+diff -Naur a/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/config.c b/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/config.c
+--- a/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/config.c	1970-01-01 08:00:00.000000000 +0800
++++ b/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/config.c	2025-11-16 00:18:49.828862508 +0800
+@@ -0,0 +1,5083 @@
++/*
++ * This is an automatically generated HDF config file. Do not modify it manually.
++ */
++
++#include "config.h"
++
++static const struct HdfConfigPipelineSpecsPipelineSpec g_hdfConfigPipelineSpec[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec2[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec3[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec4[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec5[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec6[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec2[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec7[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec8[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec9[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec3[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec10[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec11[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec12[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec4[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec13[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec14[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec15[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec16[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec17[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec18[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec19[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec5[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec20[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec21[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec22[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec23[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec24[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec25[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec26[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec6[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec27[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec28[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec29[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec30[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec31[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec32[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec33[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec34[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec35[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec36[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec37[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec38[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec39[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec7[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec40[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec41[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec42[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec43[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec44[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec45[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec46[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec47[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec48[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec49[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec50[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec51[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec8[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec52[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec53[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec54[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec55[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec56[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec57[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec58[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec59[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec9[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec60[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec61[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec10[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec62[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec63[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec11[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec64[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec65[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec66[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec67[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec68[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec69[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec70[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec71[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec72[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec73[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec12[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec74[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec75[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec76[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec77[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec78[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec79[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec80[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec81[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec82[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec83[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec13[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec84[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec85[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec86[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec87[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec88[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec89[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec90[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec91[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec92[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec93[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec94[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec95[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec96[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec97[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec14[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec98[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec99[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec100[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec101[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec102[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec103[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec104[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec105[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec106[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec107[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec108[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec109[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec110[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec111[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec15[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec112[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec113[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec114[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec115[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec116[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec117[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec118[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec119[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec120[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec121[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec122[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec123[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec124[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec125[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec16[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec126[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec127[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec128[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec129[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec130[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec131[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec132[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec133[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec134[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec17[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec135[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec136[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec137[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec138[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec139[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec140[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec141[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec142[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec143[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec18[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec144[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec145[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec146[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec147[];
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec148[];
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec19[];
++
++static const struct HdfConfigPipelineSpecsPipelineSpec g_hdfConfigPipelineSpec[] = {
++    [0] = {
++        .name = "normal_preview",
++        .nodeSpec = g_hdfConfigNodeSpec,
++        .nodeSpecSize = 3,
++    },
++    [1] = {
++        .name = "uvc_preview",
++        .nodeSpec = g_hdfConfigNodeSpec2,
++        .nodeSpecSize = 3,
++    },
++    [2] = {
++        .name = "normal_video",
++        .nodeSpec = g_hdfConfigNodeSpec3,
++        .nodeSpecSize = 3,
++    },
++    [3] = {
++        .name = "uvc_video",
++        .nodeSpec = g_hdfConfigNodeSpec4,
++        .nodeSpecSize = 3,
++    },
++    [4] = {
++        .name = "normal_preview_preview",
++        .nodeSpec = g_hdfConfigNodeSpec5,
++        .nodeSpecSize = 7,
++    },
++    [5] = {
++        .name = "uvc_preview_preview",
++        .nodeSpec = g_hdfConfigNodeSpec6,
++        .nodeSpecSize = 7,
++    },
++    [6] = {
++        .name = "normal_preview_preview_snapshot",
++        .nodeSpec = g_hdfConfigNodeSpec7,
++        .nodeSpecSize = 13,
++    },
++    [7] = {
++        .name = "normal_preview_preview_video",
++        .nodeSpec = g_hdfConfigNodeSpec8,
++        .nodeSpecSize = 12,
++    },
++    [8] = {
++        .name = "normal_preview_analyze",
++        .nodeSpec = g_hdfConfigNodeSpec9,
++        .nodeSpecSize = 8,
++    },
++    [9] = {
++        .name = "normal_snapshot",
++        .nodeSpec = g_hdfConfigNodeSpec10,
++        .nodeSpecSize = 2,
++    },
++    [10] = {
++        .name = "uvc_snapshot",
++        .nodeSpec = g_hdfConfigNodeSpec11,
++        .nodeSpecSize = 2,
++    },
++    [11] = {
++        .name = "normal_preview_snapshot",
++        .nodeSpec = g_hdfConfigNodeSpec12,
++        .nodeSpecSize = 10,
++    },
++    [12] = {
++        .name = "uvc_preview_snapshot",
++        .nodeSpec = g_hdfConfigNodeSpec13,
++        .nodeSpecSize = 10,
++    },
++    [13] = {
++        .name = "normal_preview_snapshot_analyze",
++        .nodeSpec = g_hdfConfigNodeSpec14,
++        .nodeSpecSize = 14,
++    },
++    [14] = {
++        .name = "normal_preview_video_snapshot",
++        .nodeSpec = g_hdfConfigNodeSpec15,
++        .nodeSpecSize = 14,
++    },
++    [15] = {
++        .name = "uvc_preview_video_snapshot",
++        .nodeSpec = g_hdfConfigNodeSpec16,
++        .nodeSpecSize = 14,
++    },
++    [16] = {
++        .name = "normal_preview_video",
++        .nodeSpec = g_hdfConfigNodeSpec17,
++        .nodeSpecSize = 9,
++    },
++    [17] = {
++        .name = "uvc_preview_video",
++        .nodeSpec = g_hdfConfigNodeSpec18,
++        .nodeSpecSize = 9,
++    },
++    [18] = {
++        .name = "dual_preview",
++        .nodeSpec = g_hdfConfigNodeSpec19,
++        .nodeSpecSize = 5,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec2[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "v4l2_source#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec3[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec[] = {
++    [0] = {
++        .name = "v4l2_source#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec2,
++        .portSpecSize = 2,
++    },
++    [2] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec3,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec4[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec5[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "uvc#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec6[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec2[] = {
++    [0] = {
++        .name = "uvc#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec4,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec5,
++        .portSpecSize = 2,
++    },
++    [2] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec6,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec7[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec8[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "v4l2_source#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec9[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec3[] = {
++    [0] = {
++        .name = "v4l2_source#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec7,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec8,
++        .portSpecSize = 2,
++    },
++    [2] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "video",
++        .portSpec = g_hdfConfigPortSpec9,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec10[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec11[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "uvc#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec12[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec4[] = {
++    [0] = {
++        .name = "uvc#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec10,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec11,
++        .portSpecSize = 2,
++    },
++    [2] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "video",
++        .portSpec = g_hdfConfigPortSpec12,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec13[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec14[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "v4l2_source#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec15[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec16[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec17[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec18[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec19[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec5[] = {
++    [0] = {
++        .name = "v4l2_source#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec13,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "fork#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec14,
++        .portSpecSize = 3,
++    },
++    [2] = {
++        .name = "Scale#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec15,
++        .portSpecSize = 2,
++    },
++    [3] = {
++        .name = "Scale#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec16,
++        .portSpecSize = 2,
++    },
++    [4] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec17,
++        .portSpecSize = 2,
++    },
++    [5] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec18,
++        .portSpecSize = 1,
++    },
++    [6] = {
++        .name = "sink#1",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec19,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec20[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec21[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "uvc#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec22[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec23[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec24[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec25[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec26[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec6[] = {
++    [0] = {
++        .name = "uvc#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec20,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "fork#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec21,
++        .portSpecSize = 3,
++    },
++    [2] = {
++        .name = "Scale#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec22,
++        .portSpecSize = 2,
++    },
++    [3] = {
++        .name = "Scale#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec23,
++        .portSpecSize = 2,
++    },
++    [4] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec24,
++        .portSpecSize = 2,
++    },
++    [5] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec25,
++        .portSpecSize = 1,
++    },
++    [6] = {
++        .name = "sink#1",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec26,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec27[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec28[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "v4l2_source#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec29[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#2",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec30[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "ipp#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec31[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec32[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec33[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec34[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec35[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "ipp#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Exif#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec36[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#2",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec37[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec38[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#2",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec39[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Exif#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec7[] = {
++    [0] = {
++        .name = "v4l2_source#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec27,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "fork#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec28,
++        .portSpecSize = 3,
++    },
++    [2] = {
++        .name = "fork#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec29,
++        .portSpecSize = 3,
++    },
++    [3] = {
++        .name = "Scale#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec30,
++        .portSpecSize = 2,
++    },
++    [4] = {
++        .name = "Scale#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec31,
++        .portSpecSize = 2,
++    },
++    [5] = {
++        .name = "Scale#2",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec32,
++        .portSpecSize = 2,
++    },
++    [6] = {
++        .name = "ipp#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec33,
++        .portSpecSize = 2,
++    },
++    [7] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec34,
++        .portSpecSize = 2,
++    },
++    [8] = {
++        .name = "Codec#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec35,
++        .portSpecSize = 2,
++    },
++    [9] = {
++        .name = "Exif#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec36,
++        .portSpecSize = 2,
++    },
++    [10] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec37,
++        .portSpecSize = 1,
++    },
++    [11] = {
++        .name = "sink#1",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec38,
++        .portSpecSize = 1,
++    },
++    [12] = {
++        .name = "sink#2",
++        .status = "new",
++        .streamType = "snapshot",
++        .portSpec = g_hdfConfigPortSpec39,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec40[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec41[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "v4l2_source#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec42[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "stability#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec43[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec44[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#2",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec45[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec46[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec47[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec48[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "stability#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#2",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec49[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec50[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#2",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec51[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec8[] = {
++    [0] = {
++        .name = "v4l2_source#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec40,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "fork#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec41,
++        .portSpecSize = 3,
++    },
++    [2] = {
++        .name = "Scale#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec42,
++        .portSpecSize = 2,
++    },
++    [3] = {
++        .name = "stability#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec43,
++        .portSpecSize = 2,
++    },
++    [4] = {
++        .name = "fork#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec44,
++        .portSpecSize = 3,
++    },
++    [5] = {
++        .name = "Scale#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec45,
++        .portSpecSize = 2,
++    },
++    [6] = {
++        .name = "Scale#2",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec46,
++        .portSpecSize = 2,
++    },
++    [7] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec47,
++        .portSpecSize = 2,
++    },
++    [8] = {
++        .name = "Codec#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec48,
++        .portSpecSize = 2,
++    },
++    [9] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec49,
++        .portSpecSize = 1,
++    },
++    [10] = {
++        .name = "sink#1",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec50,
++        .portSpecSize = 1,
++    },
++    [11] = {
++        .name = "sink#2",
++        .status = "new",
++        .streamType = "video",
++        .portSpec = g_hdfConfigPortSpec51,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec52[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec53[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "v4l2_source#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec54[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec55[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "RKFace#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec56[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec57[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec58[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec59[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "RKFace#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec9[] = {
++    [0] = {
++        .name = "v4l2_source#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec52,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "fork#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec53,
++        .portSpecSize = 3,
++    },
++    [2] = {
++        .name = "Scale#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec54,
++        .portSpecSize = 2,
++    },
++    [3] = {
++        .name = "Scale#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec55,
++        .portSpecSize = 2,
++    },
++    [4] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec56,
++        .portSpecSize = 2,
++    },
++    [5] = {
++        .name = "RKFace#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec57,
++        .portSpecSize = 2,
++    },
++    [6] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec58,
++        .portSpecSize = 1,
++    },
++    [7] = {
++        .name = "sink#1",
++        .status = "new",
++        .streamType = "analyze",
++        .portSpec = g_hdfConfigPortSpec59,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec60[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec61[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "v4l2_source#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec10[] = {
++    [0] = {
++        .name = "v4l2_source#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec60,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "snapshot",
++        .portSpec = g_hdfConfigPortSpec61,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec62[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec63[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "uvc#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec11[] = {
++    [0] = {
++        .name = "uvc#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec62,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "snapshot",
++        .portSpec = g_hdfConfigPortSpec63,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec64[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec65[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "v4l2_source#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec66[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec67[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "ipp#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec68[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec69[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec70[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "ipp#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Exif#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec71[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec72[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec73[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Exif#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec12[] = {
++    [0] = {
++        .name = "v4l2_source#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec64,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "fork#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec65,
++        .portSpecSize = 3,
++    },
++    [2] = {
++        .name = "Scale#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec66,
++        .portSpecSize = 2,
++    },
++    [3] = {
++        .name = "Scale#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec67,
++        .portSpecSize = 2,
++    },
++    [4] = {
++        .name = "ipp#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec68,
++        .portSpecSize = 2,
++    },
++    [5] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec69,
++        .portSpecSize = 2,
++    },
++    [6] = {
++        .name = "Codec#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec70,
++        .portSpecSize = 2,
++    },
++    [7] = {
++        .name = "Exif#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec71,
++        .portSpecSize = 2,
++    },
++    [8] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec72,
++        .portSpecSize = 1,
++    },
++    [9] = {
++        .name = "sink#1",
++        .status = "new",
++        .streamType = "snapshot",
++        .portSpec = g_hdfConfigPortSpec73,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec74[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec75[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "uvc#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec76[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec77[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "ipp#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec78[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec79[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec80[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "ipp#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Exif#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec81[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec82[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec83[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Exif#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec13[] = {
++    [0] = {
++        .name = "uvc#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec74,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "fork#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec75,
++        .portSpecSize = 3,
++    },
++    [2] = {
++        .name = "Scale#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec76,
++        .portSpecSize = 2,
++    },
++    [3] = {
++        .name = "Scale#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec77,
++        .portSpecSize = 2,
++    },
++    [4] = {
++        .name = "ipp#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec78,
++        .portSpecSize = 2,
++    },
++    [5] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec79,
++        .portSpecSize = 2,
++    },
++    [6] = {
++        .name = "Codec#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec80,
++        .portSpecSize = 2,
++    },
++    [7] = {
++        .name = "Exif#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec81,
++        .portSpecSize = 2,
++    },
++    [8] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec82,
++        .portSpecSize = 1,
++    },
++    [9] = {
++        .name = "sink#1",
++        .status = "new",
++        .streamType = "snapshot",
++        .portSpec = g_hdfConfigPortSpec83,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec84[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec85[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "v4l2_source#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec86[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#2",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec87[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "ipp#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec88[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec89[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "RKFace#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec90[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec91[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec92[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "ipp#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Exif#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec93[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec94[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#2",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#2",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec95[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec96[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Exif#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec97[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "RKFace#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec14[] = {
++    [0] = {
++        .name = "v4l2_source#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec84,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "fork#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec85,
++        .portSpecSize = 3,
++    },
++    [2] = {
++        .name = "fork#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec86,
++        .portSpecSize = 3,
++    },
++    [3] = {
++        .name = "Scale#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec87,
++        .portSpecSize = 2,
++    },
++    [4] = {
++        .name = "Scale#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec88,
++        .portSpecSize = 2,
++    },
++    [5] = {
++        .name = "Scale#2",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec89,
++        .portSpecSize = 2,
++    },
++    [6] = {
++        .name = "ipp#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec90,
++        .portSpecSize = 2,
++    },
++    [7] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec91,
++        .portSpecSize = 2,
++    },
++    [8] = {
++        .name = "Codec#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec92,
++        .portSpecSize = 2,
++    },
++    [9] = {
++        .name = "Exif#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec93,
++        .portSpecSize = 2,
++    },
++    [10] = {
++        .name = "RKFace#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec94,
++        .portSpecSize = 2,
++    },
++    [11] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec95,
++        .portSpecSize = 1,
++    },
++    [12] = {
++        .name = "sink#1",
++        .status = "new",
++        .streamType = "snapshot",
++        .portSpec = g_hdfConfigPortSpec96,
++        .portSpecSize = 1,
++    },
++    [13] = {
++        .name = "sink#2",
++        .status = "new",
++        .streamType = "analyze",
++        .portSpec = g_hdfConfigPortSpec97,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec98[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec99[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "v4l2_source#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#2",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec100[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec101[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec102[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "ipp#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec103[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#2",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec104[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec105[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec106[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "ipp#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Exif#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec107[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#2",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#2",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec108[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec109[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec110[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Exif#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec111[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#2",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec15[] = {
++    [0] = {
++        .name = "v4l2_source#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec98,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "fork#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec99,
++        .portSpecSize = 3,
++    },
++    [2] = {
++        .name = "fork#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec100,
++        .portSpecSize = 3,
++    },
++    [3] = {
++        .name = "Scale#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec101,
++        .portSpecSize = 2,
++    },
++    [4] = {
++        .name = "Scale#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec102,
++        .portSpecSize = 2,
++    },
++    [5] = {
++        .name = "Scale#2",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec103,
++        .portSpecSize = 2,
++    },
++    [6] = {
++        .name = "ipp#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec104,
++        .portSpecSize = 2,
++    },
++    [7] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec105,
++        .portSpecSize = 2,
++    },
++    [8] = {
++        .name = "Codec#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec106,
++        .portSpecSize = 2,
++    },
++    [9] = {
++        .name = "Codec#2",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec107,
++        .portSpecSize = 2,
++    },
++    [10] = {
++        .name = "Exif#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec108,
++        .portSpecSize = 2,
++    },
++    [11] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec109,
++        .portSpecSize = 1,
++    },
++    [12] = {
++        .name = "sink#1",
++        .status = "new",
++        .streamType = "snapshot",
++        .portSpec = g_hdfConfigPortSpec110,
++        .portSpecSize = 1,
++    },
++    [13] = {
++        .name = "sink#2",
++        .status = "new",
++        .streamType = "video",
++        .portSpec = g_hdfConfigPortSpec111,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec112[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec113[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "uvc#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#2",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec114[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec115[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec116[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "ipp#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec117[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#2",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec118[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec119[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec120[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "ipp#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Exif#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec121[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#2",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#2",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec122[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec123[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec124[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Exif#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec125[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#2",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec16[] = {
++    [0] = {
++        .name = "uvc#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec112,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "fork#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec113,
++        .portSpecSize = 3,
++    },
++    [2] = {
++        .name = "fork#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec114,
++        .portSpecSize = 3,
++    },
++    [3] = {
++        .name = "Scale#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec115,
++        .portSpecSize = 2,
++    },
++    [4] = {
++        .name = "Scale#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec116,
++        .portSpecSize = 2,
++    },
++    [5] = {
++        .name = "Scale#2",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec117,
++        .portSpecSize = 2,
++    },
++    [6] = {
++        .name = "ipp#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec118,
++        .portSpecSize = 2,
++    },
++    [7] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec119,
++        .portSpecSize = 2,
++    },
++    [8] = {
++        .name = "Codec#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec120,
++        .portSpecSize = 2,
++    },
++    [9] = {
++        .name = "Codec#2",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec121,
++        .portSpecSize = 2,
++    },
++    [10] = {
++        .name = "Exif#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec122,
++        .portSpecSize = 2,
++    },
++    [11] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec123,
++        .portSpecSize = 1,
++    },
++    [12] = {
++        .name = "sink#1",
++        .status = "new",
++        .streamType = "snapshot",
++        .portSpec = g_hdfConfigPortSpec124,
++        .portSpecSize = 1,
++    },
++    [13] = {
++        .name = "sink#2",
++        .status = "new",
++        .streamType = "video",
++        .portSpec = g_hdfConfigPortSpec125,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec126[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec127[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "v4l2_source#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec128[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec129[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "stability#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec130[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec131[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec132[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "stability#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec133[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec134[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec17[] = {
++    [0] = {
++        .name = "v4l2_source#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec126,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "fork#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec127,
++        .portSpecSize = 3,
++    },
++    [2] = {
++        .name = "Scale#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec128,
++        .portSpecSize = 2,
++    },
++    [3] = {
++        .name = "Scale#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec129,
++        .portSpecSize = 2,
++    },
++    [4] = {
++        .name = "stability#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec130,
++        .portSpecSize = 2,
++    },
++    [5] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec131,
++        .portSpecSize = 2,
++    },
++    [6] = {
++        .name = "Codec#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec132,
++        .portSpecSize = 2,
++    },
++    [7] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec133,
++        .portSpecSize = 1,
++    },
++    [8] = {
++        .name = "sink#1",
++        .status = "new",
++        .streamType = "video",
++        .portSpec = g_hdfConfigPortSpec134,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec135[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec136[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "uvc#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out1",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec137[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec138[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out1",
++        .peerPortNodeName = "fork#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "stability#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec139[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec140[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Scale#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec141[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "stability#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#1",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec142[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec143[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "Codec#1",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec18[] = {
++    [0] = {
++        .name = "uvc#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec135,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "fork#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec136,
++        .portSpecSize = 3,
++    },
++    [2] = {
++        .name = "Scale#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec137,
++        .portSpecSize = 2,
++    },
++    [3] = {
++        .name = "Scale#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec138,
++        .portSpecSize = 2,
++    },
++    [4] = {
++        .name = "stability#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec139,
++        .portSpecSize = 2,
++    },
++    [5] = {
++        .name = "Codec#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec140,
++        .portSpecSize = 2,
++    },
++    [6] = {
++        .name = "Codec#1",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec141,
++        .portSpecSize = 2,
++    },
++    [7] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec142,
++        .portSpecSize = 1,
++    },
++    [8] = {
++        .name = "sink#1",
++        .status = "new",
++        .streamType = "video",
++        .portSpec = g_hdfConfigPortSpec143,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec144[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in1",
++        .peerPortNodeName = "merge#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .needAllocation = 0x1,
++        .bufferCount = 0x8,
++        .usage = 0x10000000000000,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec145[] = {
++    [0] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "merge#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec146[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "v4l2_source#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "in1",
++        .peerPortName = "out0",
++        .peerPortNodeName = "uvc#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [2] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "ipp#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec147[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "merge#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++    [1] = {
++        .name = "out0",
++        .peerPortName = "in0",
++        .peerPortNodeName = "sink#0",
++        .direction = 0x1,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsPortSpec g_hdfConfigPortSpec148[] = {
++    [0] = {
++        .name = "in0",
++        .peerPortName = "out0",
++        .peerPortNodeName = "ipp#0",
++        .direction = 0x0,
++        .width = 0x0,
++        .height = 0x0,
++        .format = 0x0,
++        .usage = 0x10000000000000,
++        .needAllocation = 0x0,
++        .bufferCount = 0x0,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsNodeSpec g_hdfConfigNodeSpec19[] = {
++    [0] = {
++        .name = "uvc#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec144,
++        .portSpecSize = 1,
++    },
++    [1] = {
++        .name = "v4l2_source#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec145,
++        .portSpecSize = 1,
++    },
++    [2] = {
++        .name = "merge#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec146,
++        .portSpecSize = 3,
++    },
++    [3] = {
++        .name = "ipp#0",
++        .status = "new",
++        .streamType = "",
++        .portSpec = g_hdfConfigPortSpec147,
++        .portSpecSize = 2,
++    },
++    [4] = {
++        .name = "sink#0",
++        .status = "new",
++        .streamType = "preview",
++        .portSpec = g_hdfConfigPortSpec148,
++        .portSpecSize = 1,
++    },
++};
++
++static const struct HdfConfigPipelineSpecsRoot g_hdfConfigPipelineSpecsModuleRoot = {
++    .module = "pipeline_specs",
++    .pipelineSpec = g_hdfConfigPipelineSpec,
++    .pipelineSpecSize = 19,
++};
++
++const struct HdfConfigPipelineSpecsRoot* HdfGetPipelineSpecsModuleConfigRoot(void)
++{
++    return &g_hdfConfigPipelineSpecsModuleRoot;
++}
+diff -Naur a/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/config.h b/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/config.h
+--- a/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/config.h	1970-01-01 08:00:00.000000000 +0800
++++ b/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/config.h	2025-11-16 00:18:49.829862476 +0800
+@@ -0,0 +1,45 @@
++/*
++ * This is an automatically generated HDF config file. Do not modify it manually.
++ */
++
++#ifndef HCS_CONFIG_CONFIG_HEADER_H
++#define HCS_CONFIG_CONFIG_HEADER_H
++
++#include <stdint.h>
++
++struct HdfConfigPipelineSpecsPortSpec {
++    const char* name;
++    const char* peerPortName;
++    const char* peerPortNodeName;
++    uint8_t direction;
++    uint8_t width;
++    uint8_t height;
++    uint8_t format;
++    uint64_t usage;
++    uint8_t needAllocation;
++    uint8_t bufferCount;
++};
++
++struct HdfConfigPipelineSpecsNodeSpec {
++    const char* name;
++    const char* status;
++    const char* streamType;
++    const struct HdfConfigPipelineSpecsPortSpec* portSpec;
++    uint16_t portSpecSize;
++};
++
++struct HdfConfigPipelineSpecsPipelineSpec {
++    const char* name;
++    const struct HdfConfigPipelineSpecsNodeSpec* nodeSpec;
++    uint16_t nodeSpecSize;
++};
++
++struct HdfConfigPipelineSpecsRoot {
++    const char* module;
++    const struct HdfConfigPipelineSpecsPipelineSpec* pipelineSpec;
++    uint16_t pipelineSpecSize;
++};
++
++const struct HdfConfigPipelineSpecsRoot* HdfGetPipelineSpecsModuleConfigRoot(void);
++
++#endif // HCS_CONFIG_CONFIG_HEADER_H
+diff -Naur a/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/params.c b/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/params.c
+--- a/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/params.c	1970-01-01 08:00:00.000000000 +0800
++++ b/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/params.c	2025-11-16 00:18:49.829862476 +0800
+@@ -0,0 +1,56 @@
++/*
++ * This is an automatically generated HDF config file. Do not modify it manually.
++ */
++
++#include "params.h"
++
++static const struct HdfConfigStreamInfo g_hdfConfigStreamInfo[];
++
++static const struct HdfConfigSceneInfo g_hdfConfigSceneInfo[];
++
++static const struct HdfConfigStreamInfo g_hdfConfigStreamInfo[] = {
++    [0] = {
++        .id = 0x0,
++        .name = "preview",
++    },
++    [1] = {
++        .id = 0x1,
++        .name = "video",
++    },
++    [2] = {
++        .id = 0x2,
++        .name = "snapshot",
++    },
++    [3] = {
++        .id = 0x4,
++        .name = "analyze",
++    },
++};
++
++static const struct HdfConfigSceneInfo g_hdfConfigSceneInfo[] = {
++    [0] = {
++        .id = 0x0,
++        .name = "normal",
++    },
++    [1] = {
++        .id = 0x1,
++        .name = "dual",
++    },
++    [2] = {
++        .id = 0x2,
++        .name = "uvc",
++    },
++};
++
++static const struct HdfConfigRoot g_hdfConfigModuleRoot = {
++    .module = "",
++    .streamInfo = g_hdfConfigStreamInfo,
++    .streamInfoSize = 4,
++    .sceneInfo = g_hdfConfigSceneInfo,
++    .sceneInfoSize = 3,
++};
++
++const struct HdfConfigRoot* HdfGetModuleConfigRoot(void)
++{
++    return &g_hdfConfigModuleRoot;
++}
+diff -Naur a/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/params.h b/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/params.h
+--- a/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/params.h	1970-01-01 08:00:00.000000000 +0800
++++ b/drivers/peripheral/camera/vdi_base/usb_camera/pipeline_core/pipeline_impl/src/strategy/config/params.h	2025-11-16 00:18:49.829862476 +0800
+@@ -0,0 +1,30 @@
++/*
++ * This is an automatically generated HDF config file. Do not modify it manually.
++ */
++
++#ifndef HCS_CONFIG_PARAMS_HEADER_H
++#define HCS_CONFIG_PARAMS_HEADER_H
++
++#include <stdint.h>
++
++struct HdfConfigStreamInfo {
++    uint8_t id;
++    const char* name;
++};
++
++struct HdfConfigSceneInfo {
++    uint8_t id;
++    const char* name;
++};
++
++struct HdfConfigRoot {
++    const char* module;
++    const struct HdfConfigStreamInfo* streamInfo;
++    uint16_t streamInfoSize;
++    const struct HdfConfigSceneInfo* sceneInfo;
++    uint16_t sceneInfoSize;
++};
++
++const struct HdfConfigRoot* HdfGetModuleConfigRoot(void);
++
++#endif // HCS_CONFIG_PARAMS_HEADER_H
+diff -Naur a/drivers/peripheral/display/composer/hdi_service/src/display_composer_service.cpp b/drivers/peripheral/display/composer/hdi_service/src/display_composer_service.cpp
+--- a/drivers/peripheral/display/composer/hdi_service/src/display_composer_service.cpp	2025-11-13 15:20:03.000000000 +0800
++++ b/drivers/peripheral/display/composer/hdi_service/src/display_composer_service.cpp	2025-11-13 19:53:32.000000000 +0800
+@@ -328,6 +328,7 @@
+     remoteCb->OnHotPlug(outputId, connected);
+ }
+ 
++static std::map<uint32_t, sptr<IVBlankCallback>> mVBlankCbs;
+ void DisplayComposerService::OnVBlank(unsigned int sequence, uint64_t ns, void* data)
+ {
+     if (data == nullptr) {
+@@ -335,6 +336,12 @@
+         return;
+     }
+ 
++    auto iter = mVBlankCbs.find(sequence);
++    if (iter != mVBlankCbs.end()) {
++        iter->second->OnVBlank(sequence, ns);
++        return;
++    }
++
+     IVBlankCallback* remoteCb = reinterpret_cast<IVBlankCallback*>(data);
+     if (remoteCb == nullptr) {
+         DISPLAY_LOGE("vblankCb_ is nullptr");
+@@ -518,6 +525,7 @@
+     int32_t ret = vdiAdapter_->RegDisplayVBlankCallback(devId, OnVBlank, cb.GetRefPtr());
+     DISPLAY_CHK_RETURN(ret != HDF_SUCCESS, HDF_FAILURE, DISPLAY_LOGE(" fail"));
+     vBlankCb_ = cb;
++    mVBlankCbs.emplace(devId, cb);
+     return ret;
+ }
+ 

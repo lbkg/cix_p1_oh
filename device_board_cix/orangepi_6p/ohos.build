@@ -1,0 +1,14 @@
+{
+    "subsystem": "device_orangepi_6p",
+    "parts": {
+        "device_orangepi_6p": {
+            "module_list": [
+                "//device/board/cix/${device_name}:orangepi_6p_group"
+            ],
+            "test_list": [
+
+            ],
+            "inner_kits": []
+        }
+    }
+}

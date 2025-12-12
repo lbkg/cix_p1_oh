@@ -1,0 +1,446 @@
+diff -Naur a/foundation/communication/bluetooth_service/services/bluetooth/server/src/bluetooth_ble_central_manager_server.cpp b/foundation/communication/bluetooth_service/services/bluetooth/server/src/bluetooth_ble_central_manager_server.cpp
+--- a/foundation/communication/bluetooth_service/services/bluetooth/server/src/bluetooth_ble_central_manager_server.cpp	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/bluetooth_service/services/bluetooth/server/src/bluetooth_ble_central_manager_server.cpp	2025-11-13 19:54:02.000000000 +0800
+@@ -29,6 +29,13 @@
+ #include "permission_utils.h"
+ #include "bluetooth_ble_central_manager_server.h"
+ #include "safe_map.h"
++#include "interface_profile.h"
++#include "interface_profile_hid_host.h"
++#include "interface_profile_manager.h"
++#include "bt_def.h"
++
++#undef LOG_TAG
++#define LOG_TAG "BluetoothBleCentralManagerServer"
+ 
+ namespace OHOS {
+ namespace Bluetooth {
+@@ -117,6 +124,27 @@
+                 }
+             }
+         });
++
++        int pairState = BLE_PAIR_NONE;
++        int connState = static_cast<int>(BTConnectState::DISCONNECTED);
++        auto bleService = IAdapterManager::GetInstance()->GetBleAdapterInterface();
++        if (bleService != nullptr)
++        {
++            pairState = bleService->GetPairState(result.GetPeripheralDevice().GetRawAddress());
++            HILOGD("Address: %{public}s GetPairState: %{public}d",GetEncryptAddr(result.GetPeripheralDevice().GetRawAddress().GetAddress()).c_str(), pairState);
++        }
++
++        auto hidservice = static_cast<IProfileHidHost *>(IProfileManager::GetInstance()->GetProfileService(PROFILE_NAME_HID_HOST));
++        if (hidservice != nullptr)
++        {
++            connState = static_cast<int>(hidservice->GetDeviceState(result.GetPeripheralDevice().GetRawAddress()));
++            HILOGD("Address: %{public}s GetConnectionState: %{public}d",GetEncryptAddr(result.GetPeripheralDevice().GetRawAddress().GetAddress()).c_str(), connState);
++            if(pairState == BLE_PAIR_PAIRED && connState == static_cast<int>(BTConnectState::DISCONNECTED)){
++                HILOGI("auto connect Address: %{public}s",GetEncryptAddr(result.GetPeripheralDevice().GetRawAddress().GetAddress()).c_str());
++                hidservice->Connect(result.GetPeripheralDevice().GetRawAddress());
++            }
++        }
++
+     }
+ 
+     void OnBleBatchScanResultsEvent(std::vector<BleScanResultImpl> &results) override
+diff -Naur a/foundation/communication/bluetooth_service/services/bluetooth/server/src/bluetooth_host_server.cpp b/foundation/communication/bluetooth_service/services/bluetooth/server/src/bluetooth_host_server.cpp
+--- a/foundation/communication/bluetooth_service/services/bluetooth/server/src/bluetooth_host_server.cpp	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/bluetooth_service/services/bluetooth/server/src/bluetooth_host_server.cpp	2025-11-13 19:54:02.000000000 +0800
+@@ -50,6 +50,10 @@
+ #include "ipc_types.h"
+ #include "safe_map.h"
+ 
++
++#undef LOG_TAG
++#define LOG_TAG "bluetooth_host_server"
++
+ namespace OHOS {
+ namespace Bluetooth {
+ using namespace OHOS::bluetooth;
+diff -Naur a/foundation/communication/bluetooth_service/services/bluetooth/service/src/ble/ble_adapter.cpp b/foundation/communication/bluetooth_service/services/bluetooth/service/src/ble/ble_adapter.cpp
+--- a/foundation/communication/bluetooth_service/services/bluetooth/service/src/ble/ble_adapter.cpp	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/bluetooth_service/services/bluetooth/service/src/ble/ble_adapter.cpp	2025-11-13 19:54:02.000000000 +0800
+@@ -248,6 +248,8 @@
+ {
+     LOG_DEBUG("[BleAdapter] %{public}s", __func__);
+ 
++    StopScan();
++
+     std::lock_guard<std::recursive_mutex> lk(pimpl->syncMutex_);
+     if (!pimpl->btmEnableFlag_) {
+         GetContext()->OnDisable(ADAPTER_NAME_BLE, pimpl->btmEnableFlag_);
+@@ -306,7 +308,8 @@
+ bool BleAdapter::PostEnableTask() const
+ {
+     LOG_DEBUG("[BleAdapter] %{public}s", __func__);
+-
++    BleScanSettingsImpl settings;
++    StartScan(settings);
+     return true;
+ }
+ 
+@@ -580,12 +583,12 @@
+         if (pimpl->cvfull_.wait_for(lock, std::chrono::seconds(BLE_THREAD_WAIT_TIMEOUT)) ==
+             std::cv_status::timeout) {
+             LOG_ERROR("[BleAdapter] %{public}s:ReadRemoteDeviceNameByGatt timeout!", __func__);
+-            pimpl->gattClientService_->Disconnect(appID);
++            // pimpl->gattClientService_->Disconnect(appID);
+             return name;
+         }
+-        if (pimpl->readCharacteristicFlag_) {
+-            pimpl->gattClientService_->Disconnect(appID);
+-        }
++        // if (pimpl->readCharacteristicFlag_) {
++        //     pimpl->gattClientService_->Disconnect(appID);
++        // }
+         return pimpl->remoteDeviceName_;
+     }
+     return name;
+@@ -1170,7 +1173,7 @@
+ 
+         int addrType = it->second.GetAddressType();
+         ret = BleConfig::GetInstance().SetPeerAddressType(rawAddr.GetAddress(), addrType);
+-
++        LOG_INFO("[BleAdapter] %{public}s, addr = %{public}s, name = %{public}s", __func__, rawAddr.GetAddress().c_str(), it->second.GetName().c_str());
+         ret &= BleConfig::GetInstance().SetPeerName(rawAddr.GetAddress(), it->second.GetName());
+ 
+         int deviceType = it->second.GetDeviceType();
+@@ -1328,10 +1331,11 @@
+         it->second.SetConnectionHandle(connectionHandle);
+         it->second.SetRoles(role);
+         it->second.SetAddressType(addr.type);
+-        if (pimpl->bleCentralManager_ != nullptr) {
+-            it->second.SetName(pimpl->bleCentralManager_->GetDeviceName(peerAddr.GetAddress()));
+-        }
+         it->second.SetAclConnectState(BLE_CONNECTION_STATE_CONNECTED);
++        if (pimpl->bleCentralManager_ != nullptr)
++        {
++            it->second.SetName(GetDeviceName(peerAddr));
++        }
+ 
+         if ((it->second.GetPairedStatus() == BLE_PAIR_PAIRED) && (pimpl->bleSecurity_ != nullptr)) {
+             pimpl->bleSecurity_->GapLeRequestSecurity(connectionHandle, addr, role);
+@@ -1340,12 +1344,12 @@
+         BlePeripheralDevice peerDevice;
+         peerDevice.SetAddress(peerAddr);
+         peerDevice.SetAddressType(addr.type);
+-        if (pimpl->bleCentralManager_ != nullptr) {
+-            peerDevice.SetName(pimpl->bleCentralManager_->GetDeviceName(peerAddr.GetAddress()));
+-        }
+         peerDevice.SetRoles(role);
+         peerDevice.SetConnectionHandle(connectionHandle);
+         peerDevice.SetAclConnectState(BLE_CONNECTION_STATE_CONNECTED);
++        if (pimpl->bleCentralManager_ != nullptr) {
++            peerDevice.SetName(GetDeviceName(peerAddr));
++        }
+         pimpl->peerConnDeviceList_.insert(std::make_pair(peerAddr.GetAddress(), peerDevice));
+     }
+ }
+@@ -1422,6 +1426,7 @@
+         it->second.SetPairedStatus(BLE_PAIR_NONE);
+         peerlk.unlock();
+     }
++    SavePeerDeviceInfoToConf(pimpl->peerConnDeviceList_);
+     if (pimpl->blePeripheralCallback_ != nullptr) {
+         pimpl->blePeripheralCallback_->ForEach([device, pairState](IBlePeripheralCallback &observer) {
+             observer.OnPairStatusChanged(ADAPTER_BLE, device, pairState);
+diff -Naur a/foundation/communication/bluetooth_service/services/bluetooth/service/src/classic/classic_adapter.cpp b/foundation/communication/bluetooth_service/services/bluetooth/service/src/classic/classic_adapter.cpp
+--- a/foundation/communication/bluetooth_service/services/bluetooth/service/src/classic/classic_adapter.cpp	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/bluetooth_service/services/bluetooth/service/src/classic/classic_adapter.cpp	2025-11-13 19:54:02.000000000 +0800
+@@ -400,7 +400,7 @@
+ 
+ bool ClassicAdapter::SetScanMode(int mode)
+ {
+-    scanMode_ = mode;
++    curScanMode_ = mode;
+     GapDiscoverModeInfo discoverMode;
+     GapConnectableModeInfo connectableMode;
+     GapSetScanModeResultCallback cb = SetScanModeResultCallback;
+@@ -468,8 +468,16 @@
+         return;
+     }
+ 
++    scanMode_ = curScanMode_;
++
+     SendScanModeChanged(scanMode_);
+ 
++    if (scanMode_ != SCAN_MODE_NONE && scanMode_ != SCAN_MODE_CONNECTABLE)
++    {
++        discoveryState_ = DISCOVERY_STOPED;
++        StartBtDiscovery();
++    }
++
+     if ((scanMode_ != SCAN_MODE_NONE) && (scanMode_ != SCAN_MODE_CONNECTABLE) &&
+         (adapterProperties_.GetDiscoverableTimeout() != 0) && (timer_ != nullptr)) {
+         timer_->Start(adapterProperties_.GetDiscoverableTimeout());
+@@ -556,6 +564,12 @@
+     HILOGI("enter");
+ 
+     std::lock_guard<std::recursive_mutex> lk(pimpl->syncMutex_);
++
++    if (scanMode_ == SCAN_MODE_NONE || scanMode_ == SCAN_MODE_CONNECTABLE) {
++        HILOGE("failed, because of SCAN_MODE_NONE or SCAN_MODE_CONNECTABLE!");
++        return false;
++    }
++
+     if (discoveryState_ == DISCOVERYING || discoveryState_ == DISCOVERY_STARTED) {
+         HILOGE("failed, because of DISCOVERYING or DISCOVERY_STARTED!");
+         return false;
+@@ -1505,6 +1519,7 @@
+ void ClassicAdapter::SendPairStatusChanged(const BTTransport transport, const RawAddress &device, int status) const
+ {
+     HILOGI("status: %{public}d", status);
++    SavePairedDevices();
+     pimpl->remoteObservers_.ForEach([transport, device, status](IClassicRemoteDeviceObserver &observer) {
+         observer.OnPairStatusChanged(transport, device, status);
+     });
+@@ -2358,6 +2373,7 @@
+ 
+     switch (localIo) {
+         case GAP_IO_DISPLAYONLY:
++        case GAP_IO_DISPLAYYESNO:
+             autoReply = (remoteIo != GAP_IO_KEYBOARDONLY) ? true : false;
+             break;
+         case GAP_IO_KEYBOARDONLY:
+@@ -2410,7 +2426,13 @@
+ 
+ bool ClassicAdapter::IsHfpCodSupported(const RawAddress &device)
+ {
+-    std::shared_ptr<ClassicRemoteDevice> remoteDevice = FindRemoteDevice(device);
++    std::shared_ptr<ClassicRemoteDevice> remoteDevice;
++    std::lock_guard<std::recursive_mutex> lk(pimpl->syncMutex_);
++    auto it = devices_.find(device.GetAddress());
++    if (it != devices_.end())
++    {
++        remoteDevice = it->second;
++    }
+     if (remoteDevice == nullptr) {
+         HILOGE("remoteDevice is nullptr");
+         return false;
+diff -Naur a/foundation/communication/bluetooth_service/services/bluetooth/service/src/classic/classic_adapter.h b/foundation/communication/bluetooth_service/services/bluetooth/service/src/classic/classic_adapter.h
+--- a/foundation/communication/bluetooth_service/services/bluetooth/service/src/classic/classic_adapter.h	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/bluetooth_service/services/bluetooth/service/src/classic/classic_adapter.h	2025-11-13 19:54:02.000000000 +0800
+@@ -1061,6 +1061,7 @@
+     std::unique_ptr<utility::Timer> timer_ {};
+     std::unique_ptr<utility::Timer> hwTimer_ {};
+     int discoveryState_ {};
++    int curScanMode_ {};
+     int scanMode_ {};
+     long discoveryEndMs_ {};
+     bool pinMode_ {};
+diff -Naur a/foundation/communication/bluetooth_service/services/bluetooth/service/src/gavdp/a2dp_codec/sbccodecctrl/src/a2dp_encoder_sbc.cpp b/foundation/communication/bluetooth_service/services/bluetooth/service/src/gavdp/a2dp_codec/sbccodecctrl/src/a2dp_encoder_sbc.cpp
+--- a/foundation/communication/bluetooth_service/services/bluetooth/service/src/gavdp/a2dp_codec/sbccodecctrl/src/a2dp_encoder_sbc.cpp	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/bluetooth_service/services/bluetooth/service/src/gavdp/a2dp_codec/sbccodecctrl/src/a2dp_encoder_sbc.cpp	2025-11-13 19:54:03.000000000 +0800
+@@ -535,7 +535,7 @@
+ void A2dpSbcEncoder::EnqueuePacket(
+     Packet *pkt, size_t frames, const uint32_t bytes, uint32_t timeStamp, const uint16_t frameSize) const
+ {
+-    LOG_INFO("[EnqueuePacket][frameSize:%hu][FrameNum:%zu], mtu[%hu], totalSize[%u]",
++    LOG_INFO("[EnqueuePacket][frameSize:%{public}hu][FrameNum:%{public}zu], mtu[%{public}hu], totalSize[%{public}u]",
+         frameSize, frames, a2dpSbcEncoderCb_.mtuSize, PacketSize(pkt));
+     if (PacketSize(pkt) < static_cast<uint32_t>(a2dpSbcEncoderCb_.mtuSize)) {
+         Buffer *header = PacketHead(pkt);
+@@ -583,7 +583,7 @@
+                 pktLen = frameNum * frameSize;
+             }
+             count--;
+-            LOG_INFO("[EnqueuePacket] [pktLen:%u] [sFrameNum:%u] [remain:%u]", pktLen, frameNum, PacketSize(pkt));
++            LOG_INFO("[EnqueuePacket] [pktLen:%{public}u] [sFrameNum:%{public}u] [remain:%{public}u]", pktLen, frameNum, PacketSize(pkt));
+             Buffer *header = PacketHead(mediaPacket);
+             uint8_t *p = static_cast<uint8_t*>(BufferPtr(header));
+             *p = frameNum;
+diff -Naur a/foundation/communication/bluetooth_service/services/bluetooth/service/src/gavdp/a2dp_profile.cpp b/foundation/communication/bluetooth_service/services/bluetooth/service/src/gavdp/a2dp_profile.cpp
+--- a/foundation/communication/bluetooth_service/services/bluetooth/service/src/gavdp/a2dp_profile.cpp	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/bluetooth_service/services/bluetooth/service/src/gavdp/a2dp_profile.cpp	2025-11-13 19:54:03.000000000 +0800
+@@ -959,28 +959,28 @@
+ 
+ A2dpProfilePeer *A2dpProfile::FindPeerByAddress(const BtAddr &peerAddress) const
+ {
+-    HILOGI("[A2dpProfile] addr(%{public}s)",
++    HILOGD("[A2dpProfile] addr(%{public}s)",
+         GetEncryptAddr(RawAddress::ConvertToString(peerAddress.addr).GetAddress()).c_str());
+     A2dpProfilePeer *peer = nullptr;
+ 
+     for (const auto &it : peers_) {
+         if (strcmp(it.first.c_str(), RawAddress::ConvertToString(peerAddress.addr).GetAddress().c_str()) == 0) {
+             peer = it.second;
+-            HILOGI("[A2dpProfile] matched peers_addr(%{public}s)\n", GetEncryptAddr(it.first).c_str());
++            HILOGD("[A2dpProfile] matched peers_addr(%{public}s)\n", GetEncryptAddr(it.first).c_str());
+             return peer;
+         }
+-        HILOGI("[A2dpProfile] peers_addr(%{public}s)\n", GetEncryptAddr(it.first).c_str());
++        HILOGD("[A2dpProfile] peers_addr(%{public}s)\n", GetEncryptAddr(it.first).c_str());
+     }
+     return peer;
+ }
+ 
+ A2dpProfilePeer *A2dpProfile::FindPeerByHandle(uint16_t handle) const
+ {
+-    LOG_INFO("[A2dpProfile]%{public}s handle(%u)\n", __func__, handle);
++    LOG_DEBUG("[A2dpProfile]%{public}s handle(%u)\n", __func__, handle);
+     A2dpProfilePeer *peer = nullptr;
+ 
+     for (const auto &it : peers_) {
+-        LOG_INFO("[A2dpProfile]%{public}s handle(%u)\n", __func__, it.second->GetStreamHandle());
++        LOG_DEBUG("[A2dpProfile]%{public}s handle(%u)\n", __func__, it.second->GetStreamHandle());
+         if (handle == it.second->GetStreamHandle()) {
+             peer = it.second;
+             break;
+diff -Naur a/foundation/communication/bluetooth_service/services/bluetooth/service/src/gavdp/a2dp_service.cpp b/foundation/communication/bluetooth_service/services/bluetooth/service/src/gavdp/a2dp_service.cpp
+--- a/foundation/communication/bluetooth_service/services/bluetooth/service/src/gavdp/a2dp_service.cpp	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/bluetooth_service/services/bluetooth/service/src/gavdp/a2dp_service.cpp	2025-11-13 19:54:03.000000000 +0800
+@@ -700,6 +700,7 @@
+     } else {
+         return (int)BTStrategyType::CONNECTION_FORBIDDEN;
+     }
++
+ }
+ 
+ int A2dpService::SendDelay(const RawAddress &device, uint16_t delayValue)
+@@ -1066,7 +1067,7 @@
+ 
+ void A2dpService::ProcessEvent(utility::Message event, RawAddress &device)
+ {
+-    HILOGI("peerAddr(%{public}s)", GET_ENCRYPT_ADDR(device));
++    HILOGD("peerAddr(%{public}s)", GET_ENCRYPT_ADDR(device));
+     BtAddr addr = {};
+     device.ConvertToUint8(addr.addr);
+     A2dpAvdtMsg data = {};
+@@ -1075,14 +1076,14 @@
+     switch (event.what_) {
+         case A2DP_CONNECT_EVT:
+             if (connectManager_.A2dpConnect(device)) {
+-                LOG_INFO("[A2dpService] Start connect peer\n");
++                LOG_DEBUG("[A2dpService] Start connect peer\n");
+             } else {
+                 LOG_ERROR("[A2dpService] Start connect failed\n");
+             }
+             break;
+         case A2DP_DISCONNECT_EVT:
+             if (connectManager_.A2dpDisconnect(device)) {
+-                LOG_INFO("[A2dpService] Start disconnect peer\n");
++                LOG_DEBUG("[A2dpService] Start disconnect peer\n");
+             } else {
+                 LOG_ERROR("[A2dpService] Start disconnect failed\n");
+             }
+diff -Naur a/foundation/communication/bluetooth_service/services/bluetooth/stack/src/btm/btm_acl.c b/foundation/communication/bluetooth_service/services/bluetooth/stack/src/btm/btm_acl.c
+--- a/foundation/communication/bluetooth_service/services/bluetooth/stack/src/btm/btm_acl.c	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/bluetooth_service/services/bluetooth/stack/src/btm/btm_acl.c	2025-11-13 19:54:03.000000000 +0800
+@@ -1539,7 +1539,7 @@
+ 
+     HciReadRemoteExtendedFeaturesParam cmdParam = {
+         .connectionHandle = eventParam->connectionHandle,
+-        .pageNumber = 0,
++        .pageNumber = 1,
+     };
+     HCI_ReadRemoteExtendedFeatures(&cmdParam);
+ 
+diff -Naur a/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/cmd/hci_cmd.c b/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/cmd/hci_cmd.c
+--- a/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/cmd/hci_cmd.c	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/cmd/hci_cmd.c	2025-11-13 19:54:03.000000000 +0800
+@@ -128,7 +128,7 @@
+         return;
+     }
+ 
+-    HciCmdOnCommandStatus(opCode, HCI_TIMEOUT);
++    HciCmdOnCommandStatus(opCode, HCI_TIMEOUT, 0);
+ 
+     HciOnCmdTimeout();
+ }
+@@ -262,7 +262,7 @@
+     return result;
+ }
+ 
+-void HciCmdOnCommandStatus(uint16_t opCode, uint8_t status)
++void HciCmdOnCommandStatus(uint16_t opCode, uint8_t status, uint8_t numberOfHciCmd)
+ {
+     HciCmd *cmd = NULL;
+ 
+@@ -284,6 +284,7 @@
+     void *param = NULL;
+ 
+     if (cmd != NULL) {
++        HciSetNumberOfHciCmd(numberOfHciCmd);
+         AlarmCancel(cmd->alarm);
+ 
+         param = cmd->param;
+@@ -309,7 +310,7 @@
+     }
+ }
+ 
+-void HciCmdOnCommandComplete(uint16_t opCode)
++void HciCmdOnCommandComplete(uint16_t opCode, uint8_t numberOfHciCmd)
+ {
+     HciCmd *cmd = NULL;
+ 
+@@ -329,6 +330,7 @@
+     }
+ 
+     if (cmd != NULL) {
++        HciSetNumberOfHciCmd(numberOfHciCmd);
+         AlarmCancel(cmd->alarm);
+         ListRemoveNode(g_processingCmds, cmd);
+     }
+diff -Naur a/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/cmd/hci_cmd.h b/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/cmd/hci_cmd.h
+--- a/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/cmd/hci_cmd.h	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/cmd/hci_cmd.h	2025-11-13 19:54:03.000000000 +0800
+@@ -37,8 +37,8 @@
+ 
+ void HciSetNumberOfHciCmd(uint8_t numberOfHciCmd);
+ 
+-void HciCmdOnCommandComplete(uint16_t opCode);
+-void HciCmdOnCommandStatus(uint16_t opCode, uint8_t status);
++void HciCmdOnCommandComplete(uint16_t opCode, uint8_t numberOfHciCmd);
++void HciCmdOnCommandStatus(uint16_t opCode, uint8_t status, uint8_t numberOfHciCmd);
+ 
+ HciCmd *HciAllocCmd(uint16_t opCode, const void *param, size_t paramLength);
+ int HciSendCmd(HciCmd *cmd);
+diff -Naur a/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/evt/hci_evt.c b/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/evt/hci_evt.c
+--- a/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/evt/hci_evt.c	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/evt/hci_evt.c	2025-11-13 19:54:03.000000000 +0800
+@@ -160,8 +160,8 @@
+         return;
+     }
+ 
+-    HciSetNumberOfHciCmd(param->numHciCommandPackets);
+-    HciCmdOnCommandStatus(param->commandOpcode, param->status);
++    // HciSetNumberOfHciCmd(param->numHciCommandPackets);
++    HciCmdOnCommandStatus(param->commandOpcode, param->status, param->numHciCommandPackets);
+ 
+     HciEventCallbacks *callbacks = NULL;
+     HCI_FOREACH_EVT_CALLBACKS_START(callbacks);
+diff -Naur a/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/evt/hci_evt_cmd_complete.c b/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/evt/hci_evt_cmd_complete.c
+--- a/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/evt/hci_evt_cmd_complete.c	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/bluetooth_service/services/bluetooth/stack/src/hci/evt/hci_evt_cmd_complete.c	2025-11-13 19:54:03.000000000 +0800
+@@ -48,8 +48,8 @@
+     if (param == NULL) {
+         return;
+     }
+-    HciSetNumberOfHciCmd(param->numHciCommandPackets);
+-    HciCmdOnCommandComplete(param->commandOpcode);
++    // HciSetNumberOfHciCmd(param->numHciCommandPackets);
++    HciCmdOnCommandComplete(param->commandOpcode, param->numHciCommandPackets);
+ 
+     uint8_t returnParametesLength = BufferGetSize(payloadBuffer) - sizeof(HciCommandCompleteEventParam);
+     if (returnParametesLength == 0) {
+diff -Naur a/foundation/communication/bluetooth_service/services/bluetooth/stack/src/sdp/sdp_connect.c b/foundation/communication/bluetooth_service/services/bluetooth/stack/src/sdp/sdp_connect.c
+--- a/foundation/communication/bluetooth_service/services/bluetooth/stack/src/sdp/sdp_connect.c	2025-11-13 15:20:13.000000000 +0800
++++ b/foundation/communication/bluetooth_service/services/bluetooth/stack/src/sdp/sdp_connect.c	2025-11-13 19:54:03.000000000 +0800
+@@ -1630,9 +1630,14 @@
+             if (connect->timer != NULL) {
+                 AlarmCancel(connect->timer);
+             }
+-            request->packetState = SDP_PACKET_SEND;
+-            SdpAddRequest(request);
+-            SdpSendRequest(connect->lcid, request->transactionId, 0, NULL, request->packet);
++
++            if (SdpFindRequestByAddress(&request->addr) == NULL) {
++                request->packetState = SDP_PACKET_SEND;
++                SdpAddRequest(request);
++                SdpSendRequest(connect->lcid, request->transactionId, 0, NULL, request->packet);
++            } else {
++                SdpAddRequest(request);
++            }
+         } else if ((connect->inConnState == SDP_STATE_DISCONNECT) && (connect->outConnState == SDP_STATE_DISCONNECT)) {
+             /// Create new channel
+             SdpAddRequest(request);

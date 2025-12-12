@@ -1,0 +1,12 @@
+diff -Naur a/third_party/libinput/src/evdev-fallback.c b/third_party/libinput/src/evdev-fallback.c
+--- a/third_party/libinput/src/evdev-fallback.c	2025-11-13 15:21:22.000000000 +0800
++++ b/third_party/libinput/src/evdev-fallback.c	2025-11-13 19:58:17.000000000 +0800
+@@ -474,7 +474,7 @@
+ 	if (e->value == 2)
+ 		return;
+ 
+-	if (e->code == BTN_TOUCH) {
++	if (e->code == BTN_TOUCH || (device->seat_caps & EVDEV_DEVICE_TOUCH)) {
+ 		if (!device->is_mt)
+ 			fallback_process_touch_button(dispatch,
+ 						      device,
