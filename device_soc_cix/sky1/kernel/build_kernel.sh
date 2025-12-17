@@ -85,27 +85,34 @@ function copy_and_patch_kernel_source() {
     cd ${KERNEL_SRC_TMP_PATH}
 
     #HDF patch
-    #bash ${ROOT_DIR}/drivers/hdf_core/adapter/khdf/linux/patch_hdf.sh ${ROOT_DIR} ${KERNEL_SRC_TMP_PATH} ${KERNEL_PATCH_PATH} ${DEVICE_NAME}
+    bash ${ROOT_DIR}/drivers/hdf_core/adapter/khdf/linux/patch_hdf.sh ${ROOT_DIR} ${KERNEL_SRC_TMP_PATH} ${KERNEL_PATCH_PATH} ${DEVICE_NAME}
 
     #update linux-6.6 kernel stdarg.h path to linux/stdarg.h
-    #if [ ${KERNEL_VERSION} == "linux-6.6" ]; then
-    #    sed -i 's/<stdarg.h>/<linux\/stdarg.h>/' ${KERNEL_SRC_TMP_PATH}/bounds_checking_function/include/securec.h
-    #fi
+    if [ ${KERNEL_VERSION} == "linux-6.6" ]; then
+        sed -i 's/<stdarg.h>/<linux\/stdarg.h>/' ${KERNEL_SRC_TMP_PATH}/bounds_checking_function/include/securec.h
+    fi
 
     #kernel patch
     #cix_p1芯片相关内核代码
-    patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/cix_4.patch
+    patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/cix.patch
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/cix_scripts.patch
 
     # 修复编译报错
+    # 从3568补丁里面提取的缺少的头文件，d佬整理的，感谢D佬，d佬万岁！！！
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0001-fix-.h.patch
+    # 从3568补丁里面提取的，d佬整理的，感谢D佬，d佬万岁！！！
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0001-fix-build.patch
+    # 从3568补丁里面提取的ashmem驱动，d佬整理的，感谢D佬，d佬万岁！！！
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0001-ashmem.patch
+    # 从3568补丁里面提取的ashmem驱动，d佬整理的，感谢D佬，d佬万岁！！！
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0001-fix-kconfig.patch
+    # 从3568补丁里面提取的ashmem驱动，d佬整理的，感谢D佬，d佬万岁！！！
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0001-fix-scripts.patch
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0002-fix-watchdog.patch
-    patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0001-fix-build1.patch
-
+    # 修复hungtask_base驱动接口报错
+    patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0001-fix-hungtask_base.patch 
+    # 修复hdf编译报错
+    patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0003-fix-hdf.patch
 
     #newip
     if [ -f $NEWIP_PATCH_FILE ]; then
@@ -147,7 +154,6 @@ function copy_and_patch_kernel_source() {
         bash $CODE_SIGN_PATCH_FILE ${ROOT_DIR} ${KERNEL_SRC_TMP_PATH} ${DEVICE_NAME} ${KERNEL_VERSION}
     fi
 
-
     #config
     if [ ! -f "$DEFCONFIG_FORM_FILE" ]; then
         DEFCONFIG_FORM_FILE=
@@ -183,17 +189,17 @@ else
     echo "no changes to kernel, skip source copy."
 fi
 
-#if [ ${KERNEL_VERSION} == "linux-6.6" ]; then
-#sed -i 's/"stdarg.h"/"linux\/stdarg.h"/' ${ROOT_DIR}/drivers/hdf_core/framework/support/platform/src/fwk/platform_device.c
-#fi
+if [ ${KERNEL_VERSION} == "linux-6.6" ]; then
+sed -i 's/"stdarg.h"/"linux\/stdarg.h"/' ${ROOT_DIR}/drivers/hdf_core/framework/support/platform/src/fwk/platform_device.c
+fi
 
 cd ${KERNEL_SRC_TMP_PATH}
 
 eval $MAKE_OHOS_ENV ./make-ohos.sh sky1_evb $RAMDISK_ARG ${ENABLE_LTO_O0}
 
 # revert linux-6.6 hdf stdarg.h path
-#if [ ${KERNEL_VERSION} == "linux-6.6" ]; then
-#    sed -i 's/"linux\/stdarg.h"/"stdarg.h"/' ${ROOT_DIR}/drivers/hdf_core/framework/support/platform/src/fwk/platform_device.c
-#fi
+if [ ${KERNEL_VERSION} == "linux-6.6" ]; then
+    sed -i 's/"linux\/stdarg.h"/"stdarg.h"/' ${ROOT_DIR}/drivers/hdf_core/framework/support/platform/src/fwk/platform_device.c
+fi
 
 popd
