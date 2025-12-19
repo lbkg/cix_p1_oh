@@ -85,18 +85,26 @@ function copy_and_patch_kernel_source() {
     cd ${KERNEL_SRC_TMP_PATH}
 
     #HDF patch
-    bash ${ROOT_DIR}/drivers/hdf_core/adapter/khdf/linux/patch_hdf.sh ${ROOT_DIR} ${KERNEL_SRC_TMP_PATH} ${KERNEL_PATCH_PATH} ${DEVICE_NAME}
+    #bash ${ROOT_DIR}/drivers/hdf_core/adapter/khdf/linux/patch_hdf.sh ${ROOT_DIR} ${KERNEL_SRC_TMP_PATH} ${KERNEL_PATCH_PATH} ${DEVICE_NAME}
 
     #update linux-6.6 kernel stdarg.h path to linux/stdarg.h
-    if [ ${KERNEL_VERSION} == "linux-6.6" ]; then
-        sed -i 's/<stdarg.h>/<linux\/stdarg.h>/' ${KERNEL_SRC_TMP_PATH}/bounds_checking_function/include/securec.h
-    fi
+    #if [ ${KERNEL_VERSION} == "linux-6.6" ]; then
+    #    sed -i 's/<stdarg.h>/<linux\/stdarg.h>/' ${KERNEL_SRC_TMP_PATH}/bounds_checking_function/include/securec.h
+    #fi
 
     #kernel patch
     #cix_p1芯片相关内核代码
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/cix.patch
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/cix_scripts.patch
-
+    #修复cix oh社区内核6.6.89升级成6.6.101的补丁冲突
+    patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/cix_kernel_6.6.101_fix_error_patch/1_fix.patch
+    patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/cix_kernel_6.6.101_fix_error_patch/2_fix.patch
+    patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/cix_kernel_6.6.101_fix_error_patch/3_fix.patch
+    patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/cix_kernel_6.6.101_fix_error_patch/4_fix.patch
+    patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/cix_kernel_6.6.101_fix_error_patch/5_fix.patch
+    patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/cix_kernel_6.6.101_fix_error_patch/6_fix.patch
+    patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/cix_kernel_6.6.101_fix_error_patch/7_fix.patch
+    
     # 修复编译报错
     # 从3568补丁里面提取的缺少的头文件，d佬整理的，感谢D佬，d佬万岁！！！
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0001-fix-.h.patch

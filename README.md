@@ -17,9 +17,7 @@ source ~/.bashrc
 
 # 获取openharmony linux-6.6.89 代码
 rm -rf kernel/linux/linux-6.6
-git clone https://gitcode.com/openharmony/kernel_linux_6.6.git kernel/linux/linux-6.6
-cd kernel/linux/linux-6.6
-git checkout da39fb8045a66558cd49cb8a989e009630c52de3
+git clone -b OpenHarmony-v6.0-Release https://gitcode.com/openharmony/kernel_linux_6.6.git kernel/linux/linux-6.6
 
 rm -rf out && ./build.sh --product-name sky1_evb --ccache
 ```
@@ -38,3 +36,5 @@ bash build-storage.sh
 
 生成的镜像在out/images下
 ```
+
+
