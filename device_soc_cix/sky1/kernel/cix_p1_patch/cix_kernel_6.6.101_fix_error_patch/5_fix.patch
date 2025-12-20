@@ -318,11 +318,19 @@ diff -Naur a/drivers/pci/controller/cadence/pcie-cadence-host.c b/drivers/pci/co
 +	if ((rc->vendor_id==0)||(rc->vendor_id==0xffff)) {
 +		device_property_read_u32(dev, "vendor-id", &rc->vendor_id);
 +	}
++
++	if ((rc->device_id==0)||(rc->device_id==0xffff)) {
++		device_property_read_u32(dev, "device-id", &rc->device_id);
++	}
  
 -	rc->device_id = 0xffff;
 -	of_property_read_u32(np, "device-id", &rc->device_id);
-+	if ((rc->device_id==0)||(rc->device_id==0xffff)) {
-+		device_property_read_u32(dev, "device-id", &rc->device_id);
++	if (!pcie->reg_base) {
++		pcie->reg_base = devm_platform_ioremap_resource_byname(pdev, "reg");
++		if (IS_ERR(pcie->reg_base)) {
++			dev_err(dev, "missing \"reg\"\n");
++			return PTR_ERR(pcie->reg_base);
++		}
 +	}
  
 -	pcie->reg_base = devm_platform_ioremap_resource_byname(pdev, "reg");
@@ -336,14 +344,6 @@ diff -Naur a/drivers/pci/controller/cadence/pcie-cadence-host.c b/drivers/pci/co
 -	if (IS_ERR(rc->cfg_base))
 -		return PTR_ERR(rc->cfg_base);
 -	rc->cfg_res = res;
-+	if (!pcie->reg_base) {
-+		pcie->reg_base = devm_platform_ioremap_resource_byname(pdev, "reg");
-+		if (IS_ERR(pcie->reg_base)) {
-+			dev_err(dev, "missing \"reg\"\n");
-+			return PTR_ERR(pcie->reg_base);
-+		}
-+	}
-+
 +	if (!rc->cfg_base) { /* ECAM config space is remapped at glue layer */
 +		res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "cfg");
 +		rc->cfg_base = devm_pci_remap_cfg_resource(dev, res);
@@ -354,20 +354,22 @@ diff -Naur a/drivers/pci/controller/cadence/pcie-cadence-host.c b/drivers/pci/co
  
  	ret = cdns_pcie_host_link_setup(rc);
  	if (ret)
-@@ -570,5 +689,48 @@
+@@ -569,6 +688,49 @@
+ 
  	if (!bridge->ops)
  		bridge->ops = &cdns_pcie_host_ops;
- 
++	ret = pci_host_probe(bridge);
 +	if (ret < 0) {
 +		dev_err(dev, "pci_host_probe error\n");
 +		goto err_link;
 +	}
-+ 
-+ 	return 0;
++
++	return 0;
 +err_link:
 +	dev_err(dev, "PCIe start link failed\n");
-+
- 	return pci_host_probe(bridge);
+ 
+-	return pci_host_probe(bridge);
++	return ret;
  }
 +
 +int cdns_pcie_host_restore(struct cdns_pcie_rc *rc)

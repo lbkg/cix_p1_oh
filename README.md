@@ -17,7 +17,10 @@ source ~/.bashrc
 
 # 获取openharmony linux-6.6.89 代码
 rm -rf kernel/linux/linux-6.6
-git clone -b OpenHarmony-v6.0-Release https://gitcode.com/openharmony/kernel_linux_6.6.git kernel/linux/linux-6.6
+git clone -b OpenHarmony-v6.0-Release --depth=1 https://gitcode.com/openharmony/kernel_linux_6.6.git kernel/linux/linux-6.6
+
+rm -rf kernel/linux/common_modules
+git clone -b OpenHarmony-v6.0-Release --depth=1 https://gitcode.com/openharmony/kernel_linux_common_modules.git kernel/linux/common_modules
 
 rm -rf out && ./build.sh --product-name sky1_evb --ccache
 ```
