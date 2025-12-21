@@ -112,15 +112,17 @@ function copy_and_patch_kernel_source() {
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0001-fix-build.patch
     # 从3568补丁里面提取的ashmem驱动，d佬整理的，感谢D佬，d佬万岁！！！
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0001-ashmem.patch
-    # 从3568补丁里面提取的ashmem驱动，d佬整理的，感谢D佬，d佬万岁！！！
+    # 从3568补丁里面提取，d佬整理的，感谢D佬，d佬万岁！！！
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0001-fix-kconfig.patch
-    # 从3568补丁里面提取的ashmem驱动，d佬整理的，感谢D佬，d佬万岁！！！
+    # 从3568补丁里面提取，d佬整理的，感谢D佬，d佬万岁！！！
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0001-fix-scripts.patch
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0002-fix-watchdog.patch
     # 修复hungtask_base驱动接口报错
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0001-fix-hungtask_base.patch 
     # 修复hdf编译报错
     patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0003-fix-hdf.patch
+    # 修复code_sign编译报错
+    patch -p1 < ${ROOT_DIR}/device/soc/cix/sky1/kernel/cix_p1_patch/0004-fix-code_sign.pacth
 
     #newip
     if [ -f $NEWIP_PATCH_FILE ]; then
