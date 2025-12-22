@@ -30,6 +30,7 @@ declare -A dir_mapping=(
     ["$current_dir/device_board_cix"]="$destination/device/board/cix"
     ["$current_dir/device_soc_cix"]="$destination/device/soc/cix"
     ["$current_dir/vendor_cix"]="$destination/vendor/cix"
+    ["$current_dir/6.0_tag_kernel_linux_patches_linux-6.6_common_patch"]="$destination/kernel/linux/patches/linux-6.6/common_patch"
 )
 
 if [ "$undo" = true ]; then

@@ -85,12 +85,13 @@ function copy_and_patch_kernel_source() {
     cd ${KERNEL_SRC_TMP_PATH}
 
     #HDF patch
-    #bash ${ROOT_DIR}/drivers/hdf_core/adapter/khdf/linux/patch_hdf.sh ${ROOT_DIR} ${KERNEL_SRC_TMP_PATH} ${KERNEL_PATCH_PATH} ${DEVICE_NAME}
+    bash ${ROOT_DIR}/drivers/hdf_core/adapter/khdf/linux/patch_hdf.sh ${ROOT_DIR} ${KERNEL_SRC_TMP_PATH} ${KERNEL_PATCH_PATH} ${DEVICE_NAME}
 
+    # 编译hdf驱动需要，不编译hdf驱动话需要注释
     #update linux-6.6 kernel stdarg.h path to linux/stdarg.h
-    #if [ ${KERNEL_VERSION} == "linux-6.6" ]; then
-    #    sed -i 's/<stdarg.h>/<linux\/stdarg.h>/' ${KERNEL_SRC_TMP_PATH}/bounds_checking_function/include/securec.h
-    #fi
+    if [ ${KERNEL_VERSION} == "linux-6.6" ]; then
+        sed -i 's/<stdarg.h>/<linux\/stdarg.h>/' ${KERNEL_SRC_TMP_PATH}/bounds_checking_function/include/securec.h
+    fi
 
     #kernel patch
     #cix_p1芯片相关内核代码
