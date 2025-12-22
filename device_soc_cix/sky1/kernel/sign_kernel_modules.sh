@@ -34,12 +34,28 @@ if [ ! -f "$KERNEL_MODULES_TXT" ]; then
     exit 1
 fi
 
-while IFS= read -r line; do
+while IFS= read -r line || [ -n "$line" ]; do
     echo "$line"
-    if [[ "$line" == *"kernel/linux/linux-6.6"* ]]; then
-        line=$(echo ${line} | sed 's/kernel\/linux/out\/kernel\/OBJ/')
+
+    # 检查文件是否存在且是普通文件
+    if [ ! -f "${ROOT_DIR}/${line}" ]; then
+        echo "Error: ${ROOT_DIR}/${line} is not a file or does not exist"
+        continue
     fi
-    ${ROOT_DIR}/out/kernel/OBJ/linux-6.6/scripts/sign-file sha512 ${ROOT_DIR}/out/kernel/OBJ/linux-6.6/certs/signing_key.pem ${ROOT_DIR}/out/kernel/OBJ/linux-6.6/certs/signing_key.pem ${ROOT_DIR}/${line}
+
+    # 执行签名操作
+    ${ROOT_DIR}/out/kernel/OBJ/linux-6.6/scripts/sign-file sha512 \
+    ${ROOT_DIR}/out/kernel/OBJ/linux-6.6/certs/signing_key.pem \
+    ${ROOT_DIR}/out/kernel/OBJ/linux-6.6/certs/signing_key.pem \
+    ${ROOT_DIR}/${line}
+
+    # 检查签名是否成功
+    if [ $? -eq 0 ]; then
+        echo "Success: ${line} signed successfully"
+    else
+        echo "Error: Failed to sign ${line}"
+        exit 1
+    fi
 
     cp -rf ${ROOT_DIR}/${line} ${KO_OUT_DIR}/
 done < "$KERNEL_MODULES_TXT"
