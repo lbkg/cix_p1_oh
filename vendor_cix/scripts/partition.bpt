@@ -22,7 +22,7 @@
         },
         {
             "label": "system",
-            "size": "2000 MiB",
+            "size": "4000 MiB",
             "guid": "auto",
             "type_guid": "B921B045-1DF0-41C3-AF44-4C6F280D3FAE",
             "name": "system_sparse.img"
@@ -36,7 +36,7 @@
         },
         {
             "label": "vendor",
-            "size": "500 MiB",
+            "size": "4000 MiB",
             "guid": "auto",
             "type_guid": "DED78659-53C0-239A-3E1C-51005D4281C5",
             "name": "vendor_sparse.img"
@@ -50,7 +50,7 @@
         },
         {
             "label": "chip_ckm",
-            "size": "200 MiB",
+            "size": "4000 MiB",
             "guid": "auto",
             "type_guid": "B3C54657-8B47-48BC-9792-37B7C091AE69",
             "name": "chip_prod_sparse.img"
