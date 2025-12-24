@@ -1,0 +1,13 @@
+--- a/base/startup/init/services/sandbox/system-sandbox64.json	2025-12-24 10:10:09.570560705 +0800
++++ b/base/startup/init/services/sandbox/system-sandbox64.json	2025-12-24 10:09:54.081009159 +0800
+@@ -93,6 +93,10 @@
+             "sandbox-path" : "/sys_prod",
+             "sandbox-flags" : [ "bind", "rec", "private" ]
+         }, {
++            "src-path" : "/vendor/etc",
++            "sandbox-path" : "/vendor/etc",
++            "sandbox-flags" : [ "bind", "rec", "private" ]
++        }, {
+             "src-path" : "/vendor",
+             "sandbox-path" : "/chipset",
+             "sandbox-flags" : [ "bind", "rec", "private" ]

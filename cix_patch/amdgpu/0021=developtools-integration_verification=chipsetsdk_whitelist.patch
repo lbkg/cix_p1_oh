@@ -1,0 +1,55 @@
+
+--- a/developtools/integration_verification/tools/deps_guard/rules/ChipsetSDK/chipsetsdk_info.json
++++ b/developtools/integration_verification/tools/deps_guard/rules/ChipsetSDK/chipsetsdk_info.json
+@@ -168,6 +168,38 @@
+             "//third_party/libdrm/include/drm/"
+         ]
+     },
++    {
++        "name": "libdrm:libdrm_radeon",
++        "so_file_name": "libdrm_radeon.so",
++        "path": "//third_party/libdrm/radeon:libdrm_radeon",
++        "headers": [
++            "//third_party/libdrm/",
++            "//third_party/libdrm/include/",
++            "//third_party/libdrm/include/drm/",
++            "//third_party/libdrm/radeon"
++        ]
++    },
++    {
++        "name": "libdrm:libdrm_amdgpu",
++        "so_file_name": "libdrm_amdgpu.so",
++        "path": "//third_party/libdrm/amdgpu:libdrm_amdgpu",
++        "headers": [
++            "//third_party/libdrm/",
++            "//third_party/libdrm/include/",
++            "//third_party/libdrm/include/drm/",
++            "//third_party/libdrm/amdgpu"
++        ]
++    },
++    {
++        "name": "libelf:libelf",
++        "so_file_name": "libelf.so",
++        "path": "//third_party/elfutils:libelf",
++        "headers": [
++            "//third_party/elfutils",
++            "//third_party/elfutils/lib",
++            "//third_party/elfutils/libelf"
++        ]
++    },
+     {
+         "name": "libpng:libpng",
+         "so_file_name": "libpng.z.so",
+
+--- a/developtools/integration_verification/tools/deps_guard/rules/ChipsetSDK/whitelist.json
++++ b/developtools/integration_verification/tools/deps_guard/rules/ChipsetSDK/whitelist.json
+@@ -20,6 +20,9 @@
+
+ 	// Third party libraries
+ 	"libdrm.so",
++        "libdrm_radeon.so",
++        "libdrm_amdgpu.so",
++        "libelf.so",
+ 	"libpng.z.so",
+ 	"libxml2.z.so",
+ 	"libexif.z.so",

@@ -1,0 +1,91 @@
+diff -Naur a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_0/cpp_target/display/composer/v1_0/display_composer_type.h.txt a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_0/cpp_target/display/composer/v1_0/display_composer_type.h.txt
+--- a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_0/cpp_target/display/composer/v1_0/display_composer_type.h.txt	2025-11-13 15:20:06.000000000 +0800
++++ a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_0/cpp_target/display/composer/v1_0/display_composer_type.h.txt	2025-12-23 21:53:00.845893210 +0800
+@@ -290,6 +290,7 @@
+     DISP_INTF_VGA,
+     DISP_INTF_MIPI,
+     DISP_INTF_PANEL,
++    DISP_INTF_DP,
+     DISP_INTF_BUTT,
+ };
+ 
+diff -Naur a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_0/dump_ast_target/dump.txt a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_0/dump_ast_target/dump.txt
+--- a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_0/dump_ast_target/dump.txt	2025-11-13 15:20:06.000000000 +0800
++++ a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_0/dump_ast_target/dump.txt	2025-12-23 21:53:07.469682232 +0800
+@@ -386,6 +386,7 @@
+   DISP_INTF_VGA,
+   DISP_INTF_MIPI,
+   DISP_INTF_PANEL,
++  DISP_INTF_DP,
+   DISP_INTF_BUTT,
+ };
+ 
+diff -Naur a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_0/foo/display/composer/v1_0/DisplayComposerType.idl a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_0/foo/display/composer/v1_0/DisplayComposerType.idl
+--- a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_0/foo/display/composer/v1_0/DisplayComposerType.idl	2025-11-13 15:20:06.000000000 +0800
++++ a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_0/foo/display/composer/v1_0/DisplayComposerType.idl	2025-12-23 21:53:15.629423007 +0800
+@@ -305,6 +305,7 @@
+     DISP_INTF_VGA,                  /**< VGA interface */
+     DISP_INTF_MIPI,                 /**< MIPI interface */
+     DISP_INTF_PANEL,                /**< PANEL interface */
++    DISP_INTF_DP,
+     DISP_INTF_BUTT,
+ };
+ 
+diff -Naur a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_1/dump_ast_target/dump.txt a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_1/dump_ast_target/dump.txt
+--- a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_1/dump_ast_target/dump.txt	2025-11-13 15:20:06.000000000 +0800
++++ a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_1/dump_ast_target/dump.txt	2025-12-23 21:54:10.683692579 +0800
+@@ -540,6 +540,7 @@
+   DISP_INTF_VGA,
+   DISP_INTF_MIPI,
+   DISP_INTF_PANEL,
++  DISP_INTF_DP,
+   DISP_INTF_BUTT,
+ };
+ 
+diff -Naur a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_1/foo/display/composer/v1_0/DisplayComposerType.idl a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_1/foo/display/composer/v1_0/DisplayComposerType.idl
+--- a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_1/foo/display/composer/v1_0/DisplayComposerType.idl	2025-11-13 15:20:06.000000000 +0800
++++ a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_1/foo/display/composer/v1_0/DisplayComposerType.idl	2025-12-23 21:53:22.685199445 +0800
+@@ -305,6 +305,7 @@
+     DISP_INTF_VGA,                  /**< VGA interface */
+     DISP_INTF_MIPI,                 /**< MIPI interface */
+     DISP_INTF_PANEL,                /**< PANEL interface */
++    DISP_INTF_DP,
+     DISP_INTF_BUTT,
+ };
+ 
+diff -Naur a/foundation/graphic/graphic_2d/rosen/modules/composer/hdi_backend/include/hdi_display_type.h a/foundation/graphic/graphic_2d/rosen/modules/composer/hdi_backend/include/hdi_display_type.h
+--- a/foundation/graphic/graphic_2d/rosen/modules/composer/hdi_backend/include/hdi_display_type.h	2025-11-13 15:20:19.000000000 +0800
++++ a/foundation/graphic/graphic_2d/rosen/modules/composer/hdi_backend/include/hdi_display_type.h	2025-12-23 21:50:47.070270003 +0800
+@@ -49,6 +49,7 @@
+     GRAPHIC_DISP_INTF_VGA,            /**< VGA interface */
+     GRAPHIC_DISP_INTF_MIPI,           /**< MIPI interface */
+     GRAPHIC_DISP_INTF_PANEL,          /**< PANEL interface */
++    GRAPHIC_DISP_INTF_DP,             /**< DP interface */
+     GRAPHIC_DISP_INTF_BUTT,
+ } GraphicInterfaceType;
+ 
+diff -Naur a/foundation/graphic/graphic_2d/rosen/modules/render_service/core/screen_manager/rs_screen.cpp a/foundation/graphic/graphic_2d/rosen/modules/render_service/core/screen_manager/rs_screen.cpp
+--- a/foundation/graphic/graphic_2d/rosen/modules/render_service/core/screen_manager/rs_screen.cpp	2025-11-13 15:20:19.000000000 +0800
++++ a/foundation/graphic/graphic_2d/rosen/modules/render_service/core/screen_manager/rs_screen.cpp	2025-12-23 21:51:50.200175642 +0800
+@@ -560,6 +560,10 @@
+             dumpString += "DISP_INTF_BT656, ";
+             break;
+         }
++        case GRAPHIC_DISP_INTF_DP: {
++            dumpString += "DISP_INTF_DP, ";
++            break;
++        }
+         default:
+             dumpString += "INVILID_DISP_INTF, ";
+             break;
+diff -Naur a/foundation/graphic/graphic_2d/rosen/modules/render_service_base/include/screen_manager/screen_types.h a/foundation/graphic/graphic_2d/rosen/modules/render_service_base/include/screen_manager/screen_types.h
+--- a/foundation/graphic/graphic_2d/rosen/modules/render_service_base/include/screen_manager/screen_types.h	2025-11-13 15:20:19.000000000 +0800
++++ a/foundation/graphic/graphic_2d/rosen/modules/render_service_base/include/screen_manager/screen_types.h	2025-12-23 21:53:33.712851114 +0800
+@@ -116,6 +116,7 @@
+     DISP_INTF_VGA,
+     DISP_INTF_MIPI,
+     DISP_INTF_PANEL,
++    DISP_INTF_DP,
+     DISP_INTF_BUTT,
+     DISP_INVALID,
+ } ScreenInterfaceType;

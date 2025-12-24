@@ -1,0 +1,96 @@
+--- a/base/hiviewdfx/hilog/services/hilogd/etc/hilog.para	2025-02-17 17:34:18.092561839 +0800
++++ b/base/hiviewdfx/hilog/services/hilogd/etc/hilog.para	2025-02-25 14:06:06.039210520 +0800
+@@ -12,12 +12,18 @@
+ # limitations under the License.
+ 
+ 
+-hilog.private.on=true
+-hilog.debug.on=false
++# 关闭私有打印开关，可以看到所有占位符为%{private}的日志
++hilog.private.on=false 
++# 打开全局hilog debug开关（类似于总开关，包含应用层、系统层、private、loggable等等）
++hilog.debug.on=true 
++# 打开系统内核日志开关
+ persist.sys.hilog.kmsg.on=true
+-persist.sys.hilog.debug.on=false
++# 打开系统hilog debug开关
++persist.sys.hilog.debug.on=true 
+ hilog.flowctrl.proc.on=false
+ hilog.flowctrl.domain.on=false
+ 
+-hilog.loggable.global=I
++# hilog最低日志等级设为debug
++hilog.loggable.global=D
++# hilog缓冲区的大小
+ hilog.buffersize.global=262144
+\ No newline at end of file
+
+
+
+--- a/base/hiviewdfx/hilog/interfaces/native/innerkits/include/hilog/log_cpp.h
++++ b/base/hiviewdfx/hilog/interfaces/native/innerkits/include/hilog/log_cpp.h
+@@ -42,8 +42,8 @@ using HiLogLabel = struct {
+  * Error: Designates very serious errors.
+  * Fatal: Designates major fatal anomaly.
+  *
+- * @param label HiLogLabel for the log
+- * @param fmt Format string for the log
++ * param label: HiLogLabel for the log
++ * param fmt: Format string for the log
+  */
+ class HiLog final {
+ public:
+
+
+
+
+--- a/base/hiviewdfx/hilog/services/hilogd/etc/BUILD.gn
++++ b/base/hiviewdfx/hilog/services/hilogd/etc/BUILD.gn
+@@ -18,6 +18,7 @@ group("hilogd_etc") {
+     ":hilog.para",
+     ":hilog.para.dac",
+     ":hilogd.cfg",
++    ":hilogd.sh",
+   ]
+ }
+ 
+@@ -53,3 +54,14 @@ ohos_prebuilt_etc("hilog.para.dac") {
+     "updater",
+   ]
+ }
++
++ohos_prebuilt_etc("hilogd.sh") {
++  source = "hilogd.sh"
++  relative_install_dir = "init"
++  part_name = "hilog"
++  subsystem_name = "hiviewdfx"
++  install_images = [
++    "system",
++    "updater",
++  ]
++}
+
+
+
+--- a/base/hiviewdfx/hilog/services/hilogd/etc/hilogd.cfg
++++ b/base/hiviewdfx/hilog/services/hilogd/etc/hilogd.cfg
+@@ -6,6 +6,11 @@
+                 "mkdir /data/log/hilog/ 0755 logd log",
+                 "start hilogd"
+             ]
++        }, {
++            "name" : "post-fs-data",
++            "cmds" : [
++                "exec /bin/sh /system/etc/init/hilogd.sh "
++            ]
+         }, {
+             "name" : "services:hilogd",
+             "cmds" : [
+
+--- /dev/null
++++ b/base/hiviewdfx/hilog/services/hilogd/etc/hilogd.sh
+@@ -0,0 +1,3 @@
++#/bin/sh 
++hilog -w start -l 10M -n 1000
++hilog -w start -t kmsg -l 10M -n 500
+\ No newline at end of file

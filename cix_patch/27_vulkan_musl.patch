@@ -1,0 +1,20 @@
+--- a/third_party/musl/libc.map.txt	2025-07-12 12:28:55.229595513 +0800
++++ b/third_party/musl/libc.map.txt	2025-07-24 21:32:24.927843517 +0800
+@@ -1374,7 +1374,7 @@
+     pthread_barrierattr_getpshared;
+     pthread_barrierattr_init;
+     pthread_barrierattr_setpshared;
+-    # pthread_cancel;
++    pthread_cancel;
+     pthread_cond_broadcast;
+     pthread_cond_clockwait;
+     pthread_cond_destroy;
+@@ -1454,7 +1454,7 @@
+     pthread_setaffinity_np;
+     pthread_setattr_default_np;
+     pthread_setcancelstate;
+-    # pthread_setcanceltype;
++    pthread_setcanceltype;
+     pthread_setconcurrency;
+     pthread_setname_np;
+     pthread_setschedparam;

@@ -1,0 +1,80 @@
+diff -Naur a/drivers/interface/display/composer/v1_0/DisplayComposerType.idl b/drivers/interface/display/composer/v1_0/DisplayComposerType.idl
+--- a/drivers/interface/display/composer/v1_0/DisplayComposerType.idl	2025-12-23 20:51:07.892976917 +0800
++++ b/drivers/interface/display/composer/v1_0/DisplayComposerType.idl	2025-12-23 21:01:11.901685701 +0800
+@@ -305,6 +305,7 @@
+     DISP_INTF_VGA,                  /**< VGA interface */
+     DISP_INTF_MIPI,                 /**< MIPI interface */
+     DISP_INTF_PANEL,                /**< PANEL interface */
++    DISP_INTF_DP,                   /**< DP interface */
+     DISP_INTF_BUTT,
+ };
+ 
+diff -Naur a/drivers/peripheral/display/composer/test/fuzztest/common/display_common_fuzzer.h b/drivers/peripheral/display/composer/test/fuzztest/common/display_common_fuzzer.h
+--- a/drivers/peripheral/display/composer/test/fuzztest/common/display_common_fuzzer.h	2025-12-23 20:51:08.432960648 +0800
++++ b/drivers/peripheral/display/composer/test/fuzztest/common/display_common_fuzzer.h	2025-12-23 21:01:31.225477490 +0800
+@@ -96,7 +96,7 @@
+     DISP_INTF_YPBPR, DISP_INTF_RGB,
+     DISP_INTF_CVBS, DISP_INTF_SVIDEO,
+     DISP_INTF_VGA, DISP_INTF_MIPI,
+-    DISP_INTF_PANEL, DISP_INTF_BUTT,
++    DISP_INTF_PANEL, DISP_INTF_DP, DISP_INTF_BUTT,
+ };
+ 
+ const TransformType CONVERT_TABLE_ROTATE[] = {
+diff -Naur a/drivers/peripheral/display/composer/vdi_base/src/drm_connector.cpp b/drivers/peripheral/display/composer/vdi_base/src/drm_connector.cpp
+--- a/drivers/peripheral/display/composer/vdi_base/src/drm_connector.cpp	2025-12-23 20:51:08.444960286 +0800
++++ b/drivers/peripheral/display/composer/vdi_base/src/drm_connector.cpp	2025-12-23 21:07:36.042456348 +0800
+@@ -174,6 +174,9 @@
+         case DISP_INTF_HDMI:
+             name = "HDMI";
+             break;
++        case DISP_INTF_DP:
++            name = "DP";
++            break;
+         case DISP_INTF_MIPI:
+             name = "MIPI";
+             break;
+@@ -196,6 +199,9 @@
+         case DRM_MODE_CONNECTOR_HDMIB:
+             hdiType = DISP_INTF_HDMI;
+             break;
++        case DRM_MODE_CONNECTOR_DisplayPort:
++            hdiType = DISP_INTF_DP;
++            break;
+         default:
+             hdiType = DISP_INTF_BUTT;
+             break;
+diff -Naur a/drivers/peripheral/display/hal/default_standard/src/display_device/drm/drm_connector.cpp b/drivers/peripheral/display/hal/default_standard/src/display_device/drm/drm_connector.cpp
+--- a/drivers/peripheral/display/hal/default_standard/src/display_device/drm/drm_connector.cpp	2025-12-23 20:51:08.452960044 +0800
++++ b/drivers/peripheral/display/hal/default_standard/src/display_device/drm/drm_connector.cpp	2025-12-23 21:06:31.810886732 +0800
+@@ -149,6 +149,9 @@
+         case DISP_INTF_HDMI:
+             name = "HDMI";
+             break;
++        case DISP_INTF_DP:
++            name = "DP";
++            break;
+         case DISP_INTF_MIPI:
+             name = "MIPI";
+             break;
+@@ -171,6 +174,9 @@
+         case DRM_MODE_CONNECTOR_HDMIB:
+             hdiType = DISP_INTF_HDMI;
+             break;
++        case DRM_MODE_CONNECTOR_DisplayPort:
++            hdiType = DISP_INTF_DP;
++            break;
+         default:
+             hdiType = DISP_INTF_BUTT;
+             break;
+diff -Naur a/drivers/peripheral/display/interfaces/include/display_type.h b/drivers/peripheral/display/interfaces/include/display_type.h
+--- a/drivers/peripheral/display/interfaces/include/display_type.h	2025-12-23 20:51:08.476959321 +0800
++++ b/drivers/peripheral/display/interfaces/include/display_type.h	2025-12-23 21:02:20.984968360 +0800
+@@ -437,6 +437,7 @@
+     DISP_INTF_VGA,            /**< VGA interface */
+     DISP_INTF_MIPI,           /**< MIPI interface */
+     DISP_INTF_PANEL,          /**< PANEL interface */
++    DISP_INTF_DP,                   /**< DP interface */
+     DISP_INTF_BUTT,
+ } InterfaceType;
+ 

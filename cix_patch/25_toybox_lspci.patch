@@ -1,0 +1,32 @@
+--- a/third_party/toybox/toys/other/lspci.c	2025-06-30 17:12:48.037944884 +0800
++++ a/third_party/toybox/toys/other/lspci.c	2025-06-30 17:13:42.807941470 +0800
+@@ -23,7 +23,7 @@
+     usage: lspci [-n] [-i FILE ]
+ 
+     -n	Numeric output (repeat for readable and numeric)
+-    -i	PCI ID database (default /usr/share/misc/pci.ids)
++    -i	PCI ID database (default /vendor/etc/pci.ids)
+ 
+ */
+ 
+@@ -120,7 +120,7 @@
+ void lspci_main(void)
+ {
+   if (CFG_LSPCI_TEXT && TT.n != 1) {
+-    if (!TT.i) TT.i = "/usr/share/misc/pci.ids";
++    if (!TT.i) TT.i = "/vendor/etc/pci.ids";
+     if (!(TT.db = fopen(TT.i, "r"))) perror_msg("%s", TT.i);
+   }
+
+--- a/third_party/toybox/generated/help.h	2025-06-30 17:13:08.487943580 +0800
++++ a/third_party/toybox/generated/help.h	2025-06-30 17:13:26.137942414 +0800
+@@ -230,7 +230,7 @@
+ 
+ #define HELP_lsusb "usage: lsusb\n\nList USB hosts/devices."
+ 
+-#define HELP_lspci "usage: lspci [-ekmn] [-i FILE ] \n\nList PCI devices.\n-e	Print all 6 digits in class\n-i	PCI ID database (default /usr/share/misc/pci.ids)\n-k	Print kernel driver\n-m	Machine parseable format\n-n	Numeric output (repeat for readable and numeric)"
++#define HELP_lspci "usage: lspci [-ekmn] [-i FILE ] \n\nList PCI devices.\n-e	Print all 6 digits in class\n-i	PCI ID database (default /vendor/etc/pci.ids)\n-k	Print kernel driver\n-m	Machine parseable format\n-n	Numeric output (repeat for readable and numeric)"
+ 
+ #define HELP_lsmod "usage: lsmod\n\nDisplay the currently loaded modules, their sizes and their dependencies."
+ 
+
