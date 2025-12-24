@@ -36,6 +36,7 @@
             ],
             "third_party": [
                 "libdrm",
+                "elfutils",
                 "bounds_checking_function"
             ]
         },

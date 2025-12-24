@@ -34,13 +34,17 @@ group("kernel_modules"){
 group("sky1_soc_group") {
     deps = [
         "kernel:build_kernel",
-        "display:display_buffer_model",
-        "display:display_composer_model",
+        # mali 720的display
+        #"display:display_buffer_model",
+        #"display:display_composer_model",
+        "amd_gpu:mesa-pvr-gpu-libs",
+        "amdgpu_display:display_buffer_model",
+        "amdgpu_display:display_composer_model",
         "resources:resources",
     ]
     if(enable_prebuild){
         deps += [
-            "prebuild:cix_prebuild",
+            #"prebuild:cix_prebuild",
         ]
     }
 
@@ -54,9 +58,9 @@ group("sky1_soc_group") {
     } else {
         print("Warning: Folder $gpu_ddk_path does not exist")
         deps += [
-            "prebuild:mali_csffw",
-            "prebuild:mali-cix",
-            "prebuild:mali_vulkan",
+            #"prebuild:mali_csffw",
+            #"prebuild:mali-cix",
+            #"prebuild:mali_vulkan",
         ]
     }
 
@@ -64,8 +68,8 @@ group("sky1_soc_group") {
     omx_exist = exec_script(check_file_script,
         ["--filename",rebase_path("$cix_omx_path/BUILD.gn")], "string")
     if (omx_exist == "True") {
-        deps += [ "$cix_omx_path:lib_omx" ]
+        #deps += [ "$cix_omx_path:lib_omx" ]
     } else {
-        deps += [ "prebuild/cix_omx:omx_prebuild" ]
+        #deps += [ "prebuild/cix_omx:omx_prebuild" ]
     }
 }
