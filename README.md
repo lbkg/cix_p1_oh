@@ -40,4 +40,6 @@ bash build-storage.sh
 生成的镜像在out/images下
 ```
 
-
+# 检查 atomic 支持
+modetest -M amdgpu -s 82:1920x1080-60 -F stripes=1920x1080
+modetest -M amdgpu -a -p

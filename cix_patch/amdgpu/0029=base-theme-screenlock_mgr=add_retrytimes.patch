@@ -1,0 +1,19 @@
+
+--- a/base/theme/screenlock_mgr/services/src/screenlock_system_ability.cpp
++++ b/base/theme/screenlock_mgr/services/src/screenlock_system_ability.cpp
+@@ -222,7 +222,7 @@ void ScreenLockSystemAbility::OnSystemReady()
+ {
+     SCLOCK_HILOGI("ScreenLockSystemAbility OnSystemReady started.");
+     bool isExitFlag = false;
+-    int tryTime = 50;
++    int tryTime = 65;
+     int minTryTime = 0;
+     while (!isExitFlag && (tryTime > minTryTime)) {
+         if (systemEventListener_ != nullptr && systemReady_) {
+@@ -613,4 +613,4 @@ bool ScreenLockSystemAbility::CheckPermission(const std::string &permissionName)
+     return true;
+ }
+ } // namespace ScreenLock
+-} // namespace OHOS
+\ No newline at end of file
++} // namespace OHOS

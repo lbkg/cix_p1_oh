@@ -1,0 +1,12 @@
+
+--- a/foundation/graphic/graphic_2d/rosen/modules/render_service/core/pipeline/rs_base_render_util.h
++++ b/foundation/graphic/graphic_2d/rosen/modules/render_service/core/pipeline/rs_base_render_util.h
+@@ -117,7 +117,7 @@ public:
+     static BufferRequestConfig GetFrameBufferRequestConfig(const ScreenInfo& screenInfo, bool isPhysical = true,
+         bool isProtected = false,
+         GraphicColorGamut colorGamut = GRAPHIC_COLOR_GAMUT_SRGB,
+-        GraphicPixelFormat pixelFormat = GRAPHIC_PIXEL_FMT_RGBA_8888);
++        GraphicPixelFormat pixelFormat = GRAPHIC_PIXEL_FMT_BGRA_8888);
+
+     static GraphicTransformType GetSurfaceBufferTransformType(
+         const sptr<IConsumerSurface>& consumer, const sptr<SurfaceBuffer>& buffer);

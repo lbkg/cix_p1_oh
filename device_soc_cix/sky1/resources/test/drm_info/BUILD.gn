@@ -1,0 +1,33 @@
+import("//build/ohos.gni")
+
+# https://gitlab.freedesktop.org/emersion/drm_info/-/tree/v2.8.0?ref_type=tags
+ohos_executable("drm_info") {
+
+  ldflags = [
+    "-lm",
+  ]
+
+  include_dirs = [
+    "./drm_info-v2.8.0",
+  ]
+
+  sources = [
+      "drm_info-v2.8.0/json.c",
+      "drm_info-v2.8.0/main.c",
+      "drm_info-v2.8.0/modifiers.c",
+      "drm_info-v2.8.0/pretty.c",
+  ]
+  
+
+  cflags_c = [ 
+  ]  
+    
+  deps = [
+    "//third_party/libdrm:libdrm",
+    "//third_party/cJSON:cjson_static",
+  ]
+
+  install_images = [ "system" ]
+  install_enable = true
+  part_name = "sky1_soc"
+}

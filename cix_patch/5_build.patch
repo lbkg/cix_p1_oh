@@ -200,11 +200,27 @@ diff -Naur a/build/build_scripts/release.sh b/build/build_scripts/release.sh
 diff -Naur a/build/compile_standard_whitelist.json b/build/compile_standard_whitelist.json
 --- a/build/compile_standard_whitelist.json	2025-11-13 15:19:41.000000000 +0800
 +++ b/build/compile_standard_whitelist.json	2025-11-13 19:52:20.000000000 +0800
-@@ -38,7 +38,23 @@
+@@ -38,7 +38,39 @@
          "//foundation/arkui/napi/sample/native_module_systemtest:systemtestnapi",
          "//ide/tools/previewer:lite_previewer",
          "//vendor/hihope/rk3568/bluetooth:libbt_vendor",
 -        "//vendor/hihope/ipcamera/bluetooth:libbt_vendor"
++        "//device/soc/cix/sky1/resources/test:evtest",
++        "//device/soc/cix/sky1/resources/test:modetest",
++        "//device/soc/cix/sky1/resources/test:framebuffer_test",
++        "//device/soc/cix/sky1/resources/test:modeset_single_buffer",
++        "//device/soc/cix/sky1/resources/test:modeset_atomic_plane",
++        "//device/soc/cix/sky1/resources/test:modeset_atomic_multi_connectors_plane",
++        "//device/soc/cix/sky1/resources/test:modeset_atomic_crtc",
++        "//device/soc/cix/sky1/resources/test:modeset_crt_info",
++        "//device/soc/cix/sky1/resources/test/native_window_wrapper:native_window_wrapper",
++        "//device/soc/cix/sky1/resources/test/native_window_ohos:gl_test",
++        "//device/soc/cix/sky1/resources/test/glmark2:glmark2_group",
++        "//device/soc/cix/sky1/resources/test:modeset_atomic",
++        "//device/soc/cix/sky1/resources/test:modeset_double_buffered",
++        "//device/soc/cix/sky1/resources/test:modeset_vsync",
++        "//device/soc/cix/sky1/resources/test:modeset_myself",
++        "//device/soc/cix/sky1/resources/test/drm_info:drm_info",
 +        "//device/soc/cix/sky1/amdgpu_display:display_composer_vendor",
 +        "//device/soc/cix/sky1/amdgpu_display:display_gfx",
 +        "//device/soc/cix/sky1/amdgpu_display:libdisplay_buffer_vdi_impl",
@@ -225,11 +241,27 @@ diff -Naur a/build/compile_standard_whitelist.json b/build/compile_standard_whit
      ],
      "deps_added_external_part_module": [
          "//arkcompiler/ets_runtime/ecmascript/compiler:ark_aot_compiler",
-@@ -327,7 +336,22 @@
+@@ -327,7 +336,38 @@
          "//third_party/flutter/build/skia:ace_fontmgr_standard",
          "//third_party/flutter/build/skia:skia_shared",
          "//third_party/vk-gl-cts/framework/platform/ohos/rosen_context:rosen_context",
 -        "//third_party/vk-gl-cts/framework/platform:libdeqp_ohos_platform"
++        "//device/soc/cix/sky1/resources/test:evtest",
++        "//device/soc/cix/sky1/resources/test:modetest",
++        "//device/soc/cix/sky1/resources/test:framebuffer_test",
++        "//device/soc/cix/sky1/resources/test:modeset_single_buffer",
++        "//device/soc/cix/sky1/resources/test:modeset_atomic_plane",
++        "//device/soc/cix/sky1/resources/test:modeset_atomic_multi_connectors_plane",
++        "//device/soc/cix/sky1/resources/test:modeset_atomic_crtc",
++        "//device/soc/cix/sky1/resources/test:modeset_crt_info",
++        "//device/soc/cix/sky1/resources/test/native_window_wrapper:native_window_wrapper",
++        "//device/soc/cix/sky1/resources/test/native_window_ohos:gl_test",
++        "//device/soc/cix/sky1/resources/test/glmark2:glmark2_group",
++        "//device/soc/cix/sky1/resources/test:modeset_atomic",
++        "//device/soc/cix/sky1/resources/test:modeset_double_buffered",
++        "//device/soc/cix/sky1/resources/test:modeset_vsync",
++        "//device/soc/cix/sky1/resources/test:modeset_myself",
++        "//device/soc/cix/sky1/resources/test/drm_info:drm_info",
 +        "//device/soc/cix/sky1/amdgpu_display:display_composer_vendor",
 +        "//device/soc/cix/sky1/amdgpu_display:display_gfx",
 +        "//device/soc/cix/sky1/amdgpu_display:libdisplay_buffer_vdi_impl",
@@ -249,11 +281,27 @@ diff -Naur a/build/compile_standard_whitelist.json b/build/compile_standard_whit
      ],
      "external_deps_added_self_part_module": [
          "//build/rust/tests/test_bin_crate:test_bin_crate",
-@@ -440,7 +457,23 @@
+@@ -440,7 +457,39 @@
          "//test/xts/hats/hdf/display/composer/common:disp_dev_hdi_test",
          "//third_party/libfuse:libfuse",
          "//vendor/hihope/rk3568/bluetooth:libbt_vendor",
 -        "//vendor/hihope/ipcamera/bluetooth:libbt_vendor"
++        "//device/soc/cix/sky1/resources/test:evtest",
++        "//device/soc/cix/sky1/resources/test:modetest",
++        "//device/soc/cix/sky1/resources/test:framebuffer_test",
++        "//device/soc/cix/sky1/resources/test:modeset_single_buffer",
++        "//device/soc/cix/sky1/resources/test:modeset_atomic_plane",
++        "//device/soc/cix/sky1/resources/test:modeset_atomic_multi_connectors_plane",
++        "//device/soc/cix/sky1/resources/test:modeset_atomic_crtc",
++        "//device/soc/cix/sky1/resources/test:modeset_crt_info",
++        "//device/soc/cix/sky1/resources/test/native_window_wrapper:native_window_wrapper",
++        "//device/soc/cix/sky1/resources/test/native_window_ohos:gl_test",
++        "//device/soc/cix/sky1/resources/test/glmark2:glmark2_group",
++        "//device/soc/cix/sky1/resources/test:modeset_atomic",
++        "//device/soc/cix/sky1/resources/test:modeset_double_buffered",
++        "//device/soc/cix/sky1/resources/test:modeset_vsync",
++        "//device/soc/cix/sky1/resources/test:modeset_myself",
++        "//device/soc/cix/sky1/resources/test/drm_info:drm_info",
 +        "//device/soc/cix/sky1/amdgpu_display:display_composer_vendor",
 +        "//device/soc/cix/sky1/amdgpu_display:display_gfx",
 +        "//device/soc/cix/sky1/amdgpu_display:libdisplay_buffer_vdi_impl",
