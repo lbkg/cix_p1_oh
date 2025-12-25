@@ -1,0 +1,30 @@
+diff --git a/build/ohos/images/mkimage/ramdisk_image_conf.txt b/build/ohos/images/mkimage/ramdisk_image_conf.txt
+index a5993a6b..f3c3b1f6 100755
+--- a/build/ohos/images/mkimage/ramdisk_image_conf.txt
++++ b/build/ohos/images/mkimage/ramdisk_image_conf.txt
+@@ -1,4 +1,4 @@
+ /ramdisk
+-4718592
++104857600
+ --fs_type=cpio
+ --dac_config ../../build/ohos/images/mkimage/dac.txt
+
+--- a/build/ohos/images/mkimage/system_image_conf.txt	2025-07-08 16:47:56.627210646 +0800
++++ b/build/ohos/images/mkimage/system_image_conf.txt	2025-07-08 16:53:45.487080993 +0800
+@@ -1,5 +1,5 @@
+ /
+-1610612224
++4194304000
+ --fs_type=ext4
+ --dac_config ../../build/ohos/images/mkimage/dac.txt
+ --file_context obj/base/security/selinux_adapter/file_contexts.bin
+
+--- a/build/ohos/images/mkimage/vendor_image_conf.txt	2025-07-08 16:49:18.977180180 +0800
++++ b/build/ohos/images/mkimage/vendor_image_conf.txt	2025-07-08 16:50:53.937143935 +0800
+@@ -1,5 +1,5 @@
+ /vendor
+-268434944
++4194304000
+ --fs_type=ext4
+ --dac_config ../../build/ohos/images/mkimage/dac.txt
+ --file_context obj/base/security/selinux_adapter/file_contexts.bin

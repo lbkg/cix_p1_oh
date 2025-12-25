@@ -1,0 +1,84 @@
+# Copyright (c) 2024 Phytium Technology Co., Ltd.  All rights reserved.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/ohos.gni")
+import("//build/ohos/ndk/ndk.gni")
+import("amdgpu.gni")
+import("radeon.gni")
+
+partname="device_sky1_evb"
+mesa3d_libs_dir = "lib"
+mesa3d_all_lib_items = [
+    ["libEGL_",  "libEGL.so.1.0.0",         ["libEGL.so.1.0.0", "libEGL.so.1", "libEGL_impl.so"]],
+    ["libGLESv1", "libGLESv1_CM.so.1.1.0",   ["libGLESv1_CM.so.1.1.0", "libGLESv1_CM.so.1", "libGLESv1_CM.so","libGLESv1_impl.so"]],
+    ["libGLESv2", "libGLESv2.so.2.0.0",      ["libGLESv2.so.2.0.0", "libGLESv2.so.2", "libGLESv2.so", "libGLESv2_impl.so","libGLESv3_impl.so"]],
+    ["libglapi",  "libglapi.so.0.0.0",       ["libglapi.so.0.0.0", "libglapi.so",     "libglapi.so.0"]],
+    ["libgallium_dri",  "libgallium_dri.so",       ["libgallium_dri.so",     "r600_dri.so", "r300_dri.so", "radeonsi_dri.so", "mwv207_dri.so"]],
+    ["libgbm", "libgbm.so.1.0.0",         ["libgbm.so.1.0.0",  "libgbm.so",       "libgbm.so.1"]],
+    ["libexpat",  "libexpat.so.1.6.7",      ["libexpat.so.1.6.7",  "libexpat.so.1",   "libexpat.so"]],
+    ["libomx_mesa",  "libomx_mesa.so",      [ "libomx_mesa.so", "libomx_mesa.so.0"]],
+    ["libomxil-bellagio",  "libomxil-bellagio.so.0.9.3",      ["libomxil-bellagio.so.0.9.3", "libomxil-bellagio.so", "libomxil-bellagio.so.0"]]
+]
+
+mesa3d_all_lib_deps = []
+
+foreach(item, mesa3d_all_lib_items) {
+    name = item[1]
+    prebuild_name = item[0]
+    ohos_prebuilt_shared_library(prebuild_name) {
+        source = "$mesa3d_libs_dir/$name"
+        symlink_target_name = item[2]
+        install_enable = true
+        install_images = [ chipset_base_dir ]
+        relative_install_dir = "chipsetsdk"
+        subsystem_name = "device_sky1_evb"
+        part_name = "${partname}"
+    }
+    mesa3d_all_lib_deps += [ ":$prebuild_name" ]
+}
+
+if (enable_ramdisk) {
+  foreach(item, mesa3d_all_amdgpu_deps) {
+      name = item[0]
+      prebuild_name = item[0]
+      prebuild_amdpu_name = "amdpu_${prebuild_name}"
+      ohos_prebuilt_etc(prebuild_amdpu_name) {
+          source = "$mesa3d_libs_dir/firmware/amdgpu/$name"
+          subsystem_name = "device_sky1_evb"
+          part_name = "${partname}"
+          install_enable = true
+          module_install_dir = "firmware/amdgpu"
+          install_images = [ chipset_base_dir ]
+      }
+      mesa3d_all_lib_deps += [ ":$prebuild_amdpu_name" ]
+  }
+
+  foreach(item, mesa3d_all_radeon_deps) {
+      name = item[0]
+      prebuild_name = item[0]
+      ohos_prebuilt_etc(prebuild_name) {
+          source = "$mesa3d_libs_dir/firmware/radeon/$name"
+          subsystem_name = "device_sky1_evb"
+          part_name = "${partname}"
+          install_enable = true
+          module_install_dir = "firmware/radeon"
+          install_images = [ chipset_base_dir ]
+      }
+      mesa3d_all_lib_deps += [ ":$prebuild_name" ]
+  }
+}
+
+group("mesa-pvr-gpu-libs"){
+    deps  =
+      mesa3d_all_lib_deps
+}

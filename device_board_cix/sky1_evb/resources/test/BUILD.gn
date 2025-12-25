@@ -1,0 +1,317 @@
+# Copyright (c) 2023 Hunan OpenValley Digital Industry Development Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/ohos.gni")
+
+ohos_executable("modetest") {
+
+  sources = [
+    "//third_party/libdrm/tests/modetest/buffers.c",
+    "//third_party/libdrm/tests/modetest/cursor.c",
+    "//third_party/libdrm/tests/modetest/modetest.c",
+    "//third_party/libdrm/tests/util/format.c",
+    "//third_party/libdrm/tests/util/kms.c",
+    "//third_party/libdrm/tests/util/pattern.c",
+  ]
+
+  cflags_c = [
+    "-Wno-unused-variable",
+  ]
+  
+  include_dirs = [
+    "//third_party/libdrm/tests",
+    "//third_party/libdrm/tests/util",
+    "//third_party/libdrm/tests/modetest",
+  ]
+
+  deps = [
+    "//third_party/libdrm:libdrm",
+  ]
+
+  install_images = [ "system" ]
+  install_enable = true
+  part_name = "device_sky1_evb"
+}
+
+ohos_executable("alsamixer") {
+  sources = [
+    "//third_party/alsa-utils/alsamixer/card_select.c",
+    "//third_party/alsa-utils/alsamixer/bindings.c",
+
+    "//third_party/alsa-utils/alsamixer/cli.c",
+    "//third_party/alsa-utils/alsamixer/colors.c",
+    "//third_party/alsa-utils/alsamixer/curskey.c",
+    "//third_party/alsa-utils/alsamixer/configparser.c",
+    "//third_party/alsa-utils/alsamixer/device_name.c",
+    "//third_party/alsa-utils/alsamixer/die.c",
+    "//third_party/alsa-utils/alsamixer/mainloop.c",
+    "//third_party/alsa-utils/alsamixer/mem.c",
+    "//third_party/alsa-utils/alsamixer/menu_widget.c",
+    "//third_party/alsa-utils/alsamixer/mixer_clickable.c",
+    "//third_party/alsa-utils/alsamixer/mixer_controls.c",
+    "//third_party/alsa-utils/alsamixer/mixer_display.c",
+    "//third_party/alsa-utils/alsamixer/mixer_widget.c",
+    "//third_party/alsa-utils/alsamixer/proc_files.c",
+    "//third_party/alsa-utils/alsamixer/textbox.c",
+    "//third_party/alsa-utils/alsamixer/utils.c",
+    "//third_party/alsa-utils/alsamixer/volume_mapping.c",
+    "//third_party/alsa-utils/alsamixer/widget.c",
+  ]
+
+  include_dirs = [
+    "//third_party/alsa-utils/alsamixer",
+    "//third_party/alsa-utils/include",
+    "//third_party/alsa-lib/include",
+  ]
+
+  configs = [ "//third_party/alsa-utils:alsa_utils_config" ]
+
+  deps = [ "//third_party/alsa-lib:libasound" ]
+
+  install_enable = true
+  part_name = "device_sky1_evb"
+  install_images = [ "system" ]
+}
+
+ohos_executable("modeset_single_buffer") {
+
+  sources = [
+    "modeset_single_buffer/modeset_single_buffer.c",
+  ]
+
+  deps = [
+    "//third_party/libdrm:libdrm",
+  ]
+
+  install_images = [ "system" ]
+  install_enable = true
+  part_name = "device_sky1_evb"
+}
+
+
+ohos_executable("modeset_atomic_multi_connectors_plane") {
+
+  sources = [
+    "modeset_atomic_plane/modeset_atomic_multi_connectors_plane.c",
+  ]
+
+  cflags_c = [
+    "-Wno-unused-variable",
+  ]
+
+  deps = [
+    "//third_party/libdrm:libdrm",
+  ]
+
+  part_name = "device_sky1_evb"
+  install_images = [ "system" ]
+  install_enable = true
+}
+
+ohos_executable("modeset_atomic_plane") {
+
+  sources = [
+    "modeset_atomic_plane/modeset_atomic_plane.c",
+  ]
+
+  cflags_c = [
+    "-Wno-unused-variable",
+  ]
+
+  deps = [
+    "//third_party/libdrm:libdrm",
+  ]
+
+  part_name = "device_sky1_evb"
+  install_images = [ "system" ]
+  install_enable = true
+}
+
+ohos_executable("modeset_atomic_crtc") {
+
+  cflags_c = [
+    "-Wno-unused-variable",
+  ]
+  
+  sources = [
+    "modeset_atomic_crtc/modeset_atomic_crtc.c",
+  ]
+
+  deps = [
+    "//third_party/libdrm:libdrm",
+  ]
+
+  part_name = "device_sky1_evb"
+  install_images = [ "system" ]
+  install_enable = true
+}
+
+ohos_executable("modeset_crt_info") {
+
+  cflags_c = [
+    "-Wno-unused-variable",
+  ]
+  
+  sources = [
+    "modeset_atomic_crtc/modeset_crt_info.c",
+  ]
+
+  deps = [
+    "//third_party/libdrm:libdrm",
+  ]
+
+  part_name = "device_sky1_evb"
+  install_images = [ "system" ]
+  install_enable = true
+}
+
+ohos_executable("framebuffer_test") {
+
+  sources = [
+    "framebuffer_test/framebuffer_test.c",
+  ]
+
+  install_images = [ "system" ]
+  install_enable = true
+  part_name = "device_sky1_evb"
+}
+
+ohos_prebuilt_executable("gl_test") {
+  source = "native_window_ohos/gl_test"
+  part_name = "device_sky1_evb"
+  install_images = [ "system" ]
+  install_enable = true
+}
+
+ohos_executable("evtest") {
+
+  sources = [
+    "evtest/evtest.c",
+  ]
+
+  cflags_c = [ 
+    "-Wno-error",
+    "-Wno-initializer-overrides" 
+  ]  
+    
+  install_images = [ "system" ]
+  install_enable = true
+  part_name = "device_sky1_evb"
+}
+
+ohos_executable("modeset_atomic") {
+
+  sources = [
+    "drm-howto/modeset-atomic.c",
+  ]
+
+  cflags_c = [ 
+    "-Wno-error",
+    "-Wno-initializer-overrides" 
+  ]  
+    
+  deps = [
+    "//third_party/libdrm:libdrm",
+  ]
+
+  install_images = [ "system" ]
+  install_enable = true
+  part_name = "device_sky1_evb"
+}
+
+ohos_executable("modeset_double_buffered") {
+
+  sources = [
+    "drm-howto/modeset-double-buffered.c",
+  ]
+
+  cflags_c = [ 
+    "-Wno-error",
+    "-Wno-initializer-overrides" 
+  ]  
+    
+  deps = [
+    "//third_party/libdrm:libdrm",
+  ]
+
+  install_images = [ "system" ]
+  install_enable = true
+  part_name = "device_sky1_evb"
+}
+
+ohos_executable("modeset_vsync") {
+
+  sources = [
+    "drm-howto/modeset-vsync.c",
+  ]
+
+  cflags_c = [ 
+    "-Wno-error",
+    "-Wno-initializer-overrides" 
+  ]  
+    
+  deps = [
+    "//third_party/libdrm:libdrm",
+  ]
+
+  install_images = [ "system" ]
+  install_enable = true
+  part_name = "device_sky1_evb"
+}
+
+ohos_executable("modeset_myself") {
+
+  sources = [
+    "drm-howto/modeset_myself.c",
+  ]
+
+  cflags_c = [ 
+    "-Wno-error",
+    "-Wno-initializer-overrides" 
+  ]  
+    
+  deps = [
+    "//third_party/libdrm:libdrm",
+  ]
+
+  install_images = [ "system" ]
+  install_enable = true
+  part_name = "device_sky1_evb"
+}
+
+
+
+
+group("test") {
+  deps = [
+    ":evtest",
+    ":modetest",
+    ":framebuffer_test",
+    ":modeset_single_buffer",
+    ":modeset_atomic_plane",
+    ":modeset_atomic_multi_connectors_plane",
+    ":modeset_atomic_crtc",
+    "native_window_wrapper:native_window_wrapper",
+    "native_window_ohos:gl_test",
+    "glmark2:glmark2_group",
+    "//drivers/peripheral/audio/test/sample:idl_audio_sample",
+    "//foundation/graphic/graphic_2d/rosen/samples/composer:hello_composer",
+    "//foundation/graphic/graphic_2d/rosen/samples/hello_native_buffer",
+    ":modeset_atomic",
+    ":modeset_double_buffered",
+    ":modeset_vsync",
+    ":modeset_crt_info",
+    ":modeset_myself",
+  ]
+
+}

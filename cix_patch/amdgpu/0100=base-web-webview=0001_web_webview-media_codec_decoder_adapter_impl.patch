@@ -1,0 +1,21 @@
+
+--- a/base/web/webview/ohos_adapter/media_adapter/src/media_codec_decoder_adapter_impl.cpp
++++ b/base/web/webview/ohos_adapter/media_adapter/src/media_codec_decoder_adapter_impl.cpp
+@@ -64,7 +64,7 @@ DecoderAdapterCode MediaCodecDecoderAdapterImpl::CreateVideoDecoderByMime(const
+         return DecoderAdapterCode::DECODER_ERROR;
+     }
+ 
+-    return DecoderAdapterCode::DECODER_OK;
++    return DecoderAdapterCode::DECODER_ERROR;
+ }
+ 
+ DecoderAdapterCode MediaCodecDecoderAdapterImpl::CreateVideoDecoderByName(const std::string& name)
+@@ -75,7 +75,7 @@ DecoderAdapterCode MediaCodecDecoderAdapterImpl::CreateVideoDecoderByName(const
+         return DecoderAdapterCode::DECODER_ERROR;
+     }
+ 
+-    return DecoderAdapterCode::DECODER_OK;
++    return DecoderAdapterCode::DECODER_ERROR;
+ }
+ 
+ DecoderAdapterCode MediaCodecDecoderAdapterImpl::ConfigureDecoder(const std::shared_ptr<DecoderFormatAdapter> format)

@@ -1,0 +1,9 @@
+{
+    "adapters": [
+        {
+            "name": "primary",
+            "cardId": "cixsky1",
+            "cardName": "sky1_hda"
+        }
+    ]
+}

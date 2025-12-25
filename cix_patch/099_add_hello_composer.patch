@@ -1,0 +1,74 @@
+diff -Naur a/foundation/graphic/graphic_2d/rosen/samples/composer/BUILD.gn a/foundation/graphic/graphic_2d/rosen/samples/composer/BUILD.gn
+--- a/foundation/graphic/graphic_2d/rosen/samples/composer/BUILD.gn	2025-08-24 18:16:00.578264619 +0800
++++ a/foundation/graphic/graphic_2d/rosen/samples/composer/BUILD.gn	2025-08-24 18:19:34.658160893 +0800
+@@ -33,6 +33,7 @@
+     "$graphic_2d_root/rosen/modules/render_service_base/src",
+     "$graphic_2d_root/interfaces/inner_api/composer",
+     "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include",
++    "//foundation/graphic/graphic_2d/utils/socketpair/export",
+   ]
+ }
+ 
+@@ -49,7 +50,10 @@
+ 
+   public_configs = [ ":hello_composer_public_config" ]
+ 
+-  deps = [ "$graphic_2d_root/rosen/modules/composer:libcomposer" ]
++  deps = [ 
++  "$graphic_2d_root/rosen/modules/composer:libcomposer",
++  "$graphic_2d_root/rosen/modules/composer/vsync:libvsync",
++   ]
+ 
+   external_deps = [
+     "c_utils:utils",
+@@ -58,6 +62,8 @@
+     "hilog:libhilog",
+   ]
+ 
++  install_images = [ "system" ]
++  install_enable = true
+   part_name = "graphic_2d"
+   subsystem_name = "graphic"
+ }
+diff -Naur a/foundation/graphic/graphic_2d/rosen/samples/composer/hello_composer.cpp a/foundation/graphic/graphic_2d/rosen/samples/composer/hello_composer.cpp
+--- a/foundation/graphic/graphic_2d/rosen/samples/composer/hello_composer.cpp	2025-08-24 18:16:14.948256358 +0800
++++ a/foundation/graphic/graphic_2d/rosen/samples/composer/hello_composer.cpp	2025-08-24 18:15:49.908269581 +0800
+@@ -203,7 +203,9 @@
+ {
+     VSyncReceiver::FrameCallback fcb = {
+         .userData_ = data,
+-        .callback_ = [this] { this->Sync(::std::placeholders::_1, ::std::placeholders::_2); },
++        .callback_ = [this](int64_t timestamp, void *data) {  // 显式声明参数类型
++            this->Sync(timestamp, data);
++        },
+     };
+ 
+     if (g_receiver != nullptr) {
+@@ -345,11 +347,12 @@
+         OnHotPlug(output, connected);
+     } else {
+         LOGI("In sub thread, post msg to main thread");
+-        mainThreadHandler_->PostTask([this] { this->OnHotPlug(output, connected); });
++    mainThreadHandler_->PostTask([this, &output, connected] { // 显式引用捕获
++        this->OnHotPlug(output, connected);
++    });
+     }
+ }
+-
+-void HelloComposer::OnHotPlug(std::shared_ptr<HdiOutput> &output, bool connected)
++void HelloComposer::OnHotPlug(const std::shared_ptr<HdiOutput> &output, bool connected) 
+ {
+     /*
+      * Currently, IPC communication cannot be nested. Therefore, Vblank registration can be
+diff -Naur a/foundation/graphic/graphic_2d/rosen/samples/composer/hello_composer.h a/foundation/graphic/graphic_2d/rosen/samples/composer/hello_composer.h
+--- a/foundation/graphic/graphic_2d/rosen/samples/composer/hello_composer.h	2025-08-24 18:16:19.348254250 +0800
++++ a/foundation/graphic/graphic_2d/rosen/samples/composer/hello_composer.h	2025-08-24 18:15:49.908269581 +0800
+@@ -67,7 +67,7 @@
+     void Draw();
+     void Sync(int64_t, void *data);
+     void DoPrepareCompleted(sptr<Surface> surface, const struct PrepareCompleteParam &param);
+-    void OnHotPlug(std::shared_ptr<HdiOutput> &output, bool connected);
++    void OnHotPlug(const std::shared_ptr<HdiOutput> &output, bool connected); 
+     void OnHotPlugEvent(std::shared_ptr<HdiOutput> &output, bool connected);
+     void ParseArgs(const std::vector<std::string> &runArgs);
+     void SetRunArgs(const std::unique_ptr<LayerContext> &drawLayer) const;

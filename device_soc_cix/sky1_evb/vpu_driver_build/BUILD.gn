@@ -1,0 +1,200 @@
+#
+#  Copyright 2024 Cix Technology Group Co., Ltd.
+#
+#  Licensed under the Apache License, Version 2.0 (the "License");
+#  you may not use this file except in compliance with the License.
+#  You may obtain a copy of the License at
+#
+#       http://www.apache.org/licenses/LICENSE-2.0
+#
+#  Unless required by applicable law or agreed to in writing, software
+#  distributed under the License is distributed on an "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#  See the License for the specific language governing permissions and
+#  limitations under the License.
+#
+
+import("//build/config/clang/clang.gni")
+import("//build/ohos.gni")
+
+vpu_firmware_path = "//component/cix_proprietary/cix_proprietary-debs/cix-vpu-umd/usr/lib/firmware"
+
+action("vpu_driver") {
+  script = "build_vpu_driver.sh"
+  sources = [ "//component/cix_open/vpu_driver/sconstruct" ]
+  outputs = [
+      "$root_build_dir/../kernel/vpu_driver",
+  ]
+  args = [
+    rebase_path("//"),
+    rebase_path("//component/cix_open/vpu_driver"),
+    rebase_path("$root_build_dir/../kernel/OBJ/linux-6.6"),
+  ]
+  deps = [ "//device/board/cix/sky1_evb/kernel:kernel" ]
+}
+
+ohos_prebuilt_etc("av1dec"){
+    source = "$vpu_firmware_path/av1dec.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("avs2dec"){
+    source = "$vpu_firmware_path/avs2dec.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("avsdec"){
+    source = "$vpu_firmware_path/avsdec.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("h264dec"){
+    source = "$vpu_firmware_path/h264dec.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("h264enc"){
+    source = "$vpu_firmware_path/h264enc.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("hevcdec"){
+    source = "$vpu_firmware_path/hevcdec.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("hevcenc"){
+    source = "$vpu_firmware_path/hevcenc.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("jpegdec"){
+    source = "$vpu_firmware_path/jpegdec.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("jpegenc"){
+    source = "$vpu_firmware_path/jpegenc.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("mpeg2dec"){
+    source = "$vpu_firmware_path/mpeg2dec.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("mpeg4dec"){
+    source = "$vpu_firmware_path/mpeg4dec.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("vc1dec"){
+    source = "$vpu_firmware_path/vc1dec.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("vp8dec"){
+    source = "$vpu_firmware_path/vp8dec.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("vp8enc"){
+    source = "$vpu_firmware_path/vp8enc.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("vp9dec"){
+    source = "$vpu_firmware_path/vp9dec.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+ohos_prebuilt_etc("vp9enc"){
+    source = "$vpu_firmware_path/vp9enc.fwb"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "sky1_soc"
+    subsystem_name = "cix_soc"
+}
+
+group("build_vpu_driver") {
+    deps = [
+        ":vpu_driver",
+        ":av1dec",
+        ":avs2dec",
+        ":avsdec",
+        ":h264dec",
+        ":h264enc",
+        ":hevcdec",
+        ":hevcenc",
+        ":jpegdec",
+        ":jpegenc",
+        ":mpeg2dec",
+        ":mpeg4dec",
+        ":vc1dec",
+        ":vp8dec",
+        ":vp8enc",
+        ":vp9dec",
+        ":vp9enc",
+    ]
+}

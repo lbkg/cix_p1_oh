@@ -1,0 +1,14 @@
+--- a/foundation/communication/netstack/utils/common_utils/src/netstack_bundle_utils.cpp	2025-02-17 17:35:00.342547567 +0800
++++ b/foundation/communication/netstack/utils/common_utils/src/netstack_bundle_utils.cpp	2025-02-25 16:31:43.378031969 +0800
+@@ -22,9 +22,9 @@
+ namespace OHOS::NetStack::BundleUtils {
+ 
+ #ifdef __LP64__
+-    const std::string LIB_NET_BUNDL_UTILS_SO_PATH = "/system/lib64/libnet_bundle_utils.z.so";
++    const std::string LIB_NET_BUNDL_UTILS_SO_PATH = "/system/lib64/platformsdk/libnet_bundle_utils.z.so";
+ #else
+-    const std::string LIB_NET_BUNDL_UTILS_SO_PATH = "/system/lib/libnet_bundle_utils.z.so";
++    const std::string LIB_NET_BUNDL_UTILS_SO_PATH = "/system/lib/platformsdk/libnet_bundle_utils.z.so";
+ #endif
+ 
+ using IsAtomicServiceFunc = bool (*)(std::string&);

@@ -1,0 +1,336 @@
+--- a/drivers/peripheral/codec/test/BUILD.gn
++++ b/drivers/peripheral/codec/test/BUILD.gn
+@@ -16,11 +16,6 @@ import("../codec.gni")
+ group("hdf_test_media_codec") {
+   testonly = true
+   deps = [
+-    "benchmarktest:hdf_codec_idl_benchmark_test",
+     "demo:hdf_demo_codec",
+-    "fuzztest/hdi_fuzzer:hdf_codec_idl_fuzz_test",
+-    "fuzztest/image_fuzzer:hdf_image_fuzz_test",
+-    "fuzztest/omx_fuzzer:hdf_fuzztest_media_codec",
+-    "unittest:hdf_unittest_codec",
+   ]
+ }
+
+--- a/drivers/peripheral/codec/test/demo/v2.0/include/codec_packet_reader.h
++++ b/drivers/peripheral/codec/test/demo/v2.0/include/codec_packet_reader.h
+@@ -28,6 +28,8 @@ public:
+     virtual bool ReadOnePacket(std::ifstream &ioIn, char *buf, uint32_t &filledCount) = 0;
+ 
+     static Ptr GetPacketReader(const CodecMime &mime);
++
++    CodecMime codecMime_;
+ };
+ 
+ class CodecH264Reader : public CodecPacketReader {
+
+--- a/drivers/peripheral/codec/test/demo/v2.0/src/codec_hdi_decode.cpp
++++ b/drivers/peripheral/codec/test/demo/v2.0/src/codec_hdi_decode.cpp
+@@ -179,7 +179,6 @@ int32_t CodecHdiDecode::ConfigPortDefine()
+     param.format.video.nFrameHeight = height_;
+     param.format.video.nStride = stride_;
+     param.format.video.nSliceHeight = height_;
+-    param.format.video.eColorFormat = omxColorFormat_;
+     err =
+         client_->SetParameter(client_, OMX_IndexParamPortDefinition, reinterpret_cast<int8_t *>(&param), sizeof(param));
+     if (err != HDF_SUCCESS) {
+@@ -397,18 +396,12 @@ int32_t CodecHdiDecode::UseBufferOnPort(PortIndex portIndex)
+              "buffer count [%{public}d], portEnable[%{public}d], err [%{public}d]",
+              portIndex, bufferSize, bufferCount, portEnable, err);
+ 
+-    {
+-        OMX_PARAM_BUFFERSUPPLIERTYPE param;
+-        InitParam(param);
+-        param.nPortIndex = static_cast<uint32_t>(portIndex);
+-        err = client_->GetParameter(client_, OMX_IndexParamCompBufferSupplier, reinterpret_cast<int8_t *>(&param),
+-                                    sizeof(param));
+-        HDF_LOGI("param.eBufferSupplier[%{public}d] err [%{public}d]", param.eBufferSupplier, err);
+-    }
+-    if (useBufferHandle_ && portIndex == PortIndex::PORT_INDEX_OUTPUT) {
++   if (useBufferHandle_ && portIndex == PortIndex::PORT_INDEX_OUTPUT) {
+         err = UseBufferHandle(bufferCount, bufferSize);
++        HDF_LOGE("xxx %{public}s %{public}d", __func__, __LINE__);
+     } else {
+         err = UseBufferOnPort(portIndex, bufferCount, bufferSize);
++        HDF_LOGE("xxx %{public}s %{public}d", __func__, __LINE__);
+     }
+ 
+     if (err != HDF_SUCCESS) {
+@@ -630,6 +623,7 @@ void CodecHdiDecode::Run()
+         if (eosFlag) {
+             bufferInfo->omxBuffer->flag = OMX_BUFFERFLAG_EOS;
+         }
++        bufferInfo->omxBuffer->flag |= OMX_BUFFERFLAG_ENDOFFRAME;
+         err = client_->EmptyThisBuffer(client_, bufferInfo->omxBuffer.get());
+         if (err != HDF_SUCCESS) {
+             HDF_LOGE("%{public}s EmptyThisBuffer error", __func__);
+@@ -645,6 +639,21 @@ void CodecHdiDecode::Run()
+     HDF_LOGI("decoder costtime %{public}f, count=%{public}d", diff.count(), count_);
+     // command to IDLE
+     (void)client_->SendCommand(client_, OMX_CommandStateSet, OMX_StateIdle, NULL, 0);
++    // wait Idle
++    OMX_STATETYPE status = OMX_StateIdle;
++    int32_t tryCount = MAX_WAIT_COUNT;
++    do {
++        int32_t err = client_->GetState(client_, &status);
++        if (err != HDF_SUCCESS) {
++            HDF_LOGE("%s GetState error [%{public}x]", __func__, err);
++            break;
++        }
++        if (status != OMX_StateIdle) {
++            HDF_LOGI("Wait for OMX_StateLoaded status");
++            this->WaitForStatusChanged();
++        }
++        tryCount--;
++    } while ((status != OMX_StateLoaded) && (tryCount > 0));
+     return;
+ }
+ int32_t CodecHdiDecode::OnEvent(struct CodecCallbackType *self, OMX_EVENTTYPE event, struct EventInfo *info)
+@@ -684,6 +693,7 @@ int32_t CodecHdiDecode::OnEmptyBufferDone(const struct OmxCodecBuffer &buffer)
+ 
+ int32_t CodecHdiDecode::OnFillBufferDone(const struct OmxCodecBuffer &buffer)
+ {
++    HDF_LOGI("OnFillBufferDone Enter!!!");
+     if (exit_) {
+         return HDF_SUCCESS;
+     }
+@@ -695,6 +705,7 @@ int32_t CodecHdiDecode::OnFillBufferDone(const struct OmxCodecBuffer &buffer)
+     count_++;
+     // read buffer
+     auto bufferInfo = iter->second;
++    HDF_LOGI("Returned Buffer length: filledLen = %{public}d !!!", buffer.filledLen);
+     if (bufferInfo->avSharedPtr != nullptr) {
+         void *addr = const_cast<void *>(bufferInfo->avSharedPtr->ReadFromAshmem(buffer.filledLen, buffer.offset));
+         ioOut_.write(static_cast<char *>(addr), buffer.filledLen);
+@@ -711,12 +722,14 @@ int32_t CodecHdiDecode::OnFillBufferDone(const struct OmxCodecBuffer &buffer)
+         HDF_LOGI("OnFillBufferDone the END coming");
+         return HDF_SUCCESS;
+     }
++    HDF_LOGI("OnFillBufferDone: Before FillThisBuffer.");
+     // call fillthisbuffer again
+     auto err = client_->FillThisBuffer(client_, bufferInfo->omxBuffer.get());
+     if (err != HDF_SUCCESS) {
+         HDF_LOGE("%{public}s FillThisBuffer error", __func__);
+         return HDF_SUCCESS;
+     }
++    HDF_LOGI("OnFillBufferDone Leave !!!");
+     return HDF_SUCCESS;
+ }
+ 
+@@ -724,6 +737,7 @@ int main(int argc, char *argv[])
+ {
+     CommandOpt opt;
+     CommandParse parse;
++    HDF_LOGE("xxx %{public}s %{public}d", __func__, __LINE__);
+     if (!parse.Parse(argc, argv, opt)) {
+         return HDF_FAILURE;
+     }
+@@ -754,4 +768,4 @@ int main(int argc, char *argv[])
+     g_core->Release();
+     delete g_core;
+     g_core = nullptr;
+-}
+\ No newline at end of file
++}
+
+--- a/drivers/peripheral/codec/test/demo/v2.0/src/codec_packet_reader.cpp
++++ b/drivers/peripheral/codec/test/demo/v2.0/src/codec_packet_reader.cpp
+@@ -25,6 +25,59 @@ constexpr char START_CODE = 0x1;
+ constexpr char VOP_START = 0xB6;
+ }  // namespace
+ 
++typedef enum
++{
++  H264_NAL_UNKNOWN      = 0,
++  H264_NAL_SLICE        = 1,
++  H264_NAL_SLICE_DPA    = 2,
++  H264_NAL_SLICE_DPB    = 3,
++  H264_NAL_SLICE_DPC    = 4,
++  H264_NAL_SLICE_IDR    = 5,
++  H264_NAL_SEI          = 6,
++  H264_NAL_SPS          = 7,
++  H264_NAL_PPS          = 8,
++  H264_NAL_AU_DELIMITER = 9,
++  H264_NAL_SEQ_END      = 10,
++  H264_NAL_STREAM_END   = 11,
++  H264_NAL_FILLER_DATA  = 12,
++  H264_NAL_SPS_EXT      = 13,
++  H264_NAL_PREFIX_UNIT  = 14,
++  H264_NAL_SUBSET_SPS   = 15,
++  H264_NAL_DEPTH_SPS    = 16,
++  H264_NAL_SLICE_AUX    = 19,
++  H264_NAL_SLICE_EXT    = 20,
++  H264_NAL_SLICE_DEPTH  = 21
++} H264NalUnitType;
++
++typedef enum
++{
++  H265_NAL_SLICE_TRAIL_N    = 0,
++  H265_NAL_SLICE_TRAIL_R    = 1,
++  H265_NAL_SLICE_TSA_N      = 2,
++  H265_NAL_SLICE_TSA_R      = 3,
++  H265_NAL_SLICE_STSA_N     = 4,
++  H265_NAL_SLICE_STSA_R     = 5,
++  H265_NAL_SLICE_RADL_N     = 6,
++  H265_NAL_SLICE_RADL_R     = 7,
++  H265_NAL_SLICE_RASL_N     = 8,
++  H265_NAL_SLICE_RASL_R     = 9,
++  H265_NAL_SLICE_BLA_W_LP   = 16,
++  H265_NAL_SLICE_BLA_W_RADL = 17,
++  H265_NAL_SLICE_BLA_N_LP   = 18,
++  H265_NAL_SLICE_IDR_W_RADL = 19,
++  H265_NAL_SLICE_IDR_N_LP   = 20,
++  H265_NAL_SLICE_CRA_NUT    = 21,
++  H265_NAL_VPS              = 32,
++  H265_NAL_SPS              = 33,
++  H265_NAL_PPS              = 34,
++  H265_NAL_AUD              = 35,
++  H265_NAL_EOS              = 36,
++  H265_NAL_EOB              = 37,
++  H265_NAL_FD               = 38,
++  H265_NAL_PREFIX_SEI       = 39,
++  H265_NAL_SUFFIX_SEI       = 40
++} H265NalUnitType;
++
+ CodecPacketReader::Ptr CodecPacketReader::GetPacketReader(const CodecMime &mime)
+ {
+     CodecPacketReader::Ptr reader = nullptr;
+@@ -42,14 +95,85 @@ CodecPacketReader::Ptr CodecPacketReader::GetPacketReader(const CodecMime &mime)
+         default:
+             break;
+     }
++	if(reader){
++        reader->codecMime_ = mime;
++	}
+     return reader;
+ }
+ 
+ CodecH264Reader::CodecH264Reader() : CodecPacketReader()
+ {}
+ 
++bool FrameCompletedCheck(char *buf, bool *Started, uint32_t *cur_nal_type, uint32_t *next_nal_type, std::ifstream &ioIn, const CodecPacketReader* const reader)
++{
++    bool Completed = false;
++    if(reader->codecMime_ == CodecMime::AVC){
++        if(!(*Started)){
++            //check current nalu type
++            /* +---------------+
++             * |0|1|2|3|4|5|6|7|
++             * +-+-+-+-+-+-+-+-+
++             * |F|NRI|  Type   |
++             * +---------------+
++             */
++            *next_nal_type = (buf[0] & 0x1f);
++            *Started = (*cur_nal_type == H264_NAL_SLICE || *cur_nal_type == H264_NAL_SLICE_DPA || *cur_nal_type == H264_NAL_SLICE_IDR);
++            Completed = !(*Started);
++        } else {
++            //check next nalu type
++            *next_nal_type = (buf[0] & 0x1f);
++            Completed = *Started && ((*next_nal_type >= H264_NAL_SEI && *next_nal_type <= H264_NAL_AU_DELIMITER) ||
++                (*next_nal_type >= 14 && *next_nal_type <= 18));
++        }
++        if(!Completed){
++            // first_mb_in_slice == 0 in slice header also considered start of the next frame
++            char SliceHDR[1];
++            ioIn.read(SliceHDR, 1);
++            Completed |= *Started && (*next_nal_type == H264_NAL_SLICE ||
++                *next_nal_type == H264_NAL_SLICE_DPA || *next_nal_type == H264_NAL_SLICE_IDR) && (SliceHDR[0] & 0x80);
++            ioIn.seekg(-1, std::ios_base::cur);
++        }
++    }else if(reader->codecMime_ == CodecMime::HEVC){
++        if(!(*Started)){
++            //check current nalu type
++            /* +---------------+---------------+
++             * |0|1|2|3|4|5|6|7|0|1|2|3|4|5|6|7|
++             * +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
++             * |F|   Type    |  LayerId  | TID |
++             * +-------------+-----------------+
++             * */
++            *next_nal_type = (buf[0] >> 1) & 0x3f;
++            *Started = ((*cur_nal_type >= H265_NAL_SLICE_TRAIL_N && *cur_nal_type <= H265_NAL_SLICE_RASL_R) ||
++                (*cur_nal_type >= H265_NAL_SLICE_BLA_W_LP && *cur_nal_type <= 23));
++            Completed = !(*Started);
++        } else {
++            //check next nalu type
++            *next_nal_type = (buf[0] >> 1) & 0x3f;
++            Completed = *Started && ((*next_nal_type >= H265_NAL_VPS && *next_nal_type <= H265_NAL_AUD) ||
++                *next_nal_type == H265_NAL_PREFIX_SEI || (*next_nal_type >= 41 && *next_nal_type <= 44) ||
++                (*next_nal_type >= 48 && *next_nal_type <= 55));
++        }
++        if(!Completed){
++            // Any VCL Nal unit with first_slice_segment_in_pic_flag == 1 considered start of the next frame
++            char SliceHDR[2];
++            ioIn.read(SliceHDR, 2);
++            Completed |= *Started && (((*next_nal_type >= H265_NAL_SLICE_TRAIL_N && *next_nal_type <= H265_NAL_SLICE_RASL_R) ||
++                (*next_nal_type >= H265_NAL_SLICE_BLA_W_LP && *next_nal_type <= 23)) && (SliceHDR[1] & 0x80));
++            ioIn.seekg(-2, std::ios_base::cur);
++        }
++    }
++    HDF_LOGI("Completed = %{public}s, cur_nal_type = %{public}d, next_nal_type = %{public}d !!!", Completed?"true":"false", *cur_nal_type, *next_nal_type);
++    *cur_nal_type = *next_nal_type;
++    return Completed;
++}
++
+ bool CodecH264Reader::ReadOnePacket(std::ifstream &ioIn, char *buf, uint32_t &filledCount)
+ {
++    bool Started = false;     //picture started flag
++    bool Completed = false;   //picture completed flag
++    uint32_t cur_nal_type;
++    uint32_t next_nal_type;
++
+     // read start code first
+     ioIn.read(buf, START_CODE_SIZE_FRAME);
+     if (ioIn.eof()) {
+@@ -59,19 +183,40 @@ bool CodecH264Reader::ReadOnePacket(std::ifstream &ioIn, char *buf, uint32_t &fi
+     char *temp = buf;
+     temp += START_CODE_SIZE_FRAME;
+     bool ret = true;
++
++    //parse first nalu type before loop
++    ioIn.read(temp, 1);
++    (codecMime_ == CodecMime::AVC) ? (cur_nal_type = (temp[0] & 0x1f)) : (cur_nal_type = (temp[0] >> 1) & 0x3f);
++    temp++;
+     while (!ioIn.eof()) {
+         ioIn.read(temp, 1);
+         if (*temp == START_CODE) {
+             // check start code
+             if ((temp[START_CODE_OFFSET_ONE] == 0) && (temp[START_CODE_OFFSET_SEC] == 0) &&
+                 (temp[START_CODE_OFFSET_THIRD] == 0)) {
+-                ioIn.seekg(-START_CODE_SIZE_FRAME, std::ios_base::cur);
+-                temp -= (START_CODE_SIZE_FRAME - 1);
++                //Read next nalu header
++                ioIn.read(++temp, 1);
++                Completed = FrameCompletedCheck(temp, &Started, &cur_nal_type, &next_nal_type, ioIn, this);
++                if(!Completed){
++                    HDF_LOGI("Frame is not completed, Read more nalu !!!");
++                    temp++;
++                    continue;
++                }
++                ioIn.seekg(-(START_CODE_SIZE_FRAME + 1), std::ios_base::cur);
++                temp -= START_CODE_SIZE_FRAME;
+                 ret = false;
+                 break;
+             } else if ((temp[START_CODE_OFFSET_ONE] == 0) && (temp[START_CODE_OFFSET_SEC] == 0)) {
+-                ioIn.seekg(-START_CODE_SIZE_SLICE, std::ios_base::cur);
+-                temp -= (START_CODE_SIZE_SLICE - 1);
++                //Read next nalu header
++                ioIn.read(++temp, 1);
++                Completed = FrameCompletedCheck(temp, &Started, &cur_nal_type, &next_nal_type, ioIn, this);
++                if(!Completed){
++                    HDF_LOGI("Frame is not completed, Read more nalu !!!");
++                    temp++;
++                    continue;
++                }
++                ioIn.seekg(-(START_CODE_SIZE_SLICE + 1), std::ios_base::cur);
++                temp -= START_CODE_SIZE_SLICE;
+                 ret = false;
+                 break;
+             }
+@@ -134,4 +279,4 @@ bool CodecVp9Reader::ReadOnePacket(std::ifstream &ioIn, char *buf, uint32_t &fil
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}

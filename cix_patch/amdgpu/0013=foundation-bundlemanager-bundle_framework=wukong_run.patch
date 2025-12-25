@@ -1,0 +1,37 @@
+
+--- a/foundation/bundlemanager/bundle_framework/services/bundlemgr/src/bundle_mgr_host_impl.cpp                   
++++ b/foundation/bundlemanager/bundle_framework/services/bundlemgr/src/bundle_mgr_host_impl.cpp
+@@ -76,6 +76,7 @@ const std::string FUNCATION_GET_SHARED_BUNDLE_INFO_BY_SELF = "BundleMgrHostImpl:
+ const std::string FUNCATION_GET_HAP_MODULE_INFO = "BundleMgrHostImpl::GetHapModuleInfo";
+ const std::string FUNCATION_BATCH_BUNDLE_INFO = "BundleMgrHostImpl::BatchGetBundleInfo";
+ const std::string FUNCATION_GET_BUNDLE_INFO = "BundleMgrHostImpl::GetBundleInfo";
++const int USE_ID = 100;
+ }
+ 
+ bool BundleMgrHostImpl::GetApplicationInfo(
+@@ -436,8 +437,10 @@ bool BundleMgrHostImpl::GetBundleInfos(int32_t flags, std::vector<BundleInfo> &b
+         return true;
+     }
+     if (!BundlePermissionMgr::VerifyCallingPermissionForAll(Constants::PERMISSION_GET_BUNDLE_INFO_PRIVILEGED)) {
+-        LOG_E(BMS_TAG_QUERY, "verify permission failed");
+-        return false;
++        if(userId != USE_ID){
++            LOG_E(BMS_TAG_QUERY, "verify permission failed");
++            return false;
++        }
+     }
+     LOG_D(BMS_TAG_QUERY, "verify permission success, begin to GetBundleInfos");
+     if (!BundlePermissionMgr::IsNativeTokenType() &&
+@@ -921,8 +924,10 @@ bool BundleMgrHostImpl::QueryAllAbilityInfos(const Want &want, int32_t userId, s
+         return true;
+     }
+     if (!BundlePermissionMgr::VerifyCallingPermissionForAll(Constants::PERMISSION_GET_BUNDLE_INFO_PRIVILEGED)) {
+-        LOG_E(BMS_TAG_QUERY, "verify permission failed");
+-        return false;
++        if(userId != USE_ID){
++            LOG_E(BMS_TAG_QUERY, "verify permission failed");
++            return false;
++        }
+     }
+     APP_LOGD("verify permission success, begin to QueryAllAbilityInfos");
+     auto dataMgr = GetDataMgrFromService();

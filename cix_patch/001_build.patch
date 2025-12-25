@@ -1,0 +1,288 @@
+diff -ruN a/build/compile_standard_whitelist.json b/build/compile_standard_whitelist.json
+--- a/build/compile_standard_whitelist.json	2025-04-28 03:02:47.703665184 +0800
++++ b/build/compile_standard_whitelist.json	2025-04-14 14:46:10.000000000 +0800
+@@ -38,7 +38,49 @@
+         "//foundation/arkui/napi/sample/native_module_systemtest:systemtestnapi",
+         "//ide/tools/previewer:lite_previewer",
+         "//vendor/hihope/rk3568/bluetooth:libbt_vendor",
+-        "//vendor/hihope/ipcamera/bluetooth:libbt_vendor"
++        "//device/board/cix/sky1_evb/resources/kmscube_oh:kmscube",
++        "//device/board/cix/sky1_evb/resources/kmscube_oh:libvulkan",
++        "//device/board/cix/sky1_evb/resources/vulkan_test:vulkan_test",
++        "//device/board/cix/sky1_evb/resources/kmscube_oh:texturator",
++        "//device/board/cix/sky1_evb/resources/ncnn:ncnn",
++        "//device/board/cix/sky1_evb/resources/vulkansdk:vulkansdk",
++        "//device/board/cix/sky1_evb/resources/amd_vulkan:amd_vulkan",
++        "//device/board/cix/sky1_evb/resources/libcplusplus_shared:libcplusplus_shared",
++        "//device/board/cix/sky1_evb/resources/libomxil_bellagio:libomxil_bellagio",
++        "//device/soc/cix/sky1_evb/display:display_composer_vendor",
++        "//device/soc/cix/sky1_evb/display:display_gfx",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vdi_impl",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vendor",
++        "//device/soc/cix/sky1_evb/display:libdisplay_composer_vdi_impl",
++        "//device/soc/cix/sky1_evb/display:libhigbm_vendor",
++        "//device/soc/cix/sky1_evb/display:libdisplay_composer_vendor",
++        "//device/board/cix/sky1_evb/resources/test:alsamixer",
++        "//device/board/cix/sky1_evb/resources/test:evtest",
++        "//device/board/cix/sky1_evb/resources/test:modetest",
++        "//device/board/cix/sky1_evb/resources/test:framebuffer_test",
++        "//device/board/cix/sky1_evb/resources/test:modeset_single_buffer",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic_plane",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic_multi_connectors_plane",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic_crtc",
++        "//device/board/cix/sky1_evb/resources/test:modeset_crt_info",
++        "//device/board/cix/sky1_evb/resources/test/native_window_wrapper:native_window_wrapper",
++        "//device/board/cix/sky1_evb/resources/test/native_window_ohos:gl_test",
++        "//device/board/cix/sky1_evb/resources/test/glmark2:glmark2_group",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic",
++        "//device/board/cix/sky1_evb/resources/test:modeset_double_buffered",
++        "//device/board/cix/sky1_evb/resources/test:modeset_vsync",
++        "//device/board/cix/sky1_evb/resources/test:modeset_myself",
++        "//device/board/cix/sky1_evb/resources/test/drm_info:drm_info",
++        "//vendor/hihope/ipcamera/bluetooth:libbt_vendor",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vdi_impl",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vendor",
++        "//device/soc/cix/sky1_evb/linlondpu:linlondp_kms",
++        "//device/soc/cix/sky1_evb/linlondpu:linlondp_cutils",
++        "//device/soc/cix/sky1_evb/linlondpu:liblinlondp_base",
++        "//device/board/cix/sky1_evb/resources/third_party/elfutils:libelf",
++        "//device/board/cix/sky1_evb/resources/third_party/libdrm:libdrm_amdgpu",
++        "//device/board/cix/sky1_evb/resources/third_party/libdrm:libdrm_radeon",
++        "//device/soc/cix/sky1_evb/linlondpu:libdisplay_composer_vdi_impl"
+     ],
+     "deps_added_external_part_module": [
+         "//arkcompiler/ets_runtime/ecmascript/compiler:ark_aot_compiler",
+@@ -327,7 +333,49 @@
+         "//third_party/flutter/build/skia:ace_fontmgr_standard",
+         "//third_party/flutter/build/skia:skia_shared",
+         "//third_party/vk-gl-cts/framework/platform/ohos/rosen_context:rosen_context",
+-        "//third_party/vk-gl-cts/framework/platform:libdeqp_ohos_platform"
++        "//device/board/cix/sky1_evb/resources/kmscube_oh:kmscube",
++        "//device/board/cix/sky1_evb/resources/kmscube_oh:libvulkan",
++        "//device/board/cix/sky1_evb/resources/vulkan_test:vulkan_test",
++        "//device/board/cix/sky1_evb/resources/kmscube_oh:texturator",
++        "//device/board/cix/sky1_evb/resources/ncnn:ncnn",
++        "//device/board/cix/sky1_evb/resources/vulkansdk:vulkansdk",
++        "//device/board/cix/sky1_evb/resources/amd_vulkan:amd_vulkan",
++        "//device/board/cix/sky1_evb/resources/libcplusplus_shared:libcplusplus_shared",
++        "//device/board/cix/sky1_evb/resources/libomxil_bellagio:libomxil_bellagio",
++        "//device/soc/cix/sky1_evb/display:display_composer_vendor",
++        "//device/soc/cix/sky1_evb/display:display_gfx",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vdi_impl",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vendor",
++        "//device/soc/cix/sky1_evb/display:libdisplay_composer_vdi_impl",
++        "//device/soc/cix/sky1_evb/display:libhigbm_vendor",
++        "//device/board/cix/sky1_evb/resources/test:alsamixer",
++        "//device/board/cix/sky1_evb/resources/test:evtest",
++        "//device/board/cix/sky1_evb/resources/test:modetest",
++        "//device/board/cix/sky1_evb/resources/test:framebuffer_test",
++        "//device/board/cix/sky1_evb/resources/test:modeset_single_buffer",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic_plane",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic_multi_connectors_plane",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic_crtc",
++        "//device/board/cix/sky1_evb/resources/test:modeset_crt_info",
++        "//device/board/cix/sky1_evb/resources/test/native_window_wrapper:native_window_wrapper",
++        "//device/board/cix/sky1_evb/resources/test/native_window_ohos:gl_test",
++        "//device/board/cix/sky1_evb/resources/test/glmark2:glmark2_group",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic",
++        "//device/board/cix/sky1_evb/resources/test:modeset_double_buffered",
++        "//device/board/cix/sky1_evb/resources/test:modeset_vsync",
++        "//device/board/cix/sky1_evb/resources/test:modeset_myself",
++        "//device/board/cix/sky1_evb/resources/test/drm_info:drm_info",
++        "//third_party/vk-gl-cts/framework/platform:libdeqp_ohos_platform",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vdi_impl",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vendor",
++        "//device/soc/cix/sky1_evb/display:libdisplay_composer_vendor",
++        "//device/soc/cix/sky1_evb/linlondpu:linlondp_kms",
++        "//device/soc/cix/sky1_evb/linlondpu:linlondp_cutils",
++        "//device/soc/cix/sky1_evb/linlondpu:liblinlondp_base",
++        "//device/board/cix/sky1_evb/resources/third_party/elfutils:libelf",
++        "//device/board/cix/sky1_evb/resources/third_party/libdrm:libdrm_amdgpu",
++        "//device/board/cix/sky1_evb/resources/third_party/libdrm:libdrm_radeon",
++        "//device/soc/cix/sky1_evb/linlondpu:libdisplay_composer_vdi_impl"
+     ],
+     "external_deps_added_self_part_module": [
+         "//build/rust/tests/test_bin_crate:test_bin_crate",
+@@ -422,6 +434,49 @@
+         "//device/soc/rockchip/rk3568/hardware/omx_il/core:libOMX_Core",
+         "//device/soc/rockchip/rk3568/hardware/omx_il/libOMXPlugin:libOMX_Pluginhw",
+         "//device/soc/rockchip/rk3568/hardware/omx_il/osal:RkOMX_OSAL",
++        "//device/board/cix/sky1_evb/resources/kmscube_oh:kmscube",
++        "//device/board/cix/sky1_evb/resources/kmscube_oh:libvulkan",
++        "//device/board/cix/sky1_evb/resources/vulkan_test:vulkan_test",
++        "//device/board/cix/sky1_evb/resources/kmscube_oh:texturator",
++        "//device/board/cix/sky1_evb/resources/ncnn:ncnn",
++        "//device/board/cix/sky1_evb/resources/vulkansdk:vulkansdk",
++        "//device/board/cix/sky1_evb/resources/amd_vulkan:amd_vulkan",
++        "//device/board/cix/sky1_evb/resources/libcplusplus_shared:libcplusplus_shared",
++        "//device/board/cix/sky1_evb/resources/libomxil_bellagio:libomxil_bellagio",
++        "//device/soc/cix/sky1_evb/display:display_composer_vendor",
++        "//device/soc/cix/sky1_evb/display:display_gfx",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vdi_impl",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vendor",
++        "//device/soc/cix/sky1_evb/display:libdisplay_composer_vdi_impl",
++        "//device/soc/cix/sky1_evb/display:libhigbm_vendor",
++        "//device/board/cix/sky1_evb/resources/test:alsamixer",
++        "//device/board/cix/sky1_evb/resources/test:evtest",
++        "//device/board/cix/sky1_evb/resources/test:modetest",
++        "//device/board/cix/sky1_evb/resources/test:framebuffer_test",
++        "//device/board/cix/sky1_evb/resources/test:modeset_single_buffer",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic_plane",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic_multi_connectors_plane",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic_crtc",
++        "//device/board/cix/sky1_evb/resources/test:modeset_crt_info",
++        "//device/board/cix/sky1_evb/resources/test/native_window_wrapper:native_window_wrapper",
++        "//device/board/cix/sky1_evb/resources/test/native_window_ohos:gl_test",
++        "//device/board/cix/sky1_evb/resources/test/glmark2:glmark2_group",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic",
++        "//device/board/cix/sky1_evb/resources/test:modeset_double_buffered",
++        "//device/board/cix/sky1_evb/resources/test:modeset_vsync",
++        "//device/board/cix/sky1_evb/resources/test:modeset_myself",
++        "//device/board/cix/sky1_evb/resources/test/drm_info:drm_info",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vdi_impl",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vendor",
++        "//device/soc/cix/sky1_evb/display:libhigbm_vendor",
++        "//device/soc/cix/sky1_evb/display:libdisplay_composer_vendor",
++        "//device/soc/cix/sky1_evb/linlondpu:linlondp_kms",
++        "//device/soc/cix/sky1_evb/linlondpu:linlondp_cutils",
++        "//device/soc/cix/sky1_evb/linlondpu:liblinlondp_base",
++        "//device/board/cix/sky1_evb/resources/third_party/elfutils:libelf",
++        "//device/board/cix/sky1_evb/resources/third_party/libdrm:libdrm_amdgpu",
++        "//device/board/cix/sky1_evb/resources/third_party/libdrm:libdrm_radeon",
++        "//device/soc/cix/sky1_evb/linlondpu:libdisplay_composer_vdi_impl",
+         "//drivers/hdf_core/adapter/uhdf/platform:hdf_platform",
+         "//drivers/peripheral/input/hal:hdi_input",
+         "//drivers/peripheral/light/hal:hdi_light",
+@@ -462,6 +481,45 @@
+         "//device/soc/rockchip/rk3568/hardware/display:display_composer_vendor",
+         "//device/soc/rockchip/rk3568/hardware/display:libdisplay_buffer_vendor",
+         "//device/soc/rockchip/rk3568/hardware/display:libhigbm_vendor",
++        "//device/board/cix/sky1_evb/resources/kmscube_oh:kmscube",
++        "//device/board/cix/sky1_evb/resources/kmscube_oh:libvulkan",
++        "//device/board/cix/sky1_evb/resources/vulkan_test:vulkan_test",
++        "//device/board/cix/sky1_evb/resources/kmscube_oh:texturator",
++        "//device/board/cix/sky1_evb/resources/ncnn:ncnn",
++        "//device/board/cix/sky1_evb/resources/vulkansdk:vulkansdk",
++        "//device/board/cix/sky1_evb/resources/amd_vulkan:amd_vulkan",
++        "//device/board/cix/sky1_evb/resources/libcplusplus_shared:libcplusplus_shared",
++        "//device/board/cix/sky1_evb/resources/libomxil_bellagio:libomxil_bellagio",
++        "//device/soc/cix/sky1_evb/display:display_composer_vendor",
++        "//device/soc/cix/sky1_evb/display:display_gfx",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vdi_impl",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vendor",
++        "//device/soc/cix/sky1_evb/display:libdisplay_composer_vdi_impl",
++        "//device/soc/cix/sky1_evb/display:libhigbm_vendor",
++        "//device/soc/cix/sky1_evb/display:libdisplay_composer_vendor",
++        "//device/board/cix/sky1_evb/resources/test:alsamixer",
++        "//device/board/cix/sky1_evb/resources/test:evtest",
++        "//device/board/cix/sky1_evb/resources/test:modetest",
++        "//device/board/cix/sky1_evb/resources/test:framebuffer_test",
++        "//device/board/cix/sky1_evb/resources/test:modeset_single_buffer",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic_plane",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic_multi_connectors_plane",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic_crtc",
++        "//device/board/cix/sky1_evb/resources/test:modeset_crt_info",
++        "//device/board/cix/sky1_evb/resources/test/native_window_wrapper:native_window_wrapper",
++        "//device/board/cix/sky1_evb/resources/test/native_window_ohos:gl_test",
++        "//device/board/cix/sky1_evb/resources/test/glmark2:glmark2_group",
++        "//device/board/cix/sky1_evb/resources/test:modeset_atomic",
++        "//device/board/cix/sky1_evb/resources/test:modeset_double_buffered",
++        "//device/board/cix/sky1_evb/resources/test:modeset_vsync",
++        "//device/board/cix/sky1_evb/resources/test:modeset_myself",
++        "//device/board/cix/sky1_evb/resources/test/drm_info:drm_info",
++        "//device/soc/cix/sky1_evb/display:libhigbm_vendor",
++        "//device/soc/cix/sky1_evb/display:libdisplay_buffer_vendor",
++        "//device/board/cix/sky1_evb/resources/third_party/elfutils:libelf",
++        "//device/board/cix/sky1_evb/resources/third_party/libdrm:libdrm_amdgpu",
++        "//device/board/cix/sky1_evb/resources/third_party/libdrm:libdrm_radeon",
++        "//device/soc/cix/sky1_evb/linlondpu:libdisplay_composer_vdi_impl",
+         "//drivers/peripheral/codec/test/demo/adapter:codec_hdi_adapter_decode",
+         "//drivers/peripheral/codec/test/demo/adapter:codec_hdi_adapter_encode",
+         "//drivers/peripheral/codec/test/demo/v2.0:codec_hdi_omx_decode",
+
+diff -ruN a/build/core/gn/ohos_exec_script_allowlist.gni b/build/core/gn/ohos_exec_script_allowlist.gni
+--- a/build/core/gn/ohos_exec_script_allowlist.gni	2025-04-28 03:02:47.713665183 +0800
++++ b/build/core/gn/ohos_exec_script_allowlist.gni	2025-04-14 14:46:10.000000000 +0800
+@@ -199,5 +199,7 @@
+     "//build_plugins/config/ios/ios_sdk.gni",
+     "//build_plugins/templates/java/rules.gni",
+     "//build_plugins/templates/java/internal_rules.gni",
++    "//device/soc/cix/sky1_evb/BUILD.gn",
++    "//device/board/cix/sky1_evb/resources/libomxil_bellagio/BUILD.gn",
+   ]
+ }
+diff -ruN a/build/ohos/images/BUILD.gn b/build/ohos/images/BUILD.gn
+--- a/build/ohos/images/BUILD.gn	2025-04-28 03:02:47.743665176 +0800
++++ b/build/ohos/images/BUILD.gn	2025-04-14 14:46:10.000000000 +0800
+@@ -39,7 +39,7 @@
+       }
+     }
+     deps += [ ":chip_prod_image" ]
+-    if (is_standard_system && device_name == "rk3568") {
++    if (is_standard_system) {
+       deps += [ ":mk_chip_ckm_img" ]
+     }
+   } else {
+@@ -401,9 +401,9 @@
+     if (is_standard_system) {
+       deps = [
+         "//base/security/selinux_adapter:build_contexts",
+-        "//kernel/linux/common_modules:ko_build",
+         "//third_party/e2fsprogs:e2fsprogs_host_toolchain",
+         "//third_party/f2fs-tools:f2fs-tools_host_toolchain",
++        "//device/board/cix/sky1_evb/kernel:build_kernel",
+       ]
+     }
+     outputs = [ "$root_out_dir/packages/phone/images/chip_ckm.img" ]
+diff -ruN a/build/ohos/images/mkimage/chip_ckm.txt b/build/ohos/images/mkimage/chip_ckm.txt
+--- a/build/ohos/images/mkimage/chip_ckm.txt	2025-04-28 03:02:47.753665174 +0800
++++ b/build/ohos/images/mkimage/chip_ckm.txt	2025-04-14 14:46:10.000000000 +0800
+@@ -1,5 +1,5 @@
+ /chip_ckm
+-33554432
++4194304000
+ --fs_type=ext4
+ --dac_config ../../build/ohos/images/mkimage/dac.txt
+ --file_context obj/base/security/selinux_adapter/file_contexts.bin
+diff -ruN a/build/ohos/images/mkimage/userdata_image_conf.txt b/build/ohos/images/mkimage/userdata_image_conf.txt
+--- a/build/ohos/images/mkimage/userdata_image_conf.txt	2025-04-28 03:02:47.753665174 +0800
++++ b/build/ohos/images/mkimage/userdata_image_conf.txt	2025-04-14 14:46:10.000000000 +0800
+@@ -1,6 +1,6 @@
+ /data
+ 1468006400
+---fs_type=f2fs
++--fs_type=ext4
+ --dac_config ../../build/ohos/images/mkimage/dac.txt
+ --file_context obj/base/security/selinux_adapter/file_contexts.bin
+ --prjquota
+\ No newline at end of file
+diff -ruN a/build/ohos/kernel/kernel.gni b/build/ohos/kernel/kernel.gni
+--- a/build/ohos/kernel/kernel.gni	2025-04-28 03:02:47.753665174 +0800
++++ b/build/ohos/kernel/kernel.gni	2025-04-14 14:46:10.000000000 +0800
+@@ -11,5 +11,5 @@
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+ declare_args() {
+-  linux_kernel_version = "linux-5.10"
++  linux_kernel_version = "linux-6.6"
+ }
+
+--- a/build/build_scripts/build.sh	2025-06-28 14:15:09.471491721 +0800
++++ b/build/build_scripts/build.sh	2025-06-28 15:03:56.361338811 +0800
+@@ -16,6 +16,16 @@
+ set +e
+ echo -e "\n\033[32m\t*********Welcome to OpenHarmony!*********\033[0m\n"
+ echo -e "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
++
++chmod 777 cix_component/cix_open/vpu_driver/clean.sh
++chmod 777 device/soc/cix/sky1_evb/vpu_driver_build/build_vpu_driver.sh
++chmod 777 device/soc/cix/sky1_evb/gpu_kernel_build/build_gpu_kernel.sh
++chmod 777 device/soc/cix/sky1_evb/wlan_driver_build/build_wlan.sh
++chmod 777 device/board/cix/sky1_evb/kernel/sign_kernel_modules.sh
++chmod 777 device/board/cix/sky1_evb/kernel/make-ohos.sh
++chmod 777 device/board/cix/sky1_evb/kernel/build_kernel.sh
++chmod 777 device/board/cix/sky1_evb/kernel/kernel_source_checker.sh
++
+ function check_shell_environment() {
+   case $(uname -s) in 
+     Linux)

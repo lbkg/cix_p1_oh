@@ -1,0 +1,158 @@
+--- a/base/startup/appspawn/appdata-sandbox64.json	2025-02-17 17:34:21.662560442 +0800
++++ b/base/startup/appspawn/appdata-sandbox64.json	2025-02-25 16:40:54.457956288 +0800
+@@ -10,6 +10,21 @@
+                     "sandbox-flags" : [ "bind", "rec" ],
+                     "check-action-status": "false"
+                 }, {
++                    "src-path" : "/system/lib64",
++                    "sandbox-path" : "/system/lib64",
++                    "sandbox-flags" : [ "bind", "rec" ],
++                    "check-action-status": "false"
++                }, {
++                    "src-path" : "/dev",
++                    "sandbox-path" : "/dev",
++                    "sandbox-flags" : [ "bind", "rec" ],
++                    "check-action-status": "false"
++                    }, {
++                    "src-path" : "/data/web",
++                    "sandbox-path" : "/data/web",
++                    "sandbox-flags" : [ "bind", "rec" ],
++                    "check-action-status": "false"
++                }, {
+                     "src-path" : "/system/lib64/platformsdk",
+                     "sandbox-path" : "/system/lib64/platformsdk",
+                     "sandbox-flags" : [ "bind", "rec" ],
+@@ -94,7 +109,22 @@
+                     "sandbox-path" : "/system/lib",
+                     "sandbox-flags" : [ "bind", "rec" ],
+                     "check-action-status": "false"
+-                },{
++                }, {
++                        "src-path" : "/system/lib64",
++                        "sandbox-path" : "/system/lib64",
++                        "sandbox-flags" : [ "bind", "rec" ],
++                        "check-action-status": "false"
++                }, {
++                        "src-path" : "/dev",
++                        "sandbox-path" : "/dev",
++                        "sandbox-flags" : [ "bind", "rec" ],
++                        "check-action-status": "false"
++                }, {
++                        "src-path" : "/data/web",
++                        "sandbox-path" : "/data/web",
++                        "sandbox-flags" : [ "bind", "rec" ],
++                        "check-action-status": "false"
++                }, {
+                     "src-path" : "/system/lib64/platformsdk",
+                     "sandbox-path" : "/system/lib64/platformsdk",
+                     "sandbox-flags" : [ "bind", "rec" ],
+
+--- a/base/startup/appspawn/appdata-sandbox-nweb.json	2025-02-17 17:34:21.662560442 +0800
++++ b/base/startup/appspawn/appdata-sandbox-nweb.json	2025-02-25 16:47:40.277900844 +0800
+@@ -60,8 +60,8 @@
+                 "src-path" : "/system/app/com.ohos.nweb",
+                 "sandbox-path" : "/system/app/com.ohos.nweb"
+             }, {
+-                "src-path" : "/vendor/lib",
+-                "sandbox-path" : "/vendor/lib",
++                "src-path" : "/vendor/<lib>",
++                "sandbox-path" : "/vendor/<lib>",
+                 "sandbox-flags" : [ "bind", "rec" ],
+                 "check-action-status": "false"
+             }, {
+
+--- a/base/startup/init/services/sandbox/chipset-sandbox.json	2025-02-17 17:34:21.922560339 +0800
++++ b/base/startup/init/services/sandbox/chipset-sandbox.json	2025-01-16 10:37:06.565585600 +0800
+@@ -65,7 +65,15 @@
+             "src-path" : "/chip_prod",
+             "sandbox-path" : "/chip_prod",
+             "sandbox-flags" : [ "bind", "rec", "private" ]
+-        }
++        }, {
++            "src-path" : "/system/lib",
++            "sandbox-path" : "/system/lib",
++            "sandbox-flags" : [ "bind", "rec", "private" ]
++       }, {
++            "src-path" : "/system/lib64",
++            "sandbox-path" : "/system/lib64",
++            "sandbox-flags" : [ "bind", "rec", "private" ]
++       }
+     ],
+     "mount-bind-files" : [{
+             "src-path" : "/data/service/el1/network/hosts_user/hosts",
+
+--- a/base/startup/init/services/sandbox/chipset-sandbox64.json	2025-02-17 17:34:21.922560339 +0800
++++ b/base/startup/init/services/sandbox/chipset-sandbox64.json	2025-01-16 10:37:06.574964400 +0800
+@@ -84,7 +84,15 @@
+             "src-path" : "/chip_prod",
+             "sandbox-path" : "/chip_prod",
+             "sandbox-flags" : [ "bind", "rec", "private" ]
+-        }
++        }, {
++            "src-path" : "/system/lib64",
++            "sandbox-path" : "/system/lib64",
++            "sandbox-flags" : [ "bind", "rec", "private" ]
++       }, {
++            "src-path" : "/system/lib",
++            "sandbox-path" : "/system/lib",
++            "sandbox-flags" : [ "bind", "rec", "private" ]
++       }
+     ],
+     "mount-bind-files" : [{
+     }],
+
+--- a/base/startup/init/services/sandbox/system-sandbox.json	2025-02-17 17:34:21.922560339 +0800
++++ b/base/startup/init/services/sandbox/system-sandbox.json	2025-01-16 10:37:06.585010900 +0800
+@@ -101,6 +101,10 @@
+             "src-path" : "/module_update",
+             "sandbox-path" : "/module_update",
+             "sandbox-flags" : [ "bind", "rec", "private" ]
++        }, {
++            "src-path" : "/vendor/lib",
++            "sandbox-path" : "/vendor/lib",
++            "sandbox-flags" : [ "bind", "rec", "private" ]
+         }
+     ],
+     "mount-bind-files" : [{
+
+--- a/base/startup/init/services/sandbox/system-sandbox64.json	2025-03-19 11:18:35.407032784 +0800
++++ b/base/startup/init/services/sandbox/system-sandbox64.json	2025-03-19 11:21:40.817005148 +0800
+@@ -104,6 +104,26 @@
+             "src-path" : "/module_update",
+             "sandbox-path" : "/module_update",
+             "sandbox-flags" : [ "bind", "rec", "private" ]
++        }, {
++            "src-path" : "/vendor/lib64",
++            "sandbox-path" : "/vendor/lib64",
++            "sandbox-flags" : [ "bind", "rec", "private" ]
++        }, {            
++            "src-path" : "/vendor/etc",
++            "sandbox-path" : "/vendor/etc",
++            "sandbox-flags" : [ "bind", "rec", "private" ]
++        }, {
++            "src-path" : "/vendor/lib64",
++            "sandbox-path" : "/vendor/lib64",
++            "sandbox-flags" : [ "bind", "rec", "private" ]
++        }, {
++            "src-path" : "/chipset/etc",
++            "sandbox-path" : "/chipset/etc",
++            "sandbox-flags" : [ "bind", "rec", "private" ]
++        }, {
++            "src-path" : "/chip_prod/etc",
++            "sandbox-path" : "/chip_prod/etc",
++            "sandbox-flags" : [ "bind", "rec", "private" ]
+         }
+     ],
+     "mount-bind-files" : [{
+
+--- a/base/startup/init/services/etc/param/ohos.para	2025-04-14 15:36:22.620835230 +0800
++++ b/base/startup/init/services/etc/param/ohos.para	2025-04-16 10:37:14.494214544 +0800
+@@ -20,7 +20,7 @@
+ const.build.characteristics=default
+ const.product.model=ohos
+ const.product.name="OpenHarmony 3.2"
+-const.sandbox=enable
++const.sandbox=false
+ const.product.devicetype=default
+ const.software.model=default
+ const.product.manufacturer=default

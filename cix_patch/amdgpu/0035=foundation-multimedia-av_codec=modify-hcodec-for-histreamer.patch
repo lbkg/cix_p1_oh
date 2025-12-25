@@ -1,0 +1,68 @@
+
+--- a/foundation/multimedia/av_codec/services/engine/codec/video/fcodec/fcodec.cpp
++++ b/foundation/multimedia/av_codec/services/engine/codec/video/fcodec/fcodec.cpp
+@@ -62,6 +62,7 @@ constexpr struct {
+     const bool isEncoder;
+ } SUPPORT_VCODEC[] = {
+     {AVCodecCodecName::VIDEO_DECODER_AVC_NAME, CodecMimeType::VIDEO_AVC, "h264", false},
++    {AVCodecCodecName::VIDEO_DECODER_HEVC_NAME, CodecMimeType::VIDEO_HEVC, "hevc", false},
+ };
+ constexpr uint32_t SUPPORT_VCODEC_NUM = sizeof(SUPPORT_VCODEC) / sizeof(SUPPORT_VCODEC[0]);
+ } // namespace
+
+--- a/foundation/multimedia/av_codec/services/engine/codec/video/hcodec/hcodec.cpp
++++ b/foundation/multimedia/av_codec/services/engine/codec/video/hcodec/hcodec.cpp
+@@ -429,6 +429,7 @@ bool HCodec::GetPixelFmtFromUser(const Format &format)
+     } else {
+         HLOGI("user don't set VideoPixelFormat, use default");
+         for (int32_t f : caps_.port.video.supportPixFmts) {
++            HLOGI("Now caps_.port.video.supportPixFmts is %{public}d", f);
+             fmt = TypeConverter::GraphicFmtToFmt(static_cast<GraphicPixelFormat>(f));
+             if (fmt.has_value()) {
+                 break;
+@@ -900,6 +901,7 @@ void HCodec::OnQueueInputBuffer(BufferOperationMode mode, BufferInfo* info)
+             if (eos) {
+                 inputPortEos_ = true;
+             }
++            info->omxBuffer->flag |= OMX_BUFFERFLAG_ENDOFFRAME;
+             int32_t ret = NotifyOmxToEmptyThisInBuffer(*info);
+             if (ret != AVCS_ERR_OK) {
+                 SignalError(AVCODEC_ERROR_INTERNAL, AVCS_ERR_UNKNOWN);
+@@ -1366,4 +1368,4 @@ const char* HCodec::ToString(MsgWhat what)
+     }
+     return "UNKNOWN";
+ }
+-} // namespace OHOS::MediaAVCodec
+\ No newline at end of file
++} // namespace OHOS::MediaAVCodec
+
+--- a/foundation/multimedia/av_codec/services/media_engine/modules/sink/video_sink.cpp
++++ b/foundation/multimedia/av_codec/services/media_engine/modules/sink/video_sink.cpp
+@@ -184,6 +184,7 @@ int64_t VideoSink::CheckBufferLatenessMayWait(const std::shared_ptr<OHOS::Media:
+     }
+     lastBufferTime_ = ct4Buffer;
+     bool dropFlag = tooLate && ((buffer->flag_ & BUFFER_FLAG_KEY_FRAME) == 0); // buffer is too late, drop it
++    dropFlag = false;
+     return dropFlag ? -1 : waitTimeUs;
+ }
+ 
+
+--- a/foundation/multimedia/av_codec/services/media_engine/plugins/ffmpeg_adapter/demuxer/ffmpeg_demuxer_plugin.cpp
++++ b/foundation/multimedia/av_codec/services/media_engine/plugins/ffmpeg_adapter/demuxer/ffmpeg_demuxer_plugin.cpp
+@@ -81,6 +81,7 @@ static const std::map<SeekMode, int32_t>  g_seekModeToFFmpegSeekFlags = {
+ 
+ static const std::map<AVCodecID, std::string> g_bitstreamFilterMap = {
+     { AV_CODEC_ID_H264, "h264_mp4toannexb" },
++    { AV_CODEC_ID_HEVC, "hevc_mp4toannexb" },
+ };
+ 
+ static const std::map<AVCodecID, StreamType> g_streamParserMap = {
+@@ -851,7 +852,7 @@ void FFmpegDemuxerPlugin::ConvertPacketToAnnexb(std::shared_ptr<AVBuffer> sample
+         SetDropTag(*srcAVPacket, sample, AV_CODEC_ID_HEVC);
+     } else if (codecId == AV_CODEC_ID_VVC && streamParser_ != nullptr && streamParserInited_) {
+         ConvertVvcToAnnexb(*srcAVPacket, dstSamplePacket);
+-    } else if (codecId == AV_CODEC_ID_H264 && avbsfContext_ != nullptr) {
++    } else if ((codecId == AV_CODEC_ID_H264 || codecId == AV_CODEC_ID_HEVC) && avbsfContext_ != nullptr) {
+         ConvertAvcToAnnexb(*srcAVPacket);
+         SetDropTag(*srcAVPacket, sample, AV_CODEC_ID_H264);
+     }

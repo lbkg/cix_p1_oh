@@ -1,0 +1,103 @@
+
+--- a/third_party/ffmpeg/BUILD.gn
++++ b/third_party/ffmpeg/BUILD.gn
+@@ -32,6 +32,9 @@ libffmpeg_media_aarch64_sources = [
+   "//third_party/ffmpeg/libavcodec/aarch64/h264pred_neon.S",
+   "//third_party/ffmpeg/libavcodec/aarch64/h264qpel_init_aarch64.c",
+   "//third_party/ffmpeg/libavcodec/aarch64/h264qpel_neon.S",
++  "//third_party/ffmpeg/libavcodec/aarch64/hevcdsp_init_aarch64.c",
++  "//third_party/ffmpeg/libavcodec/aarch64/hevcdsp_idct_neon.S",
++  "//third_party/ffmpeg/libavcodec/aarch64/hevcdsp_sao_neon.S",
+   "//third_party/ffmpeg/libavcodec/aarch64/hpeldsp_init_aarch64.c",
+   "//third_party/ffmpeg/libavcodec/aarch64/hpeldsp_neon.S",
+   "//third_party/ffmpeg/libavcodec/aarch64/idctdsp_init_aarch64.c",
+@@ -415,7 +418,9 @@ ohos_source_set("ffmpeg_dynamic") {
+     # "//third_party/ffmpeg/libavcodec/dvenc.c",
+     # "//third_party/ffmpeg/libavcodec/dxtory.c",
+     # "//third_party/ffmpeg/libavcodec/dxv.c",
+-    # "//third_party/ffmpeg/libavcodec/dynamic_hdr10_plus.c",
++    "//third_party/ffmpeg/libavcodec/dovi_rpu.c",
++    "//third_party/ffmpeg/libavcodec/dynamic_hdr_vivid.c",
++    "//third_party/ffmpeg/libavcodec/dynamic_hdr10_plus.c",
+     # "//third_party/ffmpeg/libavcodec/eac3_core_bsf.c",
+     # "//third_party/ffmpeg/libavcodec/eac3_data.c",
+     # "//third_party/ffmpeg/libavcodec/eac3enc.c",
+@@ -530,26 +535,26 @@ ohos_source_set("ffmpeg_dynamic") {
+     "//third_party/ffmpeg/libavcodec/h264qpel.c",
+ 
+     # "//third_party/ffmpeg/libavcodec/h265_metadata_bsf.c",
+-    # "//third_party/ffmpeg/libavcodec/h265_profile_level.c",
++    "//third_party/ffmpeg/libavcodec/h265_profile_level.c",
+     # "//third_party/ffmpeg/libavcodec/hap.c",
+     # "//third_party/ffmpeg/libavcodec/hapdec.c",
+     # "//third_party/ffmpeg/libavcodec/hapqa_extract_bsf.c",
+     # "//third_party/ffmpeg/libavcodec/hcom.c",
+-    # "//third_party/ffmpeg/libavcodec/hevc_cabac.c",
+-    # "//third_party/ffmpeg/libavcodec/hevc_data.c",
+-    # "//third_party/ffmpeg/libavcodec/hevc_filter.c",
++    "//third_party/ffmpeg/libavcodec/hevc_cabac.c",
++    "//third_party/ffmpeg/libavcodec/hevc_data.c",
++    "//third_party/ffmpeg/libavcodec/hevc_filter.c",
+     "//third_party/ffmpeg/libavcodec/hevc_mp4toannexb_bsf.c",
+ 
+-    # "//third_party/ffmpeg/libavcodec/hevc_mvs.c",
+-    # "//third_party/ffmpeg/libavcodec/hevc_parse.c",
+-    # "//third_party/ffmpeg/libavcodec/hevc_parser.c",
+-    # "//third_party/ffmpeg/libavcodec/hevc_ps.c",
+-    # "//third_party/ffmpeg/libavcodec/hevc_refs.c",
+-    # "//third_party/ffmpeg/libavcodec/hevc_sei.c",
+-    # "//third_party/ffmpeg/libavcodec/hevcdec.c",
+-    # "//third_party/ffmpeg/libavcodec/hevcdsp.c",
+-    # "//third_party/ffmpeg/libavcodec/hevcpred.c",
+-    # "//third_party/ffmpeg/libavcodec/hnm4video.c",
++    "//third_party/ffmpeg/libavcodec/hevc_mvs.c",
++    "//third_party/ffmpeg/libavcodec/hevc_parse.c",
++    "//third_party/ffmpeg/libavcodec/hevc_parser.c",
++    "//third_party/ffmpeg/libavcodec/hevc_ps.c",
++    "//third_party/ffmpeg/libavcodec/hevc_refs.c",
++    "//third_party/ffmpeg/libavcodec/hevc_sei.c",
++    "//third_party/ffmpeg/libavcodec/hevcdec.c",
++    "//third_party/ffmpeg/libavcodec/hevcdsp.c",
++    "//third_party/ffmpeg/libavcodec/hevcpred.c",
++    "//third_party/ffmpeg/libavcodec/hnm4video.c",
+     "//third_party/ffmpeg/libavcodec/hpeldsp.c",
+ 
+     # "//third_party/ffmpeg/libavcodec/hq_hqa.c",
+@@ -1214,7 +1219,7 @@ ohos_source_set("ffmpeg_dynamic") {
+     # "//third_party/ffmpeg/libavformat/hdsenc.c",
+     "//third_party/ffmpeg/libavformat/hevc.c",
+ 
+-    # "//third_party/ffmpeg/libavformat/hevcdec.c",
++    "//third_party/ffmpeg/libavformat/hevcdec.c",
+     # "//third_party/ffmpeg/libavformat/hls.c",
+     # "//third_party/ffmpeg/libavformat/hlsenc.c",
+     # "//third_party/ffmpeg/libavformat/hlsplaylist.c",
+@@ -1599,6 +1604,7 @@ ohos_source_set("ffmpeg_dynamic") {
+     "//third_party/ffmpeg/libavutil/frame.c",
+     "//third_party/ffmpeg/libavutil/hash.c",
+     "//third_party/ffmpeg/libavutil/hdr_dynamic_metadata.c",
++    "//third_party/ffmpeg/libavutil/hdr_dynamic_vivid_metadata.c",
+     "//third_party/ffmpeg/libavutil/hmac.c",
+     "//third_party/ffmpeg/libavutil/hwcontext.c",
+     "//third_party/ffmpeg/libavutil/imgutils.c",
+
+--- a/third_party/ffmpeg/ohos_config.sh
++++ b/third_party/ffmpeg/ohos_config.sh
+@@ -52,14 +52,14 @@ FF_CONFIG_OPTIONS="
+     --disable-vulkan
+     --enable-demuxer=mp3,aac,ape,flac,ogg,wav,mov,mpegts,amr,amrnb,amrwb,matroska,flv,mpegps,asf,asf_o,srt,h264,webvtt
+     --enable-muxer=mp4,h264,ipod,amr,mpegts,mp3,wav,flac
+-    --enable-parser=h263,h264,mpeg4video,vp8,vp9,mpegvideo
++    --enable-parser=h263,h264,hevc,mpeg4video,vp8,vp9,mpegvideo
+     --enable-parser=mpegaudio,aac,aac_latm,av3a,amr,opus
+-    --enable-decoder=h263,h264,mpeg2video,mpeg4,vp8,vp9
++    --enable-decoder=h263,h264,hevc,mpeg2video,mpeg4,vp8,vp9
+     --enable-decoder=mp3,mp3float,aac,aac_latm,ape,flac,vorbis,opus,amrnb,amrwb
+     --enable-decoder=png,bmp
+     --enable-encoder=aac,aac_latm,opus,flac
+     --enable-encoder=mpeg4,h263
+-    --enable-bsf=h264_mp4toannexb
++    --enable-bsf=h264_mp4toannexb,hevc_mp4toannexb
+     --enable-protocol=file
+     --enable-cross-compile
+     --enable-shared

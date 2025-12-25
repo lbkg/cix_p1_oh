@@ -1,0 +1,19 @@
+
+--- a/base/hiviewdfx/hidumper/services/native/src/dump_manager_service.cpp                       
++++ b/base/hiviewdfx/hidumper/services/native/src/dump_manager_service.cpp
+@@ -165,12 +165,15 @@ int32_t DumpManagerService::Request(std::vector<std::u16string> &args, int outfd
+ // Authenticate dump permissions
+ bool DumpManagerService::HasDumpPermission() const
+ {
++    /* the default hidumper service does not provide DUMP privileges */
++    #ifdef ENABLE_DUMP_PERMISSION_CHECK
+     uint32_t callingTokenID = IPCSkeleton::GetCallingTokenID();
+     int res = Security::AccessToken::AccessTokenKit::VerifyAccessToken(callingTokenID, "ohos.permission.DUMP");
+     if (res != Security::AccessToken::PermissionState::PERMISSION_GRANTED) {
+         DUMPER_HILOGI(MODULE_SERVICE, "No dump permission, please check!");
+         return false;
+     }
++    #endif
+     return true;
+ }
+ 

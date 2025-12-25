@@ -1,0 +1,9 @@
+--- a/base/security/selinux_adapter/selinux.gni	2024-12-18 17:43:38.903538850 +0800
++++ b/base/security/selinux_adapter/selinux.gni	2024-12-24 22:15:57.042323839 +0800
+@@ -30,5 +30,5 @@
+ }
+ 
+ declare_args() {
+-  selinux_adapter_enforce = true
++  selinux_adapter_enforce = false
+ }

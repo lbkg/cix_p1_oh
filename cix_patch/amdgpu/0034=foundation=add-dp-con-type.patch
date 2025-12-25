@@ -1,0 +1,10 @@
+--- a/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_0/foo/display/composer/v1_0/DisplayComposerType.idl
++++ b/foundation/ability/idl_tool/test/hdi_unittest/display_composer_v1_0/foo/display/composer/v1_0/DisplayComposerType.idl
+@@ -305,6 +305,7 @@ enum InterfaceType {
+     DISP_INTF_VGA,                  /**< VGA interface */
+     DISP_INTF_MIPI,                 /**< MIPI interface */
+     DISP_INTF_PANEL,                /**< PANEL interface */
++    DISP_INTF_DP,                   /**< DP interface */
+     DISP_INTF_BUTT,
+ };
+ 

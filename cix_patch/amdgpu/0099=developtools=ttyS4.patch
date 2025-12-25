@@ -1,0 +1,11 @@
+--- a/developtools/hdc/src/common/define.h	2025-02-17 17:34:25.252559228 +0800
++++ b/developtools/hdc/src/common/define.h	2025-02-26 03:00:30.620133785 +0800
+@@ -154,7 +154,7 @@
+ #endif
+ #ifdef HDC_SUPPORT_UART
+ const string CMDSTR_TMODE_UART = "uart";
+-const string UART_HDC_NODE = "/dev/ttyS4";
++const string UART_HDC_NODE = "/dev/ttyS1000000000"; //修改为不存在的端口
+ const string CONSOLE_ACTIVE_NODE = "/sys/class/tty/console/active";
+ constexpr int UART_IO_WAIT_TIME_100 = 100;
+ constexpr int UART_IO_WAIT_TIME = 1000;

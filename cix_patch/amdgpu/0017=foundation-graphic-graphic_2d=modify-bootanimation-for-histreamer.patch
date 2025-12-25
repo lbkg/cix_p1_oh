@@ -1,0 +1,30 @@
+
+--- a/foundation/graphic/graphic_2d/frameworks/bootanimation/src/boot_animation_strategy.cpp
++++ b/foundation/graphic/graphic_2d/frameworks/bootanimation/src/boot_animation_strategy.cpp
+@@ -33,6 +33,7 @@ bool BootAnimationStrategy::CheckExitAnimation()
+ {
+     if (!isAnimationEnd_) {
+         LOGI("boot animation is end");
++        usleep(SLEEP_TIME_US);
+         system::SetParameter(BOOT_ANIMATION_FINISHED, "true");
+         isAnimationEnd_ = true;
+     }
+
+--- a/foundation/graphic/graphic_2d/frameworks/bootanimation/src/boot_video_player.cpp
++++ b/foundation/graphic/graphic_2d/frameworks/bootanimation/src/boot_video_player.cpp
+@@ -130,6 +130,15 @@ std::shared_ptr<Media::Player> BootVideoPlayer::GetMediaPlayer() const
+ 
+ void BootVideoPlayer::StopVideo()
+ {
++    LOGI("BootVideoPlayer StopVideo");
++#ifdef PLAYER_FRAMEWORK_ENABLE
++    if (mediaPlayer_) {
++        usleep(400000);
++        mediaPlayer_->Release();
++        LOGI("PlayVideo release");
++    }
++#endif
++
+     vSyncCallback_(userData_);
+ }
+ 

@@ -1,0 +1,15 @@
+{
+    "subsystem": "device_sky1_evb",
+    "parts": {
+        "device_sky1_evb": {
+            "module_list": [
+                "//device/board/cix/${device_name}:sky1_evb_group",
+                "//device/soc/cix/${device_name}:sky1_evb_soc_group"
+            ],
+            "test_list": [
+
+            ],
+            "inner_kits": []
+        }
+    }
+}

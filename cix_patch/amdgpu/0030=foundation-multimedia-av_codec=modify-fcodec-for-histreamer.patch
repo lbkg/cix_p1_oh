@@ -1,0 +1,14 @@
+
+--- a/foundation/multimedia/av_codec/services/engine/codec/video/fcodec/fcodec.cpp
++++ b/foundation/multimedia/av_codec/services/engine/codec/video/fcodec/fcodec.cpp
+@@ -639,7 +639,8 @@ int32_t FCodec::SetSurfaceCfg(int32_t bufferCnt)
+     CHECK_AND_RETURN_RET_LOG(sInfo_.surface->SetQueueSize(bufferCnt) == OHOS::SurfaceError::SURFACE_ERROR_OK,
+                              AVCS_ERR_NO_MEMORY, "Surface set QueueSize=%{public}d failed", bufferCnt);
+     if (outputPixelFmt_ == VideoPixelFormat::UNKNOWN) {
+-        format_.PutIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, static_cast<int32_t>(VideoPixelFormat::NV12));
++        outputPixelFmt_ = VideoPixelFormat::RGBA;
++        format_.PutIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, static_cast<int32_t>(outputPixelFmt_));
+     }
+     int32_t val32 = 0;
+     format_.GetIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, val32);
+

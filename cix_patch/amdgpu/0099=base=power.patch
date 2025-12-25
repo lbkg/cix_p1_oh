@@ -1,0 +1,23 @@
+--- a/base/powermgr/power_manager/services/native/include/power_state_machine.h	2024-12-18 17:43:37.223539366 +0800
++++ b/base/powermgr/power_manager/services/native/include/power_state_machine.h	2024-12-24 19:25:31.256451651 +0800
+@@ -30,7 +30,7 @@
+ #include "hibernate_controller.h"
+ #endif
+ 
+-#define DEFAULT_DISPLAY_OFF_TIME 30000
++#define DEFAULT_DISPLAY_OFF_TIME -1
+ #define DEFAULT_SLEEP_TIME       5000
+ 
+ namespace OHOS {
+
+--- a/base/powermgr/power_manager/services/native/profile/power_mode_config.xml	2024-12-18 17:43:37.223539366 +0800
++++ b/base/powermgr/power_manager/services/native/profile/power_mode_config.xml	2024-12-24 19:29:29.116384104 +0800
+@@ -32,7 +32,7 @@
+ -->
+ <switch_proxy version="1">
+     <proxy id="600">
+-        <switch id="101" value="30000" recover_flag="0"/>
++        <switch id="101" value="-1" recover_flag="0"/>
+         <switch id="102" value="0" recover_flag="0"/>
+         <switch id="103" value="-1" recover_flag="0"/>
+         <switch id="107" value="1" recover_flag="0"/>

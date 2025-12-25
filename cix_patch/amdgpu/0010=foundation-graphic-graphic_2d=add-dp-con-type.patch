@@ -1,0 +1,36 @@
+
+--- a/foundation/graphic/graphic_2d/rosen/modules/composer/hdi_backend/include/hdi_display_type.h
++++ b/foundation/graphic/graphic_2d/rosen/modules/composer/hdi_backend/include/hdi_display_type.h
+@@ -49,6 +49,7 @@ typedef enum {
+     GRAPHIC_DISP_INTF_VGA,            /**< VGA interface */
+     GRAPHIC_DISP_INTF_MIPI,           /**< MIPI interface */
+     GRAPHIC_DISP_INTF_PANEL,          /**< PANEL interface */
++    GRAPHIC_DISP_INTF_DP,             /**< DP interface */
+     GRAPHIC_DISP_INTF_BUTT,
+ } GraphicInterfaceType;
+ 
+
+--- a/foundation/graphic/graphic_2d/rosen/modules/render_service/core/screen_manager/rs_screen.cpp
++++ b/foundation/graphic/graphic_2d/rosen/modules/render_service/core/screen_manager/rs_screen.cpp
+@@ -451,6 +451,10 @@ void RSScreen::CapabilityTypeDump(GraphicInterfaceType capabilityType, std::stri
+             dumpString += "DISP_INTF_BT656, ";
+             break;
+         }
++        case GRAPHIC_DISP_INTF_DP: {
++            dumpString += "DISP_INTF_DP, ";
++            break;
++        }
+         default:
+             dumpString += "INVILID_DISP_INTF, ";
+             break;
+
+--- a/foundation/graphic/graphic_2d/rosen/modules/render_service_base/include/screen_manager/screen_types.h
++++ b/foundation/graphic/graphic_2d/rosen/modules/render_service_base/include/screen_manager/screen_types.h
+@@ -91,6 +91,7 @@ typedef enum : uint32_t {
+     DISP_INTF_MIPI,
+     DISP_INTF_PANEL,
+     DISP_INTF_BUTT,
++    DISP_INTF_DP,
+     DISP_INVALID,
+ } ScreenInterfaceType;
+ 

@@ -1,0 +1,109 @@
+import("//build/ohos.gni")
+
+# 可执行文件目标
+ohos_executable("gl_test") {
+  sources = [
+    "main.cpp",
+    "src/canvas-generic.cpp",
+    "src/canvas-generic.h",
+    "src/canvas.h",
+    "src/gl-headers.cpp",
+    "src/gl-headers.h",
+    "src/gl-state-egl.cpp",
+    "src/gl-state-egl.h",
+    "src/gl-state.h",
+    "src/gl-visual-config.cpp",
+    "src/gl-visual-config.h",
+    "src/native-state-ohos.cpp",
+    "src/native-state-ohos.h",
+    "src/native-state.h",
+    "src/ohos_wrapper_linker.cpp",
+    "src/ohos_wrapper_linker.h",
+    "src/options.cpp",
+    "src/options.h",
+    "src/shared-library.cpp",
+    "src/shared-library.h",
+    "src/glad/src/egl.c",
+    "src/glad/src/gles2.c",
+    "src/libmatrix/log.cc",
+    "src/libmatrix/mat.cc",
+    "src/libmatrix/program.cc",
+    "src/libmatrix/shader-source.cc",
+    "src/libmatrix/util.cc",
+  ]
+
+  include_dirs = [
+    "include",
+    "src/glad/include",
+    "src/libmatrix",
+    "src",
+    "//third_party/EGL/api",
+    "//third_party/openGLES/api",
+    "//utils/native/base/include",
+    "//drivers/peripheral/base",
+    "//foundation/graphic/standard/interfaces/innerkits/common",
+    "//foundation/graphic/standard/interfaces/innerkits/surface",
+    "//foundation/graphic/standard/utils/buffer_handle/export",
+    "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include",
+    "//foundation/aafwk/standard/frameworks/kits/ability/ability_runtime/include",
+    "//foundation/aafwk/standard/interfaces/innerkits/ability_manager/include",
+    "//foundation/aafwk/standard/interfaces/innerkits/app_manager/include/appmgr",
+    "//third_party/jsoncpp/include",
+    "//third_party/json/include",
+    "//foundation/windowmanager/interfaces/innerkits/wm",
+    "//foundation/graphic/standard/frameworks/surface",
+    "//foundation/graphic/standard/rosen/modules/render_service_base/include",
+    "//foundation/graphic/standard/rosen/modules/render_service_client/core",
+    "//foundation/graphic/standard/rosen/modules/render_service_client",
+    "//third_party/flutter/skia",
+    "//third_party/flutter/skia/include/core",
+    "//third_party/skia",
+  ]
+
+  cflags = [
+    "-Wno-c++11-narrowing",
+    "-DOHOS_USE_DRM",
+    "-DOHOS_USE_GLESv2",
+    "-DOHOS_USE_EGL",
+    "-fPIC",
+  ]
+
+  cflags_c = [
+    "-fPIC",
+  ]
+
+  cflags_cc = [
+    "-fPIC",
+  ]
+
+  ldflags = [
+    "-lm",
+    "-ldl",
+    "-lrt",
+  ]
+
+  deps = [
+    "//device/board/cix/sky1_evb/resources/test/native_window_wrapper:native_window_wrapper",
+    "//device/board/cix/sky1_evb/resources/gpu:libEGL_",
+    "//device/board/cix/sky1_evb/resources/gpu:libGLESv1",
+    "//device/board/cix/sky1_evb/resources/gpu:libGLESv2",
+    "//device/board/cix/sky1_evb/resources/gpu:libglapi",
+    "//device/board/cix/sky1_evb/resources/gpu:libgallium_dri",
+    "//device/board/cix/sky1_evb/resources/gpu:libgbm",
+    "//device/board/cix/sky1_evb/resources/gpu:libexpat",
+  ]
+
+  external_deps = [
+    "hilog:libhilog",
+    "window_manager:libwm",
+    "graphic_surface:surface",
+    "graphic_2d:librender_service_client",
+    "c_utils:utils",
+  ]
+
+  install_images = ["system"]
+  part_name = "device_sky1_evb"
+  install_enable = true
+
+}
+

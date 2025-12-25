@@ -1,0 +1,28 @@
+
+--- a/foundation/multimedia/player_framework/services/engine/histreamer/avmetadatahelper/av_thumbnail_generator.cpp       
++++ b/foundation/multimedia/player_framework/services/engine/histreamer/avmetadatahelper/av_thumbnail_generator.cpp
+@@ -99,7 +99,16 @@ Status AVThumbnailGenerator::InitDecoder()
+         videoDecoder_->Start();
+         return Status::OK;
+     }
+-    videoDecoder_ = MediaAVCodec::VideoDecoderFactory::CreateByMime(trackMime_);
++    if(trackMime_.find("avc") != std::string::npos){
++        MEDIA_LOGD("trackMime_ = avc, Init avc decoder.");
++        videoDecoder_ = MediaAVCodec::VideoDecoderFactory::CreateByName("OH.Media.Codec.Decoder.Video.AVC");
++    }else if(trackMime_.find("hevc") != std::string::npos){
++        MEDIA_LOGD("trackMime_ = hevc, Init hevc decoder!");
++        videoDecoder_ = MediaAVCodec::VideoDecoderFactory::CreateByName("OH.Media.Codec.Decoder.Video.HEVC");
++    }else{
++        MEDIA_LOGD("trackMime_ UNKNOWN!!!");
++    }
++
+     CHECK_AND_RETURN_RET_LOG(videoDecoder_ != nullptr, Status::ERROR_NO_MEMORY, "Create videoDecoder_ is nullptr");
+     Format trackFormat{};
+     trackFormat.SetMeta(GetVideoTrackInfo());
+@@ -627,4 +636,4 @@ void AVThumbnailGenerator::PauseFetchFrame()
+     videoDecoder_->Flush();
+ }
+ }  // namespace Media
+-}  // namespace OHOS
+\ No newline at end of file
++}  // namespace OHOS

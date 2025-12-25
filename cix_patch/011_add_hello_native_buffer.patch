@@ -1,0 +1,29 @@
+--- a/foundation/graphic/graphic_2d/rosen/samples/hello_native_buffer/BUILD.gn	2025-08-24 18:51:22.997249170 +0800
++++ a/foundation/graphic/graphic_2d/rosen/samples/hello_native_buffer/BUILD.gn	2025-08-24 18:51:08.187256080 +0800
+@@ -12,6 +12,7 @@
+ # limitations under the License.
+ 
+ import("//build/ohos.gni")
++import("//foundation/graphic/graphic_2d/graphic_config.gni")
+ 
+ ## Build hello_native_buffer {{{
+ config("hello_native_buffer_config") {
+@@ -31,12 +32,18 @@
+ 
+   configs = [ ":hello_native_buffer_config" ]
+ 
++  deps = [ 
++  "$graphic_2d_root/rosen/modules/platform:mock_utils",
++  ]
++
+   external_deps = [
+     "graphic_surface:surface",
+     "hilog:libhilog",
+     "ipc:ipc_core",
+   ]
+ 
++  install_images = [ "system" ]
++  install_enable = true
+   part_name = "graphic_2d"
+   subsystem_name = "graphic"
+ }

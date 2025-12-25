@@ -1,0 +1,6 @@
+root {
+    module="camera";
+    vdiLibList = [
+         "libcamera_daemon.so"
+    ];
+}

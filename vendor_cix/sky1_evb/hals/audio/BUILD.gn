@@ -1,0 +1,100 @@
+# Copyright 2024 Cix Technology Group Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/ohos.gni")
+
+ohos_prebuilt_etc("hdf_alsa_paths_json") {
+  source = "alsa_paths.json"
+
+  relative_install_dir = "hdfconfig"
+  install_images = [ chipset_base_dir ]
+  subsystem_name = "product_sky1_evb"
+  part_name = "product_sky1_evb"
+}
+
+ohos_prebuilt_etc("hdf_alsa_adapter_json") {
+  source = "alsa_adapter.json"
+
+  relative_install_dir = "hdfconfig"
+  install_images = [ chipset_base_dir ]
+  subsystem_name = "product_sky1_evb"
+  part_name = "product_sky1_evb"
+
+}
+
+ohos_prebuilt_etc("hdf_audio_effect_json") {
+  source = "audio_effect.json"
+
+  relative_install_dir = "hdfconfig"
+  install_images = [ chipset_base_dir ]
+  subsystem_name = "product_sky1_evb"
+  part_name = "product_sky1_evb"
+}
+
+ohos_prebuilt_etc("hdf_audio_path_json") {
+  source = "audio_paths.json"
+
+  relative_install_dir = "hdfconfig"
+  install_images = [ chipset_base_dir ]
+  subsystem_name = "product_sky1_evb"
+  part_name = "product_sky1_evb"
+}
+
+ohos_prebuilt_etc("hdf_audio_adapter_json") {
+  source = "audio_adapter.json"
+
+  relative_install_dir = "hdfconfig"
+  install_images = [ chipset_base_dir ]
+  subsystem_name = "product_sky1_evb"
+  part_name = "product_sky1_evb"
+}
+
+ohos_prebuilt_etc("audio_policy_config") {
+  if (target_cpu == "arm64") {
+    source = "config/arm64/audio_policy_config.xml"
+  } else {
+    source = "config/arm/audio_policy_config.xml"
+  }
+  subsystem_name = "product_sky1_evb"
+  relative_install_dir = "audio"
+  install_images = [ chipset_base_dir ]
+  part_name = "product_sky1_evb"
+}
+
+ohos_prebuilt_etc("audio_policy_config_new") {
+  source = "config/audio_policy_config_new.xml"
+  subsystem_name = "product_sky1_evb"
+  relative_install_dir = "audio"
+  install_images = [ chipset_base_dir ]
+  part_name = "product_sky1_evb"
+}
+
+ohos_prebuilt_etc("asound.conf") {
+   source = "asound.conf"
+   part_name = "product_sky1_evb"
+   install_enable = true
+}
+
+group("hdf_audio_config") {
+  deps = [
+    ":audio_policy_config",
+    ":audio_policy_config_new",
+    ":hdf_alsa_adapter_json",
+    ":hdf_alsa_paths_json",
+    ":hdf_audio_adapter_json",
+    ":hdf_audio_effect_json",
+    ":hdf_audio_path_json",
+    ":asound.conf",
+  ]
+}
+

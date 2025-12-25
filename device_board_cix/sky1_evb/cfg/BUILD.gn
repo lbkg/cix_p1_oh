@@ -1,0 +1,63 @@
+#
+#  Copyright 2024 Cix Technology Group Co., Ltd.
+#
+#  Licensed under the Apache License, Version 2.0 (the "License");
+#  you may not use this file except in compliance with the License.
+#  You may obtain a copy of the License at
+#
+#       http://www.apache.org/licenses/LICENSE-2.0
+#
+#  Unless required by applicable law or agreed to in writing, software
+#  distributed under the License is distributed on an "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#  See the License for the specific language governing permissions and
+#  limitations under the License.
+#
+
+import("//build/ohos.gni")
+
+ohos_prebuilt_etc("init.sky1_evb.cfg") {
+  source = "init.sky1_evb.cfg"
+  part_name = "device_sky1_evb"
+  install_images = [ chipset_base_dir ]
+  install_enable = true
+}
+
+ohos_prebuilt_etc("init.sky1_evb.usb.cfg") {
+  source = "init.sky1_evb.usb.cfg"
+  part_name = "device_sky1_evb"
+  install_images = [ chipset_base_dir ]
+  install_enable = true
+}
+
+ohos_prebuilt_etc("fstab.required") {
+  source = "fstab.required"
+  part_name = "device_sky1_evb"
+  install_images = [ ramdisk_base_dir ]
+  install_enable = true
+}
+
+ohos_prebuilt_etc("init.cix.ismod.cfg") {
+  install_enable = true
+  source = "init.cix.ismod.cfg"
+  module_install_dir = "etc/init"
+  install_images = [ vendor_base_dir ]
+  part_name = "device_sky1_evb"
+}
+
+ohos_prebuilt_etc("fstab.sky1_evb") {
+  source = "fstab.sky1_evb"
+  part_name = "device_sky1_evb"
+  install_images = [ chipset_base_dir ]
+  install_enable = true
+}
+
+group("init_configs") {
+  deps = [
+    ":fstab.required",
+    ":fstab.sky1_evb",
+    ":init.sky1_evb.cfg",
+    ":init.sky1_evb.usb.cfg",
+    ":init.cix.ismod.cfg",
+  ]
+}

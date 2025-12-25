@@ -1,0 +1,11 @@
+
+--- a/developtools/integration_verification/tools/deps_guard/rules/ChipsetSDK/whitelist.json
++++ b/developtools/integration_verification/tools/deps_guard/rules/ChipsetSDK/whitelist.json
+@@ -33,6 +33,7 @@
+ 	"libsamgr_proxy.z.so",
+ 	"libhril_innerkits.z.so",
+ 	"libpower_proxy_1.0.z.so",
++	"libasound.so",
+ 
+ 	"libbuffer_producer_sequenceable_1.0.z.so",
+ 
