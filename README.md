@@ -15,7 +15,7 @@ bash ./cix_patch/patch.sh
 ./build/build_scripts/env_setup.sh
 source ~/.bashrc
 
-# 获取openharmony linux-6.6.89 代码
+# 获取openharmony linux-6.6.101 代码
 rm -rf kernel/linux/linux-6.6
 git clone -b OpenHarmony-v6.0-Release --depth=1 https://gitcode.com/openharmony/kernel_linux_6.6.git kernel/linux/linux-6.6
 
