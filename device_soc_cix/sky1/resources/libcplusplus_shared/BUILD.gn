@@ -3,7 +3,7 @@ import("//build/ohos.gni")
 # libc++_shared.so放在系统lib目录中
 ohos_prebuilt_shared_library("so") {
 
-  source = "//prebuilts/ohos-sdk/linux/15/native/llvm/lib/aarch64-linux-ohos/c++/libc++_shared.so"
+  source = "//prebuilts/ohos-sdk/linux/20/native/llvm/lib/aarch64-linux-ohos/c++/libc++_shared.so"
 
   part_name = "sky1_soc"
   install_images = [ system_base_dir ]
