@@ -1,0 +1,13 @@
+diff -Naur a/drivers/firmware/arm_sdei.c b/drivers/firmware/arm_sdei.c
+--- a/drivers/firmware/arm_sdei.c	2025-05-02 13:51:05.000000000 +0800
++++ b/drivers/firmware/arm_sdei.c	2025-10-09 13:54:26.000000000 +0800
+@@ -31,6 +31,9 @@
+ #include <linux/slab.h>
+ #include <linux/smp.h>
+ #include <linux/spinlock.h>
++#ifdef CONFIG_PLAT_SDEI_EXCEPTIONS_TEST
++#include <linux/debugfs.h>
++#endif
+ 
+ /*
+  * The call to use to reach the firmware.

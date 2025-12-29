@@ -1,0 +1,6 @@
+{
+    "cix_soc": {
+        "path": "device/soc/cix",
+        "name": "cix_soc"
+    }
+}

@@ -1,0 +1,43 @@
+diff -Naur a/scripts/checkpatch.pl b/scripts/checkpatch.pl
+--- a/scripts/checkpatch.pl	2025-12-11 14:27:47.000000000 +0800
++++ b/scripts/checkpatch.pl	2025-10-09 13:54:26.000000000 +0800
+@@ -5986,6 +5986,7 @@
+ 			my $herectx = get_stat_here($linenr, $stmt_cnt, $here);
+ 
+ 			if ($dstat ne '' &&
++				!($dstat =~ /,/ && $dstat !~ /;/) &&			# comma-separated list used as array initializer
+ 			    $dstat !~ /^(?:$Ident|-?$Constant),$/ &&			# 10, // foo(),
+ 			    $dstat !~ /^(?:$Ident|-?$Constant);$/ &&			# foo();
+ 			    $dstat !~ /^[!~-]?(?:$Lval|$Constant)$/ &&		# 10 // foo() // !foo // ~foo // -foo // foo->bar // foo.bar->baz
+diff -Naur a/scripts/headers_install.sh b/scripts/headers_install.sh
+--- a/scripts/headers_install.sh	2025-12-11 14:27:47.000000000 +0800
++++ b/scripts/headers_install.sh	2025-10-09 13:54:26.000000000 +0800
+@@ -81,6 +81,7 @@
+ arch/nios2/include/uapi/asm/swab.h:CONFIG_NIOS2_CI_SWAB_SUPPORT
+ arch/x86/include/uapi/asm/auxvec.h:CONFIG_IA32_EMULATION
+ arch/x86/include/uapi/asm/auxvec.h:CONFIG_X86_64
++include/uapi/linux/perf_event.h:CONFIG_PLAT_HW_BREAKPOINT
+ "
+ 
+ for c in $configs
+diff -Naur a/scripts/package/builddeb b/scripts/package/builddeb
+--- a/scripts/package/builddeb	2025-12-11 14:27:47.000000000 +0800
++++ b/scripts/package/builddeb	2025-10-09 13:54:26.000000000 +0800
+@@ -192,7 +192,7 @@
+ 	*-dbg)
+ 		# This must be done after linux-image, that is, we expect the
+ 		# debug package appears after linux-image in debian/control.
+-		install_linux_image_dbg debian/linux-image-dbg debian/linux-image;;
++		;;#install_linux_image_dbg debian/linux-image-dbg debian/linux-image;;
+ 	linux-image-*|user-mode-linux-*)
+ 		install_linux_image debian/linux-image ${package};;
+ 	linux-libc-dev)
+@@ -206,7 +206,7 @@
+ do
+ 	case ${package} in
+ 	*-dbg)
+-		create_package ${package} debian/linux-image-dbg;;
++		;;#create_package ${package} debian/linux-image-dbg;;
+ 	linux-image-*|user-mode-linux-*)
+ 		create_package ${package} debian/linux-image;;
+ 	linux-libc-dev)

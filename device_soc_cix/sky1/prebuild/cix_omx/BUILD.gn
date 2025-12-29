@@ -1,0 +1,82 @@
+#
+#  Copyright 2024 Cix Technology Group Co., Ltd.
+#
+#  Licensed under the Apache License, Version 2.0 (the "License");
+#  you may not use this file except in compliance with the License.
+#  You may obtain a copy of the License at
+#
+#       http://www.apache.org/licenses/LICENSE-2.0
+#
+#  Unless required by applicable law or agreed to in writing, software
+#  distributed under the License is distributed on an "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#  See the License for the specific language governing permissions and
+#  limitations under the License.
+#
+
+import("//build/ohos.gni")
+
+ohos_prebuilt_shared_library("libOMX_Pluginhw.z") {
+  source="libOMX_Pluginhw.z.so"
+  innerapi_tags = [ "passthrough_indirect" ]
+  install_images = [ chipset_base_dir ]
+  part_name = "sky1_soc"
+  subsystem_name = "cix_soc"
+  install_enable = true
+}
+
+ohos_prebuilt_shared_library("libOMX_Core.z") {
+  source="libOMX_Core.z.so"
+  innerapi_tags = [ "passthrough_indirect" ]
+  install_images = [ chipset_base_dir ]
+  part_name = "sky1_soc"
+  subsystem_name = "cix_soc"
+  install_enable = true
+}
+
+ohos_prebuilt_shared_library("libomxvpu_dec.z") {
+  source="libomxvpu_dec.z.so"
+  innerapi_tags = [ "passthrough_indirect" ]
+  install_images = [ chipset_base_dir ]
+  part_name = "sky1_soc"
+  subsystem_name = "cix_soc"
+  install_enable = true
+}
+
+ohos_prebuilt_shared_library("libV4L2_dec.z") {
+  source="libV4L2_dec.z.so"
+  innerapi_tags = [ "passthrough_indirect" ]
+  install_images = [ chipset_base_dir ]
+  part_name = "sky1_soc"
+  subsystem_name = "cix_soc"
+  install_enable = true
+}
+
+ohos_prebuilt_shared_library("libomxvpu_enc.z") {
+  source="libomxvpu_enc.z.so"
+  innerapi_tags = [ "passthrough_indirect" ]
+  install_images = [ chipset_base_dir ]
+  part_name = "sky1_soc"
+  subsystem_name = "cix_soc"
+  install_enable = true
+}
+
+ohos_prebuilt_shared_library("libV4L2_enc.z") {
+  source="libV4L2_enc.z.so"
+  innerapi_tags = [ "passthrough_indirect" ]
+  install_images = [ chipset_base_dir ]
+  part_name = "sky1_soc"
+  subsystem_name = "cix_soc"
+  install_enable = true
+}
+
+group("omx_prebuild") {
+  deps = [
+    ":libOMX_Pluginhw.z",
+    ":libOMX_Core.z",
+    ":libomxvpu_dec.z",
+    ":libV4L2_dec.z",
+    ":libomxvpu_enc.z",
+    ":libV4L2_enc.z",
+  ]
+}

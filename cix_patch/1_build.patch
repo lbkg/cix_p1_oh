@@ -1,0 +1,100 @@
+diff -Naur a/build/compile_standard_whitelist.json b/build/compile_standard_whitelist.json
+--- a/build/compile_standard_whitelist.json	2025-12-29 10:13:12.498662979 +0800
++++ b/build/compile_standard_whitelist.json	2025-12-29 17:45:00.540450998 +0800
+@@ -36,7 +36,16 @@
+         "//device/soc/rockchip/rk3568/hardware/omx_il/libOMXPlugin:libOMX_Pluginhw",
+         "//ide/tools/previewer:lite_previewer",
+         "//vendor/hihope/rk3568/bluetooth:libbt_vendor",
+-        "//vendor/hihope/ipcamera/bluetooth:libbt_vendor"
++        "//vendor/hihope/ipcamera/bluetooth:libbt_vendor",
++        "//vendor/cix/sky1_evb/bluetooth:libbt_vendor",
++        "//component/cix_private/cix_omx/osal:Cix_OMX_OSAL",
++        "//component/cix_private/cix_omx/component/common:Cix_OMX_Basecomponent",
++        "//component/cix_private/cix_omx/libOMXPlugin:libOMX_Pluginhw",
++        "//component/cix_private/cix_omx/core:libOMX_Core",
++        "//component/cix_private/cix_omx/component/video/dec:libomxvpu_dec",
++        "//component/cix_private/cix_omx/component/video/enc:libomxvpu_enc",
++        "//component/cix_private/cix_omx/v4l2:libV4L2_dec",
++        "//component/cix_private/cix_omx/v4l2:libV4L2_enc"
+     ],
+     "deps_added_external_part_module": [
+         "//arkcompiler/toolchain/inspector:ark_debugger_static",
+@@ -310,7 +319,15 @@
+         "//third_party/flutter/build/skia:ace_fontmgr_standard",
+         "//third_party/flutter/build/skia:skia_shared",
+         "//third_party/vk-gl-cts/framework/platform/ohos/rosen_context:rosen_context",
+-        "//third_party/vk-gl-cts/framework/platform:libdeqp_ohos_platform"
++        "//third_party/vk-gl-cts/framework/platform:libdeqp_ohos_platform",
++        "//component/cix_private/cix_omx/osal:Cix_OMX_OSAL",
++        "//component/cix_private/cix_omx/component/common:Cix_OMX_Basecomponent",
++        "//component/cix_private/cix_omx/libOMXPlugin:libOMX_Pluginhw",
++        "//component/cix_private/cix_omx/core:libOMX_Core",
++        "//component/cix_private/cix_omx/component/video/dec:libomxvpu_dec",
++        "//component/cix_private/cix_omx/component/video/enc:libomxvpu_enc",
++        "//component/cix_private/cix_omx/v4l2:libV4L2_dec",
++        "//component/cix_private/cix_omx/v4l2:libV4L2_enc"
+     ],
+     "external_deps_added_self_part_module": [
+         "//build/rust/tests/test_bin_crate:test_bin_crate",
+@@ -466,7 +483,16 @@
+         "//foundation/multimedia/audio_framework/services/audio_service:audio_service_static",
+         "//foundation/multimedia/av_session/services/session:avsession_cast_item_static",
+         "//foundation/multimedia/av_session/services/session:avsession_item_static",
+-        "//foundation/multimedia/av_session/services/session:avsession_service_static"
++        "//foundation/multimedia/av_session/services/session:avsession_service_static",
++        "//vendor/cix/sky1_evb/bluetooth:libbt_vendor",
++        "//component/cix_private/cix_omx/osal:Cix_OMX_OSAL",
++        "//component/cix_private/cix_omx/component/common:Cix_OMX_Basecomponent",
++        "//component/cix_private/cix_omx/libOMXPlugin:libOMX_Pluginhw",
++        "//component/cix_private/cix_omx/core:libOMX_Core",
++        "//component/cix_private/cix_omx/component/video/dec:libomxvpu_dec",
++        "//component/cix_private/cix_omx/component/video/enc:libomxvpu_enc",
++        "//component/cix_private/cix_omx/v4l2:libV4L2_dec",
++        "//component/cix_private/cix_omx/v4l2:libV4L2_enc"
+     ],
+     "third_deps_bundle_not_add": [
+         "//arkcompiler/toolchain/tooling:libark_ecma_debugger_test",
+diff -Naur a/build/component_compilation_whitelist.json b/build/component_compilation_whitelist.json
+--- a/build/component_compilation_whitelist.json	2025-12-29 10:13:12.502662390 +0800
++++ b/build/component_compilation_whitelist.json	2025-12-29 17:46:27.939402616 +0800
+@@ -2990,6 +2990,9 @@
+         ],
+         "//vendor/hihope/rk3568/bluetooth:libbt_vendor": [
+             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
++        ],
++        "//vendor/cix/sky1_evb/bluetooth:libbt_vendor": [
++            "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
+         ]
+     },
+     "innerapi_not_declare": [
+diff -Naur a/build/core/gn/ohos_exec_script_allowlist.gni b/build/core/gn/ohos_exec_script_allowlist.gni
+--- a/build/core/gn/ohos_exec_script_allowlist.gni	2025-12-29 10:13:12.518660034 +0800
++++ b/build/core/gn/ohos_exec_script_allowlist.gni	2025-12-29 17:48:26.323150888 +0800
+@@ -197,5 +197,6 @@
+     "//build_plugins/config/ios/ios_sdk.gni",
+     "//build_plugins/templates/java/rules.gni",
+     "//build_plugins/templates/java/internal_rules.gni",
++    "//device/soc/cix/sky1/BUILD.gn",
+   ]
+ }
+diff -Naur a/build/ohos/images/BUILD.gn b/build/ohos/images/BUILD.gn
+--- a/build/ohos/images/BUILD.gn	2025-12-29 10:13:12.570652378 +0800
++++ b/build/ohos/images/BUILD.gn	2025-12-29 17:50:00.673968983 +0800
+@@ -39,7 +39,7 @@
+       }
+     }
+     deps += [ ":chip_prod_image" ]
+-    if (is_standard_system && device_name == "rk3568") {
++    if (is_standard_system) {
+       deps += [ ":mk_chip_ckm_img" ]
+     }
+   } else {
+@@ -420,7 +420,7 @@
+     if (is_standard_system) {
+       deps = [
+         "//base/security/selinux_adapter:build_contexts",
+-        "//kernel/linux/common_modules:ko_build",
++        "//device/soc/cix/sky1/kernel:build_kernel",
+         "//third_party/e2fsprogs:e2fsprogs_host_toolchain",
+         "//third_party/f2fs-tools:f2fs-tools_host_toolchain",
+       ]
