@@ -6,7 +6,7 @@
         },
         {
             "name": "foundation",
-            "critical": [0, 0, 240]
+            "critical": [1, 4, 240]
         },
         {
             "name": "param_watcher",
@@ -14,11 +14,11 @@
         },
         {
             "name": "appspawn",
-            "critical":[0, 0, 240]
+            "critical":[1, 4, 240]
         },
         {
             "name": "render_service",
-            "critical": [0, 0, 60]
+            "critical": [1, 5, 60]
         },
         {
             "name": "storage_daemon",
