@@ -19,6 +19,9 @@ rm -rf out && ./build.sh --product-name sky1_evb --ccache
 ```
 
 
+
+
+
 ## 镜像打包
 ```
 安装镜像打包工具
