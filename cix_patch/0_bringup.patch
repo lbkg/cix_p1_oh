@@ -1,0 +1,35 @@
+diff -Naur a/foundation/graphic/graphic_2d/graphic.cfg a/foundation/graphic/graphic_2d/graphic.cfg
+--- a/foundation/graphic/graphic_2d/graphic.cfg	2025-12-29 10:14:33.663474226 +0800
++++ b/foundation/graphic/graphic_2d/graphic.cfg	2025-12-29 17:08:04.742527643 +0800
+@@ -41,7 +41,7 @@
+     "services" : [{
+             "name" : "render_service",
+             "path" : ["/system/bin/render_service"],
+-            "critical" : [1, 5, 60],
++            "critical" : [0, 0, 60],
+             "importance" : -20,
+             "uid" : "graphics",
+             "gid" : ["system", "tp_host", "data_reserve", "dev_dma_heap", "composer_host"],
+diff -Naur a/foundation/systemabilitymgr/safwk/etc/profile/foundation.cfg a/foundation/systemabilitymgr/safwk/etc/profile/foundation.cfg
+--- a/foundation/systemabilitymgr/safwk/etc/profile/foundation.cfg	2025-12-29 10:15:18.165936316 +0800
++++ b/foundation/systemabilitymgr/safwk/etc/profile/foundation.cfg	2025-12-29 17:07:25.843933791 +0800
+@@ -42,7 +42,7 @@
+     "services" : [{
+             "name" : "foundation",
+             "path" : ["/system/bin/sa_main", "/system/profile/foundation.json"],
+-            "critical" : [1, 4, 240],
++            "critical" : [0, 0, 240],
+             "importance" : -20,
+             "uid" : "foundation",
+             "permission" : [
+--- a/base/startup/appspawn/appspawn.cfg	2025-12-29 10:13:05.899639989 +0800
++++ b/base/startup/appspawn/appspawn.cfg	2025-12-29 17:30:11.978482456 +0800
+@@ -31,7 +31,7 @@
+                       "--sandbox-switch on --bundle-name com.ohos.appspawn.startup --app-operate-type operate ",
+                       "--render-command command --app-launch-type singleton --app-visible true"],
+             "importance" : -20,
+-            "critical" : [1, 4, 240],
++            "critical" : [0, 0, 240],
+             "uid" : "root",
+             "gid" : ["root"],
+             "writepid" : ["/dev/memcg/perf_sensitive/cgroup.procs"],

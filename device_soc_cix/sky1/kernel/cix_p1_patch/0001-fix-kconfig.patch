@@ -1,0 +1,64 @@
+From a1fb2165da01fad93600642719b9dac18977bcf5 Mon Sep 17 00:00:00 2001
+From: diemit <598757652@qq.com>
+Date: Sat, 15 Nov 2025 11:48:12 +0800
+Subject: [PATCH] fix kconfig
+
+Change-Id: I8ef0f893b2389a0ae851c67e14e5c39f5635a002
+---
+ drivers/Kconfig          | 2 ++
+ drivers/Makefile         | 1 +
+ drivers/staging/Kconfig  | 4 ++++
+ drivers/staging/Makefile | 2 ++
+ 4 files changed, 9 insertions(+)
+
+diff --git a/drivers/Kconfig b/drivers/Kconfig
+index 4600b6ba5..ae39d716e 100644
+--- a/drivers/Kconfig
++++ b/drivers/Kconfig
+@@ -247,6 +247,8 @@ source "drivers/cdx/Kconfig"
+ 
+ source "drivers/accesstokenid/Kconfig"
+ 
++source "drivers/auth_ctl/Kconfig"
++
+ source "drivers/hck/Kconfig"
+ 
+ endmenu
+diff --git a/drivers/Makefile b/drivers/Makefile
+index 34963a7f5..fb0c12da1 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -190,6 +190,7 @@ obj-$(CONFIG_NVMEM)		+= nvmem/
+ obj-$(CONFIG_FPGA)		+= fpga/
+ obj-$(CONFIG_FSI)		+= fsi/
+ obj-$(CONFIG_TEE)		+= tee/
++obj-$(CONFIG_AUTHORITY_CTRL)	+= auth_ctl/
+ obj-$(CONFIG_MULTIPLEXER)	+= mux/
+ obj-$(CONFIG_SIOX)		+= siox/
+ obj-$(CONFIG_GNSS)		+= gnss/
+diff --git a/drivers/staging/Kconfig b/drivers/staging/Kconfig
+index 5dc634897..8c52a52e4 100644
+--- a/drivers/staging/Kconfig
++++ b/drivers/staging/Kconfig
+@@ -87,4 +87,8 @@ source "drivers/staging/hisysevent/Kconfig"
+ source "drivers/staging/zerohung/Kconfig"
+ 
+ source "drivers/staging/hungtask/Kconfig"
++
++source "drivers/staging/blackbox/Kconfig"
++
++source "drivers/staging/ucollection/Kconfig"
+ endif # STAGING
+diff --git a/drivers/staging/Makefile b/drivers/staging/Makefile
+index aec6e94a3..898e185e3 100644
+--- a/drivers/staging/Makefile
++++ b/drivers/staging/Makefile
+@@ -33,3 +33,5 @@ obj-$(CONFIG_HIEVENT) 		+= hievent/
+ obj-$(CONFIG_HISYSEVENT) 	+= hisysevent/
+ obj-$(CONFIG_DFX_ZEROHUNG)	+= zerohung/
+ obj-$(CONFIG_DFX_HUNGTASK)      += hungtask/
++obj-$(CONFIG_BLACKBOX)		+= blackbox/
++obj-$(CONFIG_UNIFIED_COLLECTION)	+= ucollection/
+-- 
+2.25.1
+

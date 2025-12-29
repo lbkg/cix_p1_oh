@@ -1,0 +1,16 @@
+{
+  "parts": {
+    "product_orangepi_6p": {
+        "module_list": [
+          "//vendor/cix/orangepi_6p/hdf_config/uhdf:hdf_config",
+          "//vendor/cix/orangepi_6p/etc:product_etc_conf",
+          "//vendor/cix/orangepi_6p/preinstall-config:preinstall-config",
+          "//vendor/cix/orangepi_6p/resourceschedule:resourceschedule",
+          "//vendor/cix/orangepi_6p/hals/audio:hdf_audio_config",
+          "//third_party/alsa-utils:alsa-utils",
+          "//vendor/cix/orangepi_6p/window_config:window_config"
+        ]
+    }
+  },
+  "subsystem": "product_orangepi_6p"
+}

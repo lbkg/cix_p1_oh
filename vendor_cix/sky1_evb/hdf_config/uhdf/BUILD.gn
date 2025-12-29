@@ -1,0 +1,60 @@
+#
+#  Copyright 2024 Cix Technology Group Co., Ltd.
+#
+#  Licensed under the Apache License, Version 2.0 (the "License");
+#  you may not use this file except in compliance with the License.
+#  You may obtain a copy of the License at
+#
+#       http://www.apache.org/licenses/LICENSE-2.0
+#
+#  Unless required by applicable law or agreed to in writing, software
+#  distributed under the License is distributed on an "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#  See the License for the specific language governing permissions and
+#  limitations under the License.
+#
+
+import("//drivers/hdf_core/adapter/uhdf2/hcs/hcs.gni")
+
+hdf_cfg("hdf_devhost.cfg") {
+  source = "./hdf.hcs"
+  part_name = "product_sky1_evb"
+  subsystem_name = "product_sky1_evb"
+}
+
+hc_gen("build_hdf_default_config") {
+  sources = [ "./hdf.hcs" ]
+  outputs = [ "$target_gen_dir/hdf_default.hcb" ]
+}
+
+ohos_prebuilt_etc("hdf_default.hcb") {
+  deps = [ ":build_hdf_default_config" ]
+  hcs_outputs = get_target_outputs(":build_hdf_default_config")
+  source = hcs_outputs[0]
+  relative_install_dir = "hdfconfig"
+  install_images = [ chipset_base_dir , chip_prod_base_dir ]
+  subsystem_name = "product_sky1_evb"
+  part_name = "product_sky1_evb"
+}
+
+hc_gen("build_camera_host_config") {
+  sources = [ "camera/hdi_impl/camera_host_config.hcs" ]
+}
+
+ohos_prebuilt_etc("camera_host_config.hcb") {
+  deps = [ ":build_camera_host_config" ]
+  hcs_outputs = get_target_outputs(":build_camera_host_config")
+  source = hcs_outputs[0]
+  relative_install_dir = "hdfconfig"
+  install_images = [ chipset_base_dir , chip_prod_base_dir ]
+  subsystem_name = "product_sky1_evb"
+  part_name = "product_sky1_evb"
+}
+
+group("hdf_config") {
+  deps = [
+    ":hdf_default.hcb",
+    ":hdf_devhost.cfg",
+    ":camera_host_config.hcb"
+  ]
+}

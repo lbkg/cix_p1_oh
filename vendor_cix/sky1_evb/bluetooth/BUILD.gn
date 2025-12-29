@@ -1,0 +1,84 @@
+import("//build/ohos.gni")
+import("//build/ohos/ndk/ndk.gni")
+
+#bluetooth_src_dir = "//vendor/cix/sky1_evb/bluetooth/"
+bluetooth_fw_dir = "//vendor/cix/sky1_evb/bluetooth/fw"
+
+ohos_prebuilt_etc("rtl8852bu_config"){
+    source = "$bluetooth_fw_dir/rtl8852bu_config"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "product_sky1_evb"
+    subsystem_name = "product_sky1_evb"
+}
+
+ohos_prebuilt_etc("rtl8852bu_fw"){
+    source = "$bluetooth_fw_dir/rtl8852bu_fw"
+    install_enable = true
+    module_install_dir = "firmware"
+    install_images = [ chipset_base_dir]
+    part_name = "product_sky1_evb"
+    subsystem_name = "product_sky1_evb"
+}
+
+config("bt_warnings") {
+    cflags = [
+        "-Wall",
+        "-Werror",
+        "-Wno-switch",
+        "-Wno-unused-function",
+        "-Wno-unused-parameter",
+        "-Wno-unused-variable",
+        "-Wno-implicit-function-declaration",
+        "-Wno-incompatible-pointer-types",
+        "-Wno-unused-but-set-variable",
+        "-Wno-ignored-attributes",
+    ]
+}
+
+ohos_shared_library("libbt_vendor") {
+    output_name = "libbt_vendor"
+    sources = [
+        "src/bt_list.c",
+        "src/bt_skbuff.c",
+        "src/bt_vendor_rtk.c",
+        "src/hardware_usb.c",
+        "src/hardware.c",
+        "src/rtk_btservice.c",
+        "src/rtk_btsnoop_net.c",
+        "src/rtk_heartbeat.c",
+        "src/rtk_parse.c",
+        "src/rtk_poll.c",
+        "src/upio.c",
+        "src/userial_vendor.c",
+        "src/Log.c",
+    ]
+
+    include_dirs = [
+        "include",
+        "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+    ]
+
+    external_deps = [
+        "c_utils:utils",
+        "hilog:libhilog",
+        "hdf_core:libhdf_utils",
+    ]
+
+    configs = [ ":bt_warnings" ]
+
+    install_enable = true
+    install_images = [ chipset_base_dir ]
+
+    part_name = "product_sky1_evb"
+    subsystem_name = "product_sky1_evb"
+}
+
+group("bluetooth_hal") {
+  deps = [
+    ":libbt_vendor",
+    ":rtl8852bu_config",
+    ":rtl8852bu_fw",
+  ]
+}
