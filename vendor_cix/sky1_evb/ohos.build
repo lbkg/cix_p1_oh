@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "product_sky1_evb": {
+        "module_list": [
+          "//vendor/cix/sky1_evb/hdf_config/uhdf:hdf_config",
+          "//vendor/cix/sky1_evb/etc:product_etc_conf",
+          "//vendor/cix/sky1_evb/preinstall-config:preinstall-config",
+          "//vendor/cix/sky1_evb/resourceschedule:resourceschedule",
+          "//vendor/cix/sky1_evb/hals/audio:hdf_audio_config",
+          "//third_party/alsa-utils:alsa-utils",
+          "//vendor/cix/sky1_evb/bluetooth:bluetooth_hal",
+          "//vendor/cix/sky1_evb/window_config:window_config"
+        ]
+    }
+  },
+  "subsystem": "product_sky1_evb"
+}

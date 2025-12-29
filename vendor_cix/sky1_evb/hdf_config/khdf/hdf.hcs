@@ -1,0 +1,6 @@
+#include "device_info/device_info.hcs"
+
+
+root {
+    module = "cix,sky1_evb";
+}

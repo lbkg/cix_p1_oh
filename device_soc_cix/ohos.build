@@ -1,0 +1,10 @@
+{
+  "parts": {
+    "sky1_soc": {
+        "module_list": [
+            "//device/soc/cix/sky1:sky1_soc_group"
+        ]
+    }
+  },
+  "subsystem": "cix_soc"
+}
