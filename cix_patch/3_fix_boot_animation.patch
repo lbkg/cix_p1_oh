@@ -1,0 +1,36 @@
+--- a/foundation/graphic/graphic_2d/frameworks/bootanimation/src/boot_animation_operation.cpp	2025-12-30 16:13:40.564817312 +0800
++++ b/foundation/graphic/graphic_2d/frameworks/bootanimation/src/boot_animation_operation.cpp	2025-12-30 16:13:18.552913586 +0800
+@@ -60,18 +60,21 @@
+     mainHandler_->PostTask([this] { this->InitRsDisplayNode(); });
+     mainHandler_->PostTask([this, &config] { this->InitRsSurfaceNode(config.rotateDegree); });
+     mainHandler_->PostTask([this] { this->StopBootAnimation(); }, duration_);
+-#ifdef PLAYER_FRAMEWORK_ENABLE
+-    if (IsBootVideoEnabled(config)) {
+-        mainHandler_->PostTask([this, &config] { this->PlayVideo(config.videoDefaultPath); });
+-        runner_->Run();
+-        LOGI("runner run has ended.");
+-        return;
+-    } else {
+-        mainHandler_->PostTask([this, &config] { this->PlaySound(config.soundPath); });
+-    }
+-#else
+-    LOGI("player framework is disabled");
+-#endif
++
++// 修改开机动画社区代码为播放图片 ，相关参考https://laval.csdn.net/68b53ecca6db534ba2c9a238.html
++// #ifdef PLAYER_FRAMEWORK_ENABLE
++//     if (IsBootVideoEnabled(config)) {
++//         mainHandler_->PostTask([this, &config] { this->PlayVideo(config.videoDefaultPath); });
++//         runner_->Run();
++//         LOGI("runner run has ended.");
++//         return;
++//     } else {
++//         mainHandler_->PostTask([this, &config] { this->PlaySound(config.soundPath); });
++//     }
++// #else
++//     LOGI("player framework is disabled");
++// #endif
++
+     mainHandler_->PostTask([this, &config] { this->PlayPicture(config.picZipPath); });
+     runner_->Run();
+     LOGI("runner run has ended.");
