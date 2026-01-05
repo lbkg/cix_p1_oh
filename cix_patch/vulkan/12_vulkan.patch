@@ -1,0 +1,75 @@
+diff -Naur a/third_party/vk-gl-cts/framework/platform/android/tcuAndroidPlatform.cpp a/third_party/vk-gl-cts/framework/platform/android/tcuAndroidPlatform.cpp
+--- a/third_party/vk-gl-cts/framework/platform/android/tcuAndroidPlatform.cpp	2025-12-29 10:19:50.307222970 +0800
++++ b/third_party/vk-gl-cts/framework/platform/android/tcuAndroidPlatform.cpp	2026-01-05 16:19:36.886158972 +0800
+@@ -195,7 +195,7 @@
+ {
+ public:
+ 	VulkanLibrary (const char* libraryPath)
+-		: m_library	(libraryPath != DE_NULL ? libraryPath : "libvulkan.so")
++		: m_library	(libraryPath != DE_NULL ? libraryPath : "libvulkan_oh.so")
+ 		, m_driver	(m_library)
+ 	{
+ 	}
+diff -Naur a/third_party/vk-gl-cts/framework/platform/fuchsia/tcuFuchsiaPlatform.cpp a/third_party/vk-gl-cts/framework/platform/fuchsia/tcuFuchsiaPlatform.cpp
+--- a/third_party/vk-gl-cts/framework/platform/fuchsia/tcuFuchsiaPlatform.cpp	2025-12-29 10:19:50.311222652 +0800
++++ b/third_party/vk-gl-cts/framework/platform/fuchsia/tcuFuchsiaPlatform.cpp	2026-01-05 16:19:36.886158972 +0800
+@@ -28,7 +28,7 @@
+ class FuchsiaVkLibrary : public vk::Library {
+ public:
+     FuchsiaVkLibrary(const char* library_path)
+-        : library_(library_path ? library_path : "libvulkan.so"), driver_(library_) {}
++        : library_(library_path ? library_path : "libvulkan_oh.so"), driver_(library_) {}
+ 
+     const vk::PlatformInterface& getPlatformInterface() const {
+         return driver_;
+diff -Naur a/third_party/vk-gl-cts/framework/platform/lnx/tcuLnxVulkanPlatform.cpp a/third_party/vk-gl-cts/framework/platform/lnx/tcuLnxVulkanPlatform.cpp
+--- a/third_party/vk-gl-cts/framework/platform/lnx/tcuLnxVulkanPlatform.cpp	2025-12-29 10:19:50.319222013 +0800
++++ b/third_party/vk-gl-cts/framework/platform/lnx/tcuLnxVulkanPlatform.cpp	2026-01-05 16:19:36.886158972 +0800
+@@ -56,7 +56,7 @@
+ #endif // DEQP_SUPPORT_WAYLAND
+ 
+ #if !defined(DEQP_VULKAN_LIBRARY_PATH)
+-#   define DEQP_VULKAN_LIBRARY_PATH "libvulkan.so.1"
++#   define DEQP_VULKAN_LIBRARY_PATH "libvulkan_oh.so.1"
+ #endif
+ 
+ namespace tcu
+diff -Naur a/third_party/vk-gl-cts/framework/platform/nullws/tcuNullWSPlatform.hpp a/third_party/vk-gl-cts/framework/platform/nullws/tcuNullWSPlatform.hpp
+--- a/third_party/vk-gl-cts/framework/platform/nullws/tcuNullWSPlatform.hpp	2025-12-29 10:19:50.323221693 +0800
++++ b/third_party/vk-gl-cts/framework/platform/nullws/tcuNullWSPlatform.hpp	2026-01-05 16:19:36.886158972 +0800
+@@ -40,7 +40,7 @@
+ {
+ public:
+ 	VulkanLibrary (const char* libraryPath)
+-		: m_library	(libraryPath != DE_NULL ? libraryPath : "libvulkan.so.1")
++		: m_library	(libraryPath != DE_NULL ? libraryPath : "libvulkan_oh.so.1")
+ 		, m_driver	(m_library)
+ 	{
+ 	}
+diff -Naur a/third_party/vk-gl-cts/framework/platform/ohos/tcuOhosPlatform.cpp a/third_party/vk-gl-cts/framework/platform/ohos/tcuOhosPlatform.cpp
+--- a/third_party/vk-gl-cts/framework/platform/ohos/tcuOhosPlatform.cpp	2025-12-29 10:19:50.343220098 +0800
++++ b/third_party/vk-gl-cts/framework/platform/ohos/tcuOhosPlatform.cpp	2026-01-05 16:19:36.886158972 +0800
+@@ -45,7 +45,7 @@
+ {
+ public:
+ 	VulkanLibrary (void)
+-		: m_library	("libvulkan.so")
++		: m_library	("libvulkan_oh.so")
+ 		, m_driver	(m_library)
+ 	{
+ 	}
+diff -Naur a/third_party/vk-gl-cts/framework/platform/surfaceless/tcuSurfacelessPlatform.cpp a/third_party/vk-gl-cts/framework/platform/surfaceless/tcuSurfacelessPlatform.cpp
+--- a/third_party/vk-gl-cts/framework/platform/surfaceless/tcuSurfacelessPlatform.cpp	2025-12-29 10:19:50.347219778 +0800
++++ b/third_party/vk-gl-cts/framework/platform/surfaceless/tcuSurfacelessPlatform.cpp	2026-01-05 16:19:36.886158972 +0800
+@@ -82,9 +82,9 @@
+ 
+ #if !defined(DEQP_VULKAN_LIBRARY_PATH)
+ #	if (DE_OS == DE_OS_ANDROID)
+-#		define DEQP_VULKAN_LIBRARY_PATH "libvulkan.so"
++#		define DEQP_VULKAN_LIBRARY_PATH "libvulkan_oh.so"
+ #	else
+-#		define DEQP_VULKAN_LIBRARY_PATH "libvulkan.so.1"
++#		define DEQP_VULKAN_LIBRARY_PATH "libvulkan_oh.so.1"
+ #	endif
+ #endif
+ 

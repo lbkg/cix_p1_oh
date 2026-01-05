@@ -1,0 +1,11 @@
+--- a/applications/standard/app_samples/code/BasicFeature/Native/NdkVulkan/entry/src/main/cpp/render/vulkan/vulkan_utils.cpp	2025-12-29 10:12:31.360932496 +0800
++++ b/applications/standard/app_samples/code/BasicFeature/Native/NdkVulkan/entry/src/main/cpp/render/vulkan/vulkan_utils.cpp	2026-01-05 14:39:30.438871579 +0800
+@@ -148,7 +148,7 @@
+     bool LoadVulkanLibrary()
+     {
+         // Load vulkan library
+-        constexpr char* path = "libvulkan.so";
++        constexpr char* path = "libvulkan_oh.so";
+         dlerror();
+         g_libVulkan = dlopen(path, RTLD_NOW | RTLD_LOCAL);
+         if (!g_libVulkan) {

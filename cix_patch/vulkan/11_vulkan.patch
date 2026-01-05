@@ -1,0 +1,281 @@
+diff -Naur a/third_party/skia/build/fuchsia/skqp/BUILD.gn a/third_party/skia/build/fuchsia/skqp/BUILD.gn
+--- a/third_party/skia/build/fuchsia/skqp/BUILD.gn	2025-12-29 10:19:00.355353851 +0800
++++ b/third_party/skia/build/fuchsia/skqp/BUILD.gn	2026-01-05 16:16:19.052756884 +0800
+@@ -83,7 +83,7 @@
+     "lib/ld.so.1=${sdk_sysroot_dist_path}/ld.so.1",
+ 
+     # Vulkan ICD / Validation / Loader
+-    "lib/libvulkan.so=${sdk_dist_path}/libvulkan.so",
++    "lib/libvulkan_oh.so=${sdk_dist_path}/libvulkan_oh.so",
+     "lib/VkLayer_khronos_validation.so=${sdk_dist_path}/VkLayer_khronos_validation.so",
+ 
+     "data/vulkan/explicit_layer.d/VkLayer_khronos_validation.json=${layer_path}/data/vulkan/explicit_layer.d/VkLayer_khronos_validation.json",
+diff -Naur a/third_party/skia/infra/bots/recipe_modules/flavor/android.py a/third_party/skia/infra/bots/recipe_modules/flavor/android.py
+--- a/third_party/skia/infra/bots/recipe_modules/flavor/android.py	2025-12-29 10:19:00.747320271 +0800
++++ b/third_party/skia/infra/bots/recipe_modules/flavor/android.py	2026-01-05 16:16:19.060756764 +0800
+@@ -362,7 +362,7 @@
+       self._adb('cp libGLES_mali.so to ' + self.device_dirs.bin_dir,
+                  'shell', 'cp',
+                 '/vendor/lib64/egl/libGLES_mali.so',
+-                self.device_dirs.bin_dir + 'libvulkan.so')
++                self.device_dirs.bin_dir + 'libvulkan_oh.so')
+     if 'ASAN' in self.m.vars.extra_tokens:
+       self._ever_ran_adb = True
+       self.m.run(self.m.python.inline, 'Setting up device to run ASAN',
+diff -Naur a/third_party/skia/infra/bots/recipe_modules/flavor/examples/full.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_Vulkan.json a/third_party/skia/infra/bots/recipe_modules/flavor/examples/full.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_Vulkan.json
+--- a/third_party/skia/infra/bots/recipe_modules/flavor/examples/full.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_Vulkan.json	2025-12-29 10:19:00.747320271 +0800
++++ b/third_party/skia/infra/bots/recipe_modules/flavor/examples/full.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_Vulkan.json	2026-01-05 16:16:19.060756764 +0800
+@@ -200,7 +200,7 @@
+       "shell",
+       "cp",
+       "/vendor/lib64/egl/libGLES_mali.so",
+-      "/data/local/tmp/libvulkan.so"
++      "/data/local/tmp/libvulkan_oh.so"
+     ],
+     "cwd": "[START_DIR]/skia",
+     "env": {
+diff -Naur a/third_party/skia/infra/bots/recipes/skpbench.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_AllPathsVolatile_Skpbench.json a/third_party/skia/infra/bots/recipes/skpbench.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_AllPathsVolatile_Skpbench.json
+--- a/third_party/skia/infra/bots/recipes/skpbench.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_AllPathsVolatile_Skpbench.json	2025-12-29 10:19:00.767318559 +0800
++++ b/third_party/skia/infra/bots/recipes/skpbench.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_AllPathsVolatile_Skpbench.json	2026-01-05 16:16:19.060756764 +0800
+@@ -50,7 +50,7 @@
+       "shell",
+       "cp",
+       "/vendor/lib64/egl/libGLES_mali.so",
+-      "/data/local/tmp/libvulkan.so"
++      "/data/local/tmp/libvulkan_oh.so"
+     ],
+     "cwd": "[START_DIR]/skia",
+     "env": {
+diff -Naur a/third_party/skia/infra/bots/recipes/skpbench.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_Vulkan_AllPathsVolatile_Skpbench.json a/third_party/skia/infra/bots/recipes/skpbench.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_Vulkan_AllPathsVolatile_Skpbench.json
+--- a/third_party/skia/infra/bots/recipes/skpbench.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_Vulkan_AllPathsVolatile_Skpbench.json	2025-12-29 10:19:00.767318559 +0800
++++ b/third_party/skia/infra/bots/recipes/skpbench.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_Vulkan_AllPathsVolatile_Skpbench.json	2026-01-05 16:16:19.060756764 +0800
+@@ -50,7 +50,7 @@
+       "shell",
+       "cp",
+       "/vendor/lib64/egl/libGLES_mali.so",
+-      "/data/local/tmp/libvulkan.so"
++      "/data/local/tmp/libvulkan_oh.so"
+     ],
+     "cwd": "[START_DIR]/skia",
+     "env": {
+diff -Naur a/third_party/skia/m133/infra/bots/recipe_modules/flavor/android.py a/third_party/skia/m133/infra/bots/recipe_modules/flavor/android.py
+--- a/third_party/skia/m133/infra/bots/recipe_modules/flavor/android.py	2025-12-29 10:19:01.071292527 +0800
++++ b/third_party/skia/m133/infra/bots/recipe_modules/flavor/android.py	2026-01-05 16:16:19.056756824 +0800
+@@ -280,7 +280,7 @@
+       self._adb('cp libGLES_mali.so to ' + self.device_dirs.bin_dir,
+                  'shell', 'cp',
+                 '/vendor/lib64/egl/libGLES_mali.so',
+-                self.device_dirs.bin_dir + 'libvulkan.so')
++                self.device_dirs.bin_dir + 'libvulkan_oh.so')
+     if 'ASAN' in self.m.vars.extra_tokens:
+       self._ever_ran_adb = True
+       script = self.module.resource('setup_device_for_asan.py')
+diff -Naur a/third_party/skia/m133/infra/bots/recipe_modules/flavor/examples/full.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_Vulkan.json a/third_party/skia/m133/infra/bots/recipe_modules/flavor/examples/full.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_Vulkan.json
+--- a/third_party/skia/m133/infra/bots/recipe_modules/flavor/examples/full.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_Vulkan.json	2025-12-29 10:19:01.071292527 +0800
++++ b/third_party/skia/m133/infra/bots/recipe_modules/flavor/examples/full.expected/Perf-Android-Clang-GalaxyS20-GPU-MaliG77-arm64-Release-All-Android_Vulkan.json	2026-01-05 16:16:19.056756824 +0800
+@@ -152,7 +152,7 @@
+       "shell",
+       "cp",
+       "/vendor/lib64/egl/libGLES_mali.so",
+-      "/data/local/tmp/libvulkan.so"
++      "/data/local/tmp/libvulkan_oh.so"
+     ],
+     "cwd": "[START_DIR]/skia",
+     "env": {
+diff -Naur a/third_party/skia/m133/tools/gpu/vk/VkTestUtils.cpp a/third_party/skia/m133/tools/gpu/vk/VkTestUtils.cpp
+--- a/third_party/skia/m133/tools/gpu/vk/VkTestUtils.cpp	2025-12-29 10:19:05.034954214 +0800
++++ b/third_party/skia/m133/tools/gpu/vk/VkTestUtils.cpp	2026-01-05 16:16:19.056756824 +0800
+@@ -17,8 +17,8 @@
+     #elif defined SK_BUILD_FOR_MAC
+         #define SK_GPU_TOOLS_VK_LIBRARY_NAME libvk_swiftshader.dylib
+     #else
+-        #define SK_GPU_TOOLS_VK_LIBRARY_NAME        libvulkan.so
+-        #define SK_GPU_TOOLS_VK_LIBRARY_NAME_BACKUP libvulkan.so.1
++        #define SK_GPU_TOOLS_VK_LIBRARY_NAME        libvulkan_oh.so
++        #define SK_GPU_TOOLS_VK_LIBRARY_NAME_BACKUP libvulkan_oh.so.1
+     #endif
+ #endif
+ 
+diff -Naur a/third_party/skia/third_party/externals/angle2/doc/DebuggingTips.md a/third_party/skia/third_party/externals/angle2/doc/DebuggingTips.md
+--- a/third_party/skia/third_party/externals/angle2/doc/DebuggingTips.md	2025-12-29 10:19:06.190855925 +0800
++++ b/third_party/skia/third_party/externals/angle2/doc/DebuggingTips.md	2026-01-05 16:16:19.052756884 +0800
+@@ -242,8 +242,8 @@
+ sudo cp "$ver"/x86_64/bin/vulkaninfo /usr/bin/vulkaninfo
+ echo sudo cp "$ver"/x86_64/etc/explicit_layer.d/* /etc/explicit_layer.d/
+ sudo cp "$ver"/x86_64/etc/explicit_layer.d/* /etc/explicit_layer.d/
+-echo sudo rm /usr/lib/x86_64-linux-gnu/libvulkan.so*
+-sudo rm /usr/lib/x86_64-linux-gnu/libvulkan.so*
++echo sudo rm /usr/lib/x86_64-linux-gnu/libvulkan_oh.so*
++sudo rm /usr/lib/x86_64-linux-gnu/libvulkan_oh.so*
+ echo sudo cp -P "$ver"/x86_64/lib/lib* /usr/lib/x86_64-linux-gnu/
+ sudo cp -P "$ver"/x86_64/lib/lib* /usr/lib/x86_64-linux-gnu/
+ 
+diff -Naur a/third_party/skia/third_party/externals/angle2/src/common/vulkan/libvulkan_loader.cpp a/third_party/skia/third_party/externals/angle2/src/common/vulkan/libvulkan_loader.cpp
+--- a/third_party/skia/third_party/externals/angle2/src/common/vulkan/libvulkan_loader.cpp	2025-12-29 10:19:06.266849471 +0800
++++ b/third_party/skia/third_party/externals/angle2/src/common/vulkan/libvulkan_loader.cpp	2026-01-05 16:16:19.052756884 +0800
+@@ -25,8 +25,8 @@
+         "libvulkan.1.dylib",
+         "libMoltenVK.dylib"
+ #else
+-        "libvulkan.so",
+-        "libvulkan.so.1",
++        "libvulkan_oh.so",
++        "libvulkan_oh.so.1",
+ #endif
+     };
+ 
+diff -Naur a/third_party/skia/third_party/externals/angle2/src/third_party/volk/volk.c a/third_party/skia/third_party/externals/angle2/src/third_party/volk/volk.c
+--- a/third_party/skia/third_party/externals/angle2/src/third_party/volk/volk.c	2025-12-29 10:19:06.710811766 +0800
++++ b/third_party/skia/third_party/externals/angle2/src/third_party/volk/volk.c	2026-01-05 16:16:19.052756884 +0800
+@@ -62,9 +62,9 @@
+ 
+     vkGetInstanceProcAddr = (PFN_vkGetInstanceProcAddr)dlsym(module, "vkGetInstanceProcAddr");
+ #else
+-    void* module = dlopen("libvulkan.so.1", RTLD_NOW | RTLD_LOCAL);
++    void* module = dlopen("libvulkan_oh.so.1", RTLD_NOW | RTLD_LOCAL);
+     if (!module)
+-        module = dlopen("libvulkan.so", RTLD_NOW | RTLD_LOCAL);
++        module = dlopen("libvulkan_oh.so", RTLD_NOW | RTLD_LOCAL);
+     if (!module)
+         return VK_ERROR_INITIALIZATION_FAILED;
+ 
+diff -Naur a/third_party/skia/third_party/externals/dawn/src/dawn_native/vulkan/BackendVk.cpp a/third_party/skia/third_party/externals/dawn/src/dawn_native/vulkan/BackendVk.cpp
+--- a/third_party/skia/third_party/externals/dawn/src/dawn_native/vulkan/BackendVk.cpp	2025-12-29 10:19:07.038783914 +0800
++++ b/third_party/skia/third_party/externals/dawn/src/dawn_native/vulkan/BackendVk.cpp	2026-01-05 16:16:19.052756884 +0800
+@@ -38,16 +38,16 @@
+ 
+ #if defined(DAWN_PLATFORM_LINUX)
+ #    if defined(DAWN_PLATFORM_ANDROID)
+-constexpr char kVulkanLibName[] = "libvulkan.so";
++constexpr char kVulkanLibName[] = "libvulkan_oh.so";
+ #    else
+-constexpr char kVulkanLibName[] = "libvulkan.so.1";
++constexpr char kVulkanLibName[] = "libvulkan_oh.so.1";
+ #    endif
+ #elif defined(DAWN_PLATFORM_WINDOWS)
+ constexpr char kVulkanLibName[] = "vulkan-1.dll";
+ #elif defined(DAWN_PLATFORM_MACOS)
+ constexpr char kVulkanLibName[] = "libvulkan.dylib";
+ #elif defined(DAWN_PLATFORM_FUCHSIA)
+-constexpr char kVulkanLibName[] = "libvulkan.so";
++constexpr char kVulkanLibName[] = "libvulkan_oh.so";
+ #else
+ #    error "Unimplemented Vulkan backend platform"
+ #endif
+diff -Naur a/third_party/skia/third_party/externals/dawn/src/utils/Glfw3Fuchsia.cpp a/third_party/skia/third_party/externals/dawn/src/utils/Glfw3Fuchsia.cpp
+--- a/third_party/skia/third_party/externals/dawn/src/utils/Glfw3Fuchsia.cpp	2025-12-29 10:19:07.102778487 +0800
++++ b/third_party/skia/third_party/externals/dawn/src/utils/Glfw3Fuchsia.cpp	2026-01-05 16:16:19.052756884 +0800
+@@ -44,7 +44,7 @@
+     void* vulkan_loader = nullptr;
+ 
+     GLFWwindow() {
+-        vulkan_loader = ::dlopen("libvulkan.so", RTLD_NOW);
++        vulkan_loader = ::dlopen("libvulkan_oh.so", RTLD_NOW);
+         ASSERT(vulkan_loader != nullptr);
+         GetInstanceProcAddress = reinterpret_cast<PFN_vkGetInstanceProcAddr>(
+             dlsym(vulkan_loader, "vkGetInstanceProcAddr"));
+diff -Naur a/third_party/skia/third_party/externals/swiftshader/docs/Regres.md a/third_party/skia/third_party/externals/swiftshader/docs/Regres.md
+--- a/third_party/skia/third_party/externals/swiftshader/docs/Regres.md	2025-12-29 10:19:10.750469771 +0800
++++ b/third_party/skia/third_party/externals/swiftshader/docs/Regres.md	2026-01-05 16:16:19.056756824 +0800
+@@ -198,17 +198,17 @@
+ ### Vulkan Loader usage
+ 
+ Applications make use of the Vulkan API by loading the [Vulkan Loader](https://github.com/KhronosGroup/Vulkan-Loader)
+-library (`libvulkan.so.1` on Linux), which enumerates available Vulkan
++library (`libvulkan_oh.so.1` on Linux), which enumerates available Vulkan
+ implementations (typically GPUs and their drivers) before an actual 'instance'
+ is created to communicate with a specific Installable Client Driver (ICD).
+ 
+-However, SwiftShader can build into libvulkan.so.1 itself, which implements the
++However, SwiftShader can build into libvulkan_oh.so.1 itself, which implements the
+ same API entry functions as the Vulkan Loader. Regres by default will make dEQP
+ load this SwiftShader library instead of the system's Vulkan Loader. It ensures
+ test results are independent of the system's Vulkan setup.
+ 
+ To override this, one can set LD_LIBRARY_PATH to point to the location of a
+-Loader's libvulkan.so.1.
++Loader's libvulkan_oh.so.1.
+ 
+ ### Code coverage
+ 
+diff -Naur a/third_party/skia/third_party/externals/swiftshader/include/vulkan/vulkan.hpp a/third_party/skia/third_party/externals/swiftshader/include/vulkan/vulkan.hpp
+--- a/third_party/skia/third_party/externals/swiftshader/include/vulkan/vulkan.hpp	2025-12-29 10:19:10.762468758 +0800
++++ b/third_party/skia/third_party/externals/swiftshader/include/vulkan/vulkan.hpp	2026-01-05 16:16:19.624748274 +0800
+@@ -10790,10 +10790,10 @@
+       else
+       {
+ #  if defined( __unix__ ) || defined( __QNXNTO__ ) || defined( __Fuchsia__ )
+-        m_library = dlopen( "libvulkan.so", RTLD_NOW | RTLD_LOCAL );
++        m_library = dlopen( "libvulkan_oh.so", RTLD_NOW | RTLD_LOCAL );
+         if ( m_library == nullptr )
+         {
+-          m_library = dlopen( "libvulkan.so.1", RTLD_NOW | RTLD_LOCAL );
++          m_library = dlopen( "libvulkan_oh.so.1", RTLD_NOW | RTLD_LOCAL );
+         }
+ #  elif defined( __APPLE__ )
+         m_library = dlopen( "libvulkan.dylib", RTLD_NOW | RTLD_LOCAL );
+diff -Naur a/third_party/skia/third_party/externals/swiftshader/src/Vulkan/CMakeLists.txt a/third_party/skia/third_party/externals/swiftshader/src/Vulkan/CMakeLists.txt
+--- a/third_party/skia/third_party/externals/swiftshader/src/Vulkan/CMakeLists.txt	2025-12-29 10:19:10.866459976 +0800
++++ b/third_party/skia/third_party/externals/swiftshader/src/Vulkan/CMakeLists.txt	2026-01-05 16:16:19.056756824 +0800
+@@ -211,11 +211,11 @@
+ if(WIN32)
+     set(VULKAN_API_LIBRARY_NAME "vulkan-1.dll")
+ elseif(LINUX)
+-    set(VULKAN_API_LIBRARY_NAME "libvulkan.so.1")
++    set(VULKAN_API_LIBRARY_NAME "libvulkan_oh.so.1")
+ elseif(APPLE)
+     set(VULKAN_API_LIBRARY_NAME "libvulkan.dylib")
+ elseif(FUCHSIA)
+-    set(VULKAN_API_LIBRARY_NAME "libvulkan.so")
++    set(VULKAN_API_LIBRARY_NAME "libvulkan_oh.so")
+ else()
+     message(FATAL_ERROR "Platform does not support Vulkan yet")
+ endif()
+diff -Naur a/third_party/skia/third_party/externals/swiftshader/tests/regres/cmd/regres/main.go a/third_party/skia/third_party/externals/swiftshader/tests/regres/cmd/regres/main.go
+--- a/third_party/skia/third_party/externals/swiftshader/tests/regres/cmd/regres/main.go	2025-12-29 10:19:10.898457275 +0800
++++ b/third_party/skia/third_party/externals/swiftshader/tests/regres/cmd/regres/main.go	2026-01-05 16:16:19.056756824 +0800
+@@ -1290,7 +1290,7 @@
+ 	tempDir := filepath.Join(t.buildDir, "temp")
+ 	os.MkdirAll(tempDir, 0777)
+ 
+-	// Path to SwiftShader's libvulkan.so.1, which can be loaded directly by
++	// Path to SwiftShader's libvulkan_oh.so.1, which can be loaded directly by
+ 	// dEQP without use of the Vulkan Loader.
+ 	swiftshaderLibvulkanPath := filepath.Join(t.buildDir, "Linux")
+ 
+diff -Naur a/third_party/skia/third_party/externals/swiftshader/tests/VulkanUnitTests/Driver.cpp a/third_party/skia/third_party/externals/swiftshader/tests/VulkanUnitTests/Driver.cpp
+--- a/third_party/skia/third_party/externals/swiftshader/tests/VulkanUnitTests/Driver.cpp	2025-12-29 10:19:10.890457951 +0800
++++ b/third_party/skia/third_party/externals/swiftshader/tests/VulkanUnitTests/Driver.cpp	2026-01-05 16:16:19.052756884 +0800
+@@ -99,7 +99,7 @@
+ bool Driver::loadSystem()
+ {
+ #if OS_LINUX
+-	return load("libvulkan.so.1");
++	return load("libvulkan_oh.so.1");
+ #else
+ 	return false;
+ #endif
+diff -Naur a/third_party/skia/tools/gpu/vk/VkTestUtils.cpp a/third_party/skia/tools/gpu/vk/VkTestUtils.cpp
+--- a/third_party/skia/tools/gpu/vk/VkTestUtils.cpp	2025-12-29 10:19:14.738134118 +0800
++++ b/third_party/skia/tools/gpu/vk/VkTestUtils.cpp	2026-01-05 16:16:19.052756884 +0800
+@@ -13,7 +13,7 @@
+     #if defined _WIN32
+         #define SK_GPU_TOOLS_VK_LIBRARY_NAME "vulkan-1.dll"
+     #else
+-        #define SK_GPU_TOOLS_VK_LIBRARY_NAME "libvulkan.so"
++        #define SK_GPU_TOOLS_VK_LIBRARY_NAME "libvulkan_oh.so"
+     #endif
+ #endif
+ 
+diff -Naur a/third_party/skia/tools/sk_app/unix/DawnVulkanWindowContext_unix.cpp a/third_party/skia/tools/sk_app/unix/DawnVulkanWindowContext_unix.cpp
+--- a/third_party/skia/tools/sk_app/unix/DawnVulkanWindowContext_unix.cpp	2025-12-29 10:19:14.758132438 +0800
++++ b/third_party/skia/tools/sk_app/unix/DawnVulkanWindowContext_unix.cpp	2026-01-05 16:16:19.052756884 +0800
+@@ -63,7 +63,7 @@
+         return nullptr;
+     }
+ 
+-    void *vkLib = SkLoadDynamicLibrary("libvulkan.so.1");
++    void *vkLib = SkLoadDynamicLibrary("libvulkan_oh.so.1");
+     if (!vkLib) {
+         return nullptr;
+     }
