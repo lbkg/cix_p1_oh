@@ -1,0 +1,114 @@
+import("//build/ohos.gni")
+import("//build/config/clang/clang.gni")
+
+# 定义需要安装的 Python 工具列表
+vulkansdk_bins = [
+  "glslang",
+  "glslangValidator",
+  "spirv-as",
+  "spirv-cfg",
+  "spirv-dis",
+  "spirv-lesspipe.sh",
+  "spirv-link",
+  "spirv-lint",
+  "spirv-objdump",
+  "spirv-opt",
+  "spirv-reduce",
+  "spirv-remap",
+  "spirv-val",
+  "vulkaninfo",
+]
+
+# 动态生成所有可执行文件目标
+foreach(tool, vulkansdk_bins) {
+  ohos_prebuilt_executable(tool) {
+
+    source = "vulkansdk_aarch64/bin/${tool}"
+
+    install_images = [
+      "system",
+    ]
+    part_name = "device_sky1_evb"
+
+    install_enable = true
+  }
+}
+
+ohos_prebuilt_shared_library("vulkansdk_lib64") {
+
+  source = "vulkansdk_aarch64/vulkansdk_lib64"
+
+  # 公共属性配置
+  install_images = [
+      "system",
+  ]
+  part_name = "device_sky1_evb"
+  install_enable = true
+}
+
+
+ohos_prebuilt_etc("vulkan_oh_arm64") {
+
+  source = "vulkan_oh_arm64.cfg"
+
+  install_images = [
+      "system",
+  ]
+  relative_install_dir = "init"
+  part_name = "device_sky1_evb"
+  install_enable = true
+}
+
+
+
+
+
+
+
+
+
+
+# libvulkan_radeon.so放在系统/lib目录中
+ohos_prebuilt_shared_library("vulkan_radeon") {
+  source = "libvulkan_radeon.so"
+  part_name = "device_sky1_evb"
+  install_images = [ system_base_dir ]
+  module_install_dir = "lib"
+  install_enable = true
+}
+
+
+
+vulkansdk_lib = [
+  "libSPIRV-Tools-shared.so",
+  "libVkLayer_khronos_shader_object.so",
+  "libVkLayer_khronos_synchronization2.so",
+  "libVkLayer_khronos_validation.so",
+  "libvulkan.so",
+  "libvulkan.so.1",
+  "libvulkan.so.1.4.313",
+]
+
+foreach(lib, vulkansdk_lib) {
+  ohos_prebuilt_executable(lib) {
+    source = "vulkansdk_aarch64/vulkansdk_lib64/${lib}"
+    part_name = "device_sky1_evb"
+    install_images = [ system_base_dir ]
+    module_install_dir = "lib"
+    install_enable = true
+  }
+}
+
+group("vulkansdk") {
+  deps = [ 
+    ":vulkansdk_lib64",
+    ":vulkan_oh_arm64",
+  ]
+  # 添加可执行文件目标
+  foreach(tool, vulkansdk_bins) {
+    deps += [ ":${tool}" ]
+  }
+  foreach(lib, vulkansdk_lib) {
+    deps += [ ":${lib}" ]
+  }
+}

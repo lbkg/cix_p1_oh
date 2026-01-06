@@ -1,0 +1,28 @@
+diff -Naur a/third_party/vulkan-headers/include/vulkan/vulkan.hpp a/third_party/vulkan-headers1/include/vulkan/vulkan.hpp
+--- a/third_party/vulkan-headers/include/vulkan/vulkan.hpp	2025-12-29 10:19:52.351060097 +0800
++++ b/third_party/vulkan-headers1/include/vulkan/vulkan.hpp	2026-01-05 16:19:49.570015152 +0800
+@@ -18077,10 +18077,10 @@
+             m_library = dlopen( "/usr/local/lib/libvulkan.dylib", RTLD_NOW | RTLD_LOCAL );
+           }
+ #  elif defined( __unix__ ) || defined( __QNX__ ) || defined( __Fuchsia__ )
+-          m_library = dlopen( "libvulkan.so", RTLD_NOW | RTLD_LOCAL );
++          m_library = dlopen( "libvulkan_oh.so", RTLD_NOW | RTLD_LOCAL );
+           if ( !m_library )
+           {
+-            m_library = dlopen( "libvulkan.so.1", RTLD_NOW | RTLD_LOCAL );
++            m_library = dlopen( "libvulkan_oh.so.1", RTLD_NOW | RTLD_LOCAL );
+           }
+ #  else
+ #    error unsupported platform
+diff -Naur a/third_party/vulkan-headers/README_OpenHarmony.md a/third_party/vulkan-headers1/README_OpenHarmony.md
+--- a/third_party/vulkan-headers/README_OpenHarmony.md	2025-12-29 10:19:52.327062005 +0800
++++ b/third_party/vulkan-headers1/README_OpenHarmony.md	2026-01-05 16:19:49.330017851 +0800
+@@ -13,7 +13,7 @@
+ 
+ ### Vulkan Loader
+ 
+-`third_party/vulkan-loader`中实现的Vulkan加载程序是Vulkan应用与Vulkan驱动之前的Wrapper层。安装在`/system/lib[64]/libvulkan.so`中。
++`third_party/vulkan-loader`中实现的Vulkan加载程序是Vulkan应用与Vulkan驱动之前的Wrapper层。安装在`/system/lib[64]/libvulkan_oh.so`中。
+ Vulkan Loader 会提供标准 Vulkan API 函数符号、OpenHarmony WSI扩展的函数符号，以及许多其他可选扩展。
+ 
+ 

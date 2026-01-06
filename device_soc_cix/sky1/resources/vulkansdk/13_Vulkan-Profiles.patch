@@ -1,0 +1,11 @@
+--- a/layer/CMakeLists.txt	2026-01-06 14:19:57.438565581 +0800
++++ b/layer/CMakeLists.txt	2026-01-06 14:21:53.604016567 +0800
+@@ -57,7 +57,7 @@
+        # add_definitions(-DVK_USE_PLATFORM_WAYLAND_KHR)
+     endif()
+ else()
+-    message(FATAL_ERROR "Unsupported Platform!")
++    # message(FATAL_ERROR "Unsupported Platform!")
+ endif()
+ 
+ option(BUILD_MOCK_ANDROID_SUPPORT "Build with Android Platform headers" OFF)

@@ -1,0 +1,12 @@
+--- a/framework/util/CMakeLists.txt	2026-01-06 10:13:19.419091726 +0800
++++ b/framework/util/CMakeLists.txt	2026-01-06 10:25:42.160035405 +0800
+@@ -211,6 +211,9 @@
+ 
+ common_build_directives(gfxrecon_util)
+ 
++# Add compiler flag to suppress unused command line argument warnings
++target_compile_options(gfxrecon_util PRIVATE -Wno-unused-command-line-argument)
++
+ if (${RUN_TESTS})
+     add_executable(gfxrecon_util_test "")
+     target_sources(gfxrecon_util_test PRIVATE

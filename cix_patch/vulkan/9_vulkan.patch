@@ -1,0 +1,87 @@
+diff -Naur a/foundation/ability/ability_runtime/cj_environment/frameworks/cj_environment/src/dynamic_loader_ohos.cpp a/foundation/ability/ability_runtime/cj_environment/frameworks/cj_environment/src/dynamic_loader_ohos.cpp
+--- a/foundation/ability/ability_runtime/cj_environment/frameworks/cj_environment/src/dynamic_loader_ohos.cpp	2025-12-29 10:13:49.701349730 +0800
++++ b/foundation/ability/ability_runtime/cj_environment/frameworks/cj_environment/src/dynamic_loader_ohos.cpp	2026-01-05 15:58:46.338162437 +0800
+@@ -95,7 +95,7 @@
+         // adaptor library
+         "libohosadaptor.so",
+         "libusb_ndk.z.so",
+-        "libvulkan.so",
++        "libvulkan_oh.so",
+     };
+ 
+     size_t allowListLength = sizeof(allowList) / sizeof(char*);
+diff -Naur a/foundation/ability/ability_runtime/ets_environment/frameworks/ets_environment/src/dynamic_loader.cpp a/foundation/ability/ability_runtime/ets_environment/frameworks/ets_environment/src/dynamic_loader.cpp
+--- a/foundation/ability/ability_runtime/ets_environment/frameworks/ets_environment/src/dynamic_loader.cpp	2025-12-29 10:13:49.705349178 +0800
++++ b/foundation/ability/ability_runtime/ets_environment/frameworks/ets_environment/src/dynamic_loader.cpp	2026-01-05 15:58:46.338162437 +0800
+@@ -100,7 +100,7 @@
+         // adaptor library
+         "libohosadaptor.so:"
+         "libusb_ndk.z.so:"
+-        "libvulkan.so:"
++        "libvulkan_oh.so:"
+         // runtime library
+         "libarkaotmanager.so:"
+         "libarktarget_options.so:"
+diff -Naur a/foundation/arkui/napi/module_manager/native_module_manager.cpp a/foundation/arkui/napi/module_manager/native_module_manager.cpp
+--- a/foundation/arkui/napi/module_manager/native_module_manager.cpp	2025-12-29 10:14:07.334942426 +0800
++++ b/foundation/arkui/napi/module_manager/native_module_manager.cpp	2026-01-05 15:58:46.338162437 +0800
+@@ -427,7 +427,7 @@
+         // adaptor library
+         "libohosadaptor.so",
+         "libusb_ndk.z.so",
+-        "libvulkan.so",
++        "libvulkan_oh.so",
+     };
+ 
+     size_t allowListLength = sizeof(allowList) / sizeof(char*);
+diff -Naur a/foundation/graphic/graphic_2d/frameworks/vulkan_layers/test/fuzztest/swapchainlayer_fuzzer/swapchainlayer_fuzzer.cpp a/foundation/graphic/graphic_2d/frameworks/vulkan_layers/test/fuzztest/swapchainlayer_fuzzer/swapchainlayer_fuzzer.cpp
+--- a/foundation/graphic/graphic_2d/frameworks/vulkan_layers/test/fuzztest/swapchainlayer_fuzzer/swapchainlayer_fuzzer.cpp	2025-12-29 10:14:33.659474742 +0800
++++ b/foundation/graphic/graphic_2d/frameworks/vulkan_layers/test/fuzztest/swapchainlayer_fuzzer/swapchainlayer_fuzzer.cpp	2026-01-05 15:58:46.338162437 +0800
+@@ -63,7 +63,7 @@
+     {
+         static bool firstComeIn = true;
+         if (firstComeIn) {
+-            const char *path = "libvulkan.so";
++            const char *path = "libvulkan_oh.so";
+             g_libVulkan = dlopen(path, RTLD_NOW | RTLD_LOCAL);
+             if (g_libVulkan == nullptr) {
+                 std::cout << "dlerror: " << dlerror() << std::endl;
+diff -Naur a/foundation/graphic/graphic_2d/frameworks/vulkan_layers/test/systemtest/vulkan_loader_system_test.cpp a/foundation/graphic/graphic_2d/frameworks/vulkan_layers/test/systemtest/vulkan_loader_system_test.cpp
+--- a/foundation/graphic/graphic_2d/frameworks/vulkan_layers/test/systemtest/vulkan_loader_system_test.cpp	2025-12-29 10:14:33.659474742 +0800
++++ b/foundation/graphic/graphic_2d/frameworks/vulkan_layers/test/systemtest/vulkan_loader_system_test.cpp	2026-01-05 15:58:47.274166389 +0800
+@@ -93,7 +93,7 @@
+ 
+ void VulkanLoaderSystemTest::DLOpenLibVulkan()
+ {
+-    const char *path = "libvulkan.so";
++    const char *path = "libvulkan_oh.so";
+     libVulkan_ = dlopen(path, RTLD_NOW | RTLD_LOCAL);
+     if (libVulkan_ == nullptr) {
+         std::cout << "dlerror: " << dlerror() << std::endl;
+diff -Naur a/foundation/graphic/graphic_2d/frameworks/vulkan_layers/test/unittest/vulkan_loader_unit_test.cpp a/foundation/graphic/graphic_2d/frameworks/vulkan_layers/test/unittest/vulkan_loader_unit_test.cpp
+--- a/foundation/graphic/graphic_2d/frameworks/vulkan_layers/test/unittest/vulkan_loader_unit_test.cpp	2025-12-29 10:14:33.663474226 +0800
++++ b/foundation/graphic/graphic_2d/frameworks/vulkan_layers/test/unittest/vulkan_loader_unit_test.cpp	2026-01-05 15:58:47.274166389 +0800
+@@ -130,7 +130,7 @@
+ 
+ void VulkanLoaderUnitTest::DLOpenLibVulkan()
+ {
+-    const char *path = "libvulkan.so";
++    const char *path = "libvulkan_oh.so";
+     libVulkan_ = dlopen(path, RTLD_NOW | RTLD_LOCAL);
+     if (libVulkan_ == nullptr) {
+         std::cout << "dlerror: " << dlerror() << std::endl;
+diff -Naur a/foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/backend/rs_vulkan_context.cpp a/foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/backend/rs_vulkan_context.cpp
+--- a/foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/backend/rs_vulkan_context.cpp	2025-12-29 10:14:34.219402570 +0800
++++ b/foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/backend/rs_vulkan_context.cpp	2026-01-05 15:58:46.338162437 +0800
+@@ -479,9 +479,9 @@
+         ROSEN_LOGI("RsVulkanInterface OpenLibararyHandle: vk so has already been loaded.");
+         return true;
+     }
+-    ROSEN_LOGI("VulkanProcTable OpenLibararyHandle: dlopen libvulkan.so.");
++    ROSEN_LOGI("VulkanProcTable OpenLibararyHandle: dlopen libvulkan_oh.so.");
+     dlerror();
+-    handle_ = dlopen("libvulkan.so", RTLD_NOW | RTLD_LOCAL);
++    handle_ = dlopen("libvulkan_oh.so", RTLD_NOW | RTLD_LOCAL);
+     if (handle_ == nullptr) {
+         ROSEN_LOGE("Could not open the vulkan library: %{public}s", dlerror());
+         return false;

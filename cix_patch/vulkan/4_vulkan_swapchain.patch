@@ -1,0 +1,11 @@
+--- a/foundation/graphic/graphic_2d/frameworks/vulkan_layers/BUILD.gn	2025-12-29 10:14:33.655475258 +0800
++++ b/foundation/graphic/graphic_2d/frameworks/vulkan_layers/BUILD.gn	2026-01-05 14:18:53.609767290 +0800
+@@ -67,7 +67,7 @@
+     external_deps += gameservice_render_slice_report_external_deps
+   }
+ 
+-  output_name = "vulkan_swapchain"
++  output_name = "vulkan_swapchain_oh"
+   output_extension = "so"
+ 
+   part_name = "graphic_2d"

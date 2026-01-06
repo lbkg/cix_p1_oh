@@ -1,0 +1,36 @@
+--- a/src/glslc/CMakeLists.txt	2026-01-05 23:39:13.488357197 +0800
++++ b/src/glslc/CMakeLists.txt	2026-01-05 23:53:52.943835723 +0800
+@@ -30,6 +30,8 @@
+ )
+ 
+ shaderc_default_compile_options(glslc)
++# 添加-Wno-unused-command-line-argument编译选项
++target_compile_options(glslc PRIVATE -Wno-unused-command-line-argument)
+ target_include_directories(glslc PUBLIC ${glslang_SOURCE_DIR})
+ 
+ if (SHADERC_ENABLE_WGSL_OUTPUT)
+@@ -50,6 +52,8 @@
+ 
+ add_executable(glslc_exe src/main.cc)
+ shaderc_default_compile_options(glslc_exe)
++# 为glslc_exe可执行文件添加编译选项
++target_compile_options(glslc_exe PRIVATE -Wno-unused-command-line-argument)
+ target_include_directories(glslc_exe PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/.. ${spirv-tools_SOURCE_DIR}/include)
+ set_target_properties(glslc_exe PROPERTIES OUTPUT_NAME glslc)
+ target_link_libraries(glslc_exe PRIVATE glslc shaderc_util shaderc)
+@@ -62,7 +66,7 @@
+     file
+     resource_parse
+     stage)
+-
++    
+ shaderc_add_asciidoc(glslc_doc_README README)
+ 
+ if(SHADERC_ENABLE_INSTALL)
+@@ -71,4 +75,4 @@
+     BUNDLE DESTINATION ${CMAKE_INSTALL_BINDIR})
+ endif(SHADERC_ENABLE_INSTALL)
+ 
+-add_subdirectory(test)
++add_subdirectory(test)
+\ 文件末尾没有换行符

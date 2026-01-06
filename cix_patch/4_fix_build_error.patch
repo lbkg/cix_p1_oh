@@ -1,0 +1,11 @@
+--- a/third_party/libnl/install.sh	2025-09-21 16:21:09.213828446 +0800
++++ b/third_party/libnl/install.sh	2025-09-21 16:20:42.291853795 +0800
+@@ -14,8 +14,6 @@
+ tar xvf libnl-libnl3_11_0.tar.gz
+ mv libnl-libnl3_11_0 libnl
+ cd $1/libnl
+-apt-get update
+-apt-get install autoconf automake libtool -y
+ ./autogen.sh
+ ./configure
+ patch -p1 < $1/solve-oh-compile-problem3_11_0.patch --fuzz=0 --no-backup-if-mismatch

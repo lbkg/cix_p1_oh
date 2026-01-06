@@ -1,0 +1,11 @@
+--- a/third_party/vulkan-loader/BUILD.gn	2026-01-05 15:02:01.611950051 +0800
++++ b/third_party/vulkan-loader/BUILD.gn	2026-01-05 15:02:34.628830188 +0800
+@@ -170,7 +170,7 @@
+     include_dirs = [ "$target_gen_dir" ]
+   }
+ 
+-  output_name = "vulkan"
++  output_name = "vulkan_oh"
+   output_extension = "so"
+ 
+   part_name = "vulkan-loader"

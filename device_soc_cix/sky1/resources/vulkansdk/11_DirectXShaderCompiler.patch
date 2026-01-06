@@ -1,0 +1,15 @@
+--- a/external/SPIRV-Tools/CMakeLists.txt	2026-01-06 14:10:03.032491765 +0800
++++ b/external/SPIRV-Tools/CMakeLists.txt	2026-01-06 14:09:51.416524710 +0800
+@@ -182,10 +182,10 @@
+   if (${COMPILER_IS_LIKE_GNU})
+     target_compile_options(${TARGET} PRIVATE
+       -Wall -Wextra -Wno-long-long -Wshadow -Wundef -Wconversion
+-      -Wno-sign-conversion -fno-exceptions)
++      -Wno-sign-conversion )
+ 
+     if(NOT ENABLE_RTTI)
+-        add_compile_options(-fno-rtti)
++        # add_compile_options(-fno-rtti)
+     endif()
+     # For good call stacks in profiles, keep the frame pointers.
+     if(NOT "${SPIRV_PERF}" STREQUAL "")

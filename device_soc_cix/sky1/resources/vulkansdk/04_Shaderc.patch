@@ -1,0 +1,43 @@
+--- a/src/libshaderc/CMakeLists.txt	2026-01-05 22:54:26.179523628 +0800
++++ b/src/libshaderc/CMakeLists.txt	2026-01-05 22:59:14.250758109 +0800
+@@ -26,6 +26,8 @@
+ 
+ add_library(shaderc STATIC ${SHADERC_SOURCES})
+ shaderc_default_compile_options(shaderc)
++# 添加-Wno-unused-command-line-argument编译选项
++target_compile_options(shaderc PRIVATE -Wno-unused-command-line-argument)
+ target_include_directories(shaderc
+     PUBLIC include
+     PRIVATE ${glslang_SOURCE_DIR}
+@@ -33,6 +35,8 @@
+ 
+ add_library(shaderc_shared SHARED ${SHADERC_SOURCES})
+ shaderc_default_compile_options(shaderc_shared)
++# 添加-Wno-unused-command-line-argument编译选项
++target_compile_options(shaderc_shared PRIVATE -Wno-unused-command-line-argument)
+ target_include_directories(shaderc_shared
+     PUBLIC include
+     PRIVATE ${glslang_SOURCE_DIR}
+@@ -95,6 +99,10 @@
+     shaderc_private)
+ 
+ shaderc_combine_static_lib(shaderc_combined shaderc)
++# 为合并的静态库也添加编译选项
++if(TARGET shaderc_combined)
++  target_compile_options(shaderc_combined PRIVATE -Wno-unused-command-line-argument)
++endif()
+ 
+ if(SHADERC_ENABLE_INSTALL)
+   install(TARGETS shaderc_combined DESTINATION ${CMAKE_INSTALL_LIBDIR})
+@@ -113,7 +121,9 @@
+ if(${SHADERC_ENABLE_TESTS})
+   add_executable(shaderc_c_smoke_test ./src/shaderc_c_smoke_test.c)
+   shaderc_default_c_compile_options(shaderc_c_smoke_test)
++  # 为C测试程序添加编译选项
++  target_compile_options(shaderc_c_smoke_test PRIVATE -Wno-unused-command-line-argument)
+   target_include_directories(shaderc_c_smoke_test PUBLIC ${shaderc_SOURCE_DIR}/libshaderc_util/include)
+   target_link_libraries(shaderc_c_smoke_test PRIVATE shaderc)
+   add_test(NAME shaderc_c_smoke_test COMMAND shaderc_c_smoke_test)
+-endif()
++endif()
+\ 文件末尾没有换行符
