@@ -248,6 +248,9 @@ build_vulkan_utility_libraries() {
     echo "~~~Building Vulkan-Utility-Libraries~~~"
     clone_pull_repo "${VUL_DIR}" "https://github.com/KhronosGroup/Vulkan-Utility-Libraries.git" "vulkan-sdk-1.4.313"
     [ ${DO_BUILD} -eq 0 ] && return
+
+    patch -d "$VUL_DIR" -p1 < $(dirname "$script_realpath")/09_Vulkan-Utility-Libraries.patch
+
     ${CMAKE} -S "${VUL_DIR}" \
           -B "${VUL_DIR}/${BUILD_DIR}" \
           -DCMAKE_BUILD_TYPE="$BUILD_RELEASE_TYPE" \
@@ -398,6 +401,11 @@ build_gfxreconstruct() {
     echo "~~~Building GFXreconstruct~~~"
     clone_pull_repo "${GFXRECONSTRUCT_DIR}" "https://github.com/LunarG/gfxreconstruct.git" "vulkan-sdk-1.4.313"
     [ ${DO_BUILD} -eq 0 ] && return
+
+    patch -d "$GFXRECONSTRUCT_DIR" -p1 < $(dirname "$script_realpath")/06_gfxreconstruct.patch
+    patch -d "$GFXRECONSTRUCT_DIR" -p1 < $(dirname "$script_realpath")/07_gfxreconstruct.patch
+    patch -d "$GFXRECONSTRUCT_DIR" -p1 < $(dirname "$script_realpath")/08_gfxreconstruct.patch
+
     ${CMAKE} -S "${GFXRECONSTRUCT_DIR}" \
           -B "${GFXRECONSTRUCT_DIR}/${BUILD_DIR}" \
           -DCMAKE_BUILD_TYPE="$BUILD_RELDEBINFO_TYPE" \
@@ -406,6 +414,12 @@ build_gfxreconstruct() {
           -DGFXRECON_TOCPP_SUPPORT="OFF" \
           -DGFXRECON_INCLUDE_TEST_APPS="OFF" \
           -DCMAKE_TOOLCHAIN_FILE=${OHOS_TOOLCHAIN_FILE} \
+          -DLZ4_OPTIONAL="ON" \
+          -DCMAKE_CXX_FLAGS="-Wno-unused-command-line-argument" \
+          -DCMAKE_C_FLAGS="-Wno-unused-command-line-argument" \
+          -Dnlohmann_json_DIR="${GFXRECONSTRUCT_DIR}/external/nlohmann-json/share/cmake/nlohmann_json" \
+          -DCMAKE_EXE_LINKER_FLAGS="-Wl,--allow-multiple-definition" \
+          -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--allow-multiple-definition" \
           --install-prefix "$ARCHDIR"
     ${CMAKE} --build "${GFXRECONSTRUCT_DIR}/${BUILD_DIR}" -j $NUMJOBS
     ${CMAKE} --install "${GFXRECONSTRUCT_DIR}/${BUILD_DIR}"
@@ -415,6 +429,11 @@ build_dxc() {
     echo "~~~Building DXC~~~"
     clone_pull_repo "${DXC_DIR}" "https://github.com/microsoft/DirectXShaderCompiler.git" "06381f2d7b2c8b32add7839dc068f0e761f4d4b4"
     [ ${DO_BUILD} -eq 0 ] && return
+
+    patch -d "$DXC_DIR" -p1 < $(dirname "$script_realpath")/10_DirectXShaderCompiler.patch
+    patch -d "$DXC_DIR" -p1 < $(dirname "$script_realpath")/11_DirectXShaderCompiler.patch
+    patch -d "$DXC_DIR" -p1 < $(dirname "$script_realpath")/12_DirectXShaderCompiler.patch
+
     ${CMAKE} -S "${DXC_DIR}" \
           -B "${DXC_DIR}/${BUILD_DIR}" \
           -DCMAKE_BUILD_TYPE="$BUILD_RELEASE_TYPE" \
@@ -423,6 +442,9 @@ build_dxc() {
           -DLLVM_BUILD_TOOLS="OFF" \
           -DHLSL_COPY_GENERATED_SOURCES="ON" \
           -C"${DXC_DIR}"/cmake/caches/PredefinedParams.cmake \
+          -DCMAKE_CXX_FLAGS="-Wno-unused-command-line-argument -fexceptions -frtti" \
+          -DCMAKE_C_FLAGS="-Wno-unused-command-line-argument" \
+          -DCMAKE_TOOLCHAIN_FILE=${OHOS_TOOLCHAIN_FILE} \
           --install-prefix "$ARCHDIR"
     ${CMAKE} --build "${DXC_DIR}/${BUILD_DIR}" -j $NUMJOBS
     ${CMAKE} --install "${DXC_DIR}/${BUILD_DIR}"
@@ -439,6 +461,9 @@ build_spirv_reflect() {
           -B "${SPIRV_REFLECT_DIR}/${BUILD_DIR}" \
           -DCMAKE_BUILD_TYPE="$BUILD_RELEASE_TYPE" \
           -DSPIRV_REFLECT_BUILD_TESTS="OFF" \
+          -DCMAKE_CXX_FLAGS="-Wno-unused-command-line-argument" \
+          -DCMAKE_C_FLAGS="-Wno-unused-command-line-argument" \
+          -DCMAKE_TOOLCHAIN_FILE=${OHOS_TOOLCHAIN_FILE} \
           --install-prefix "$ARCHDIR"
     ${CMAKE} --build "${SPIRV_REFLECT_DIR}/${BUILD_DIR}" -j $NUMJOBS
     ${CMAKE} --install "${SPIRV_REFLECT_DIR}/${BUILD_DIR}"
@@ -453,6 +478,9 @@ build_vulkan_profiles() {
     echo "~~~Building Vulkan-Profiles~~~"
     clone_pull_repo "${VULKAN_PROFILES_DIR}" "https://github.com/KhronosGroup/Vulkan-Profiles.git" "vulkan-sdk-1.4.313"
     [ ${DO_BUILD} -eq 0 ] && return
+
+    patch -d "$VULKAN_PROFILES_DIR" -p1 < $(dirname "$script_realpath")/13_Vulkan-Profiles.patch
+
     ${CMAKE} -S "${VULKAN_PROFILES_DIR}" \
           -B "${VULKAN_PROFILES_DIR}/${BUILD_DIR}" \
           -DCMAKE_BUILD_TYPE="$BUILD_RELEASE_TYPE" \
@@ -464,6 +492,7 @@ build_vulkan_profiles() {
           -DJSONCPP_INSTALL_DIR="${JSONCPP_DIR}/${BUILD_DIR}/install/" \
           -DVALIJSON_INSTALL_DIR="${VALIJSON_DIR}/${BUILD_DIR}/install/" \
           -DPROFILES_BUILD_TESTS="OFF" \
+          -DCMAKE_TOOLCHAIN_FILE=${OHOS_TOOLCHAIN_FILE} \
           --install-prefix "$ARCHDIR"
     ${CMAKE} --build "${VULKAN_PROFILES_DIR}/${BUILD_DIR}" -j $NUMJOBS
     ${CMAKE} --install "${VULKAN_PROFILES_DIR}/${BUILD_DIR}"
@@ -481,6 +510,7 @@ build_volk() {
           -DVOLK_INSTALL="ON" \
           -DVULKAN_HEADERS_INSTALL_DIR="$ARCHDIR" \
           -DCMAKE_INSTALL_INCLUDEDIR="${INCLUDEDIR}/volk" \
+          -DCMAKE_TOOLCHAIN_FILE=${OHOS_TOOLCHAIN_FILE} \
           -DVOLK_STATIC_DEFINES="VK_USE_PLATFORM_XLIB_KHR;VK_USE_PLATFORM_WAYLAND_KHR" \
           --install-prefix "$ARCHDIR"
     ${CMAKE} --build "${VOLK_DIR}/${BUILD_DIR}" -j $NUMJOBS
@@ -502,6 +532,7 @@ build_vulkancapsviewer() {
     ${CMAKE} -S "${VCV_DIR}" \
           -B "${VCV_DIR}/${BUILD_DIR}" \
           -DVULKAN_HEADERS_INSTALL_DIR="$ARCHDIR" \
+          -DCMAKE_TOOLCHAIN_FILE=${OHOS_TOOLCHAIN_FILE} \
           -DVULKAN_LOADER_INSTALL_DIR="$ARCHDIR" \
           --install-prefix "$ARCHDIR"
     ${CMAKE} --build "${VCV_DIR}/${BUILD_DIR}" -j $NUMJOBS
@@ -521,6 +552,7 @@ build_jsoncpp() {
           -DJSONCPP_WITH_POST_BUILD_UNITTEST="OFF" \
           -DJSONCPP_WITH_WARNING_AS_ERROR="OFF" \
           -DJSONCPP_WITH_PKGCONFIG_SUPPORT="OFF" \
+          -DCMAKE_TOOLCHAIN_FILE=${OHOS_TOOLCHAIN_FILE} \
           -DBUILD_SHARED_LIBS="OFF" \
           -DBUILD_STATIC_LIBS="ON" \
           -DBUILD_OBJECT_LIBS="OFF" \
@@ -536,6 +568,7 @@ build_valijson() {
     ${CMAKE} -S "${VALIJSON_DIR}" \
           -B "${VALIJSON_DIR}/${BUILD_DIR}" \
           -DCMAKE_BUILD_TYPE="Release" \
+          -DCMAKE_TOOLCHAIN_FILE=${OHOS_TOOLCHAIN_FILE} \
           --install-prefix "${VALIJSON_DIR}/${BUILD_DIR}/install/"
     ${CMAKE} --build "${VALIJSON_DIR}/${BUILD_DIR}" -j $NUMJOBS
     ${CMAKE} --install "${VALIJSON_DIR}/${BUILD_DIR}/"
@@ -547,9 +580,11 @@ build_crash_diagnostic_layer() {
     [ ${DO_BUILD} -eq 0 ] && return
     install -vd "${CDL_DIR}/${BUILD_DIR}"
     ${CDL_DIR}/scripts/update_deps.py --dir "${CDL_DIR}/${BUILD_DIR}"
+
     ${CMAKE} -S "${CDL_DIR}" \
           -B "${CDL_DIR}/${BUILD_DIR}" \
-	  -C "${CDL_DIR}/${BUILD_DIR}/helper.cmake" \
+          -DCMAKE_TOOLCHAIN_FILE=${OHOS_TOOLCHAIN_FILE} \
+	      -C "${CDL_DIR}/${BUILD_DIR}/helper.cmake" \
           -DCMAKE_BUILD_TYPE="$BUILD_RELEASE_TYPE" \
           --install-prefix "$ARCHDIR"
     ${CMAKE} --build "${CDL_DIR}/${BUILD_DIR}" -j $NUMJOBS
@@ -563,6 +598,7 @@ build_slang() {
     ${CMAKE} -S "${SLANG_DIR}" \
           -B "${SLANG_DIR}/${BUILD_DIR}" \
           -DSLANG_SLANG_LLVM_FLAVOR="DISABLE" \
+          -DCMAKE_TOOLCHAIN_FILE=${OHOS_TOOLCHAIN_FILE} \
           -DCMAKE_INSTALL_INCLUDEDIR="${INCLUDEDIR}/slang/" \
           -DCMAKE_BUILD_TYPE="Release" \
           --install-prefix "$ARCHDIR"
@@ -754,11 +790,11 @@ build_all() {
     BUILD_VULKAN_PROFILES=1
     BUILD_VOLK=1
     BUILD_VMA=1
-    BUILD_VCV=1
+    BUILD_VCV=0 #永久禁用VulkanCapsViewer的编译
     BUILD_VALIJSON=1
     BUILD_VUL=1
-    BUILD_CDL=1
-    BUILD_SLANG=1
+    BUILD_CDL=0 #永久禁用Crash Diagnostic Layer的编译
+    BUILD_SLANG=0 #永久禁用slang的编译
 }
 
 BUILD_EVERYTHING=1

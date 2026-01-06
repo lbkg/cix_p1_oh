@@ -1,0 +1,20 @@
+--- a/cmake/modules/AddLLVM.cmake	2026-01-06 14:07:57.968831860 +0800
++++ b/cmake/modules/AddLLVM.cmake	2026-01-06 14:07:47.552858608 +0800
+@@ -17,7 +17,7 @@
+     endif()
+   else()
+     if(LLVM_COMPILER_IS_GCC_COMPATIBLE)
+-      list(APPEND LLVM_COMPILE_FLAGS "-fno-exceptions")
++      # list(APPEND LLVM_COMPILE_FLAGS "-fno-exceptions")
+     elseif(MSVC)
+       list(APPEND LLVM_COMPILE_DEFINITIONS _HAS_EXCEPTIONS=0)
+       list(APPEND LLVM_COMPILE_FLAGS "/EHs-c-")
+@@ -33,7 +33,7 @@
+   if(NOT (LLVM_REQUIRES_RTTI OR LLVM_ENABLE_RTTI))
+     list(APPEND LLVM_COMPILE_DEFINITIONS GTEST_HAS_RTTI=0)
+     if (LLVM_COMPILER_IS_GCC_COMPATIBLE)
+-      list(APPEND LLVM_COMPILE_FLAGS "-fno-rtti")
++      # list(APPEND LLVM_COMPILE_FLAGS "-fno-rtti")
+     elseif (MSVC)
+       list(APPEND LLVM_COMPILE_FLAGS "/GR-")
+     endif ()

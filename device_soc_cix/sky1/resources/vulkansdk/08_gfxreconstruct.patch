@@ -1,0 +1,11 @@
+--- b/framework/util/page_guard_manager.cpp	2026-01-06 10:32:28.672254929 +0800
++++ a/framework/util/page_guard_manager.cpp	2026-01-06 10:51:29.740197288 +0800
+@@ -157,7 +157,7 @@
+                 is_write = false;
+             }
+ #else
+-            const uint8_t* reserved = ucontext->uc_mcontext.__reserved;
++            const uint8_t* reserved = reinterpret_cast<const uint8_t*>(ucontext->uc_mcontext.__reserved);
+             auto           ctx      = reinterpret_cast<const _aarch64_ctx*>(reserved);
+ 
+             while (ctx->magic != 0)
