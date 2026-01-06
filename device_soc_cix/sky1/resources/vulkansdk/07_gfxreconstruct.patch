@@ -1,0 +1,21 @@
+--- b/external/OpenXR-SDK/src/CMakeLists.txt	2026-01-06 10:32:00.156796050 +0800
++++ a/external/OpenXR-SDK/src/CMakeLists.txt	2026-01-06 10:44:23.489639932 +0800
+@@ -177,16 +177,8 @@
+ )
+ 
+ # Several files use these compile time OS switches
+-if(WIN32)
+-    add_definitions(-DXR_OS_WINDOWS)
+-    add_definitions(-DNOMINMAX)
+-elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+-    add_definitions(-DXR_OS_LINUX)
+-elseif(ANDROID)
+-    add_definitions(-DXR_OS_ANDROID)
+-elseif(APPLE)
+-    add_definitions(-DXR_OS_APPLE)
+-endif()
++
++add_definitions(-DXR_OS_LINUX)
+ 
+ # /EHsc (support for C++ exceptions) is default in most configurations but seems missing when building arm/arm64.
+ if(MSVC)

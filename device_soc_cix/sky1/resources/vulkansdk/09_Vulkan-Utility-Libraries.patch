@@ -1,0 +1,13 @@
+--- a/src/CMakeLists.txt	2026-01-06 09:53:53.386703777 +0800
++++ b/src/CMakeLists.txt	2026-01-06 11:12:41.315698156 +0800
+@@ -18,10 +18,8 @@
+     )
+     if(${CMAKE_CXX_COMPILER_ID} MATCHES "Clang")
+         target_compile_options(VulkanCompilerConfiguration INTERFACE
+-            -Wunreachable-code-return
+             -Wconversion
+             -Wimplicit-fallthrough
+-            -Wstring-conversion
+         )
+     endif()
+ elseif(MSVC)

@@ -1,0 +1,14 @@
+--- a/cmake/modules/HandleLLVMOptions.cmake	2026-01-06 14:11:00.704324543 +0800
++++ b/cmake/modules/HandleLLVMOptions.cmake	2026-01-06 14:10:50.500354557 +0800
+@@ -642,6 +642,11 @@
+   endif()
+ endif()
+ 
++
++append("-fexceptions" CMAKE_CXX_FLAGS)
++
++append("-frtti" CMAKE_CXX_FLAGS)
++
+ # HLSL Change Begin
+ option(LLVM_ENABLE_LTO "Enable building with LTO" ${HLSL_OFFICIAL_BUILD})
+ if (LLVM_ENABLE_LTO)

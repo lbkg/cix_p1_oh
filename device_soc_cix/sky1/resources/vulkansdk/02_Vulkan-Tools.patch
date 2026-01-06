@@ -1,0 +1,26 @@
+--- a/CMakeLists.txt	2025-07-07 10:27:41.582227641 +0800
++++ b/CMakeLists.txt	2025-07-07 10:37:34.232002321 +0800
+@@ -135,17 +135,17 @@
+     endif()
+ endif()
+ 
+-if(BUILD_CUBE)
+-    add_subdirectory(cube)
+-endif()
++#if(BUILD_CUBE)
++#    add_subdirectory(cube)
++#endif()
+ 
+ if(BUILD_VULKANINFO)
+     add_subdirectory(vulkaninfo)
+ endif()
+ 
+-if(BUILD_ICD)
+-    add_subdirectory(icd)
+-endif()
++#if(BUILD_ICD)
++#    add_subdirectory(icd)
++#endif()
+ 
+ 
+ if(BUILD_TESTS)

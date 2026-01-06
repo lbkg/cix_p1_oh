@@ -1,0 +1,86 @@
+diff -Naur a/third_party/vulkan-loader/BUILD.gn a/third_party/vulkan-loader1/BUILD.gn
+--- a/third_party/vulkan-loader/BUILD.gn	2026-01-05 15:02:01.611950051 +0800
++++ b/third_party/vulkan-loader1/BUILD.gn	2026-01-05 16:20:22.261655199 +0800
+@@ -23,7 +23,7 @@
+ 
+ # Vulkan loader build options
+ 
+-## Build libvulkan.so {{{
++## Build libvulkan_oh.so {{{
+ 
+ config("vulkan_internal_config") {
+   defines = [ "VK_ENABLE_BETA_EXTENSIONS" ]
+@@ -177,4 +177,4 @@
+   subsystem_name = "thirdparty"
+   license_file = "//third_party/vulkan-loader/LICENSE.txt"
+ }
+-## Build libvulkan.so }}}
++## Build libvulkan_oh.so }}}
+diff -Naur a/third_party/vulkan-loader/docs/LoaderApplicationInterface.md a/third_party/vulkan-loader1/docs/LoaderApplicationInterface.md
+--- a/third_party/vulkan-loader/docs/LoaderApplicationInterface.md	2025-12-29 10:19:53.055004096 +0800
++++ b/third_party/vulkan-loader1/docs/LoaderApplicationInterface.md	2026-01-05 16:20:22.261655199 +0800
+@@ -205,14 +205,14 @@
+ Windows.
+ 
+ On Linux, applications that have a hard dependency on Vulkan should request
+-linking to the unversioned name `libvulkan.so` in their build system.
++linking to the unversioned name `libvulkan_oh.so` in their build system.
+ For example by importing the CMake target `Vulkan::Vulkan` or by using the
+ output of `pkg-config --cflags --libs vulkan` as compiler flags.
+ As usual for Linux libraries, the compiler and linker will resolve this to
+-a dependency on the correct versioned SONAME, currently `libvulkan.so.1`.
++a dependency on the correct versioned SONAME, currently `libvulkan_oh.so.1`.
+ Linux applications that load Vulkan-Loader dynamically at runtime do not
+ benefit from this mechanism, and should instead make sure to pass the
+-versioned name such as `libvulkan.so.1` to `dlopen()`, to ensure that they
++versioned name such as `libvulkan_oh.so.1` to `dlopen()`, to ensure that they
+ load a compatible version.
+ 
+ #### MacOs Dynamic Library Usage
+diff -Naur a/third_party/vulkan-loader/loader/dlopen_fuchsia.c a/third_party/vulkan-loader1/loader/dlopen_fuchsia.c
+--- a/third_party/vulkan-loader/loader/dlopen_fuchsia.c	2025-12-29 10:19:53.087001554 +0800
++++ b/third_party/vulkan-loader1/loader/dlopen_fuchsia.c	2026-01-05 16:20:22.261655199 +0800
+@@ -62,19 +62,19 @@
+     call_once(&svc_connect_once_flag, connect_to_vulkan_loader_svc);
+ 
+     if (vulkan_loader_svc == ZX_HANDLE_INVALID) {
+-        snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: no connection to loader svc\n");
++        snprintf(g_error, sizeof(g_error), "libvulkan_oh.so:dlopen_fuchsia: no connection to loader svc\n");
+         return NULL;
+     }
+ 
+     zx_handle_t vmo = ZX_HANDLE_INVALID;
+     zx_status_t st = fuchsia_vulkan_loader_LoaderGet(vulkan_loader_svc, name, strlen(name), &vmo);
+     if (st != ZX_OK) {
+-        snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: Get() failed: %d\n", st);
++        snprintf(g_error, sizeof(g_error), "libvulkan_oh.so:dlopen_fuchsia: Get() failed: %d\n", st);
+         return NULL;
+     }
+ 
+     if (vmo == ZX_HANDLE_INVALID) {
+-        snprintf(g_error, sizeof(g_error), "libvulkan.so:dlopen_fuchsia: Get() returned invalid vmo\n");
++        snprintf(g_error, sizeof(g_error), "libvulkan_oh.so:dlopen_fuchsia: Get() returned invalid vmo\n");
+         return NULL;
+     }
+ 
+diff -Naur a/third_party/vulkan-loader/README_OpenHarmony.md a/third_party/vulkan-loader1/README_OpenHarmony.md
+--- a/third_party/vulkan-loader/README_OpenHarmony.md	2025-12-29 10:19:53.051004415 +0800
++++ b/third_party/vulkan-loader1/README_OpenHarmony.md	2026-01-05 16:20:22.261655199 +0800
+@@ -6,7 +6,7 @@
+ 
+ 核心API由GPU驱动实现，窗口系统集成(WSI)扩展API由[swapchain_layer](#swapchain_layer)实现，swapchain_layer是OpenHarmony平台是实现的一个Vulkan Layer，安装在`/system/lib[64]/libvulkan_swapchain.so`中。Vulkan Layer属于增强Vulkan开发环境的扩展功能，被实现为动态链接库(.so文件)。
+ 
+-Vulkan-Loader会加载这些API的实现并对外提供这些接口给应用开发者使用。Vulkan-Loader安装在`/system/lib[64]/libvulkan.so`中。
++Vulkan-Loader会加载这些API的实现并对外提供这些接口给应用开发者使用。Vulkan-Loader安装在`/system/lib[64]/libvulkan_oh.so`中。
+ 
+ Vulkan-Loader主要功能概括如下:
+ 
+@@ -200,7 +200,7 @@
+ ./build.sh --product-name rk3568 --ccache --build-target vulkan_loader
+ ```
+ 
+-编译完成后会在`out/rk3568/graphic/graphic_2d`目录下生成`libvulkan.so`
++编译完成后会在`out/rk3568/graphic/graphic_2d`目录下生成`libvulkan_oh.so`
+ 
+ 
+ ## License

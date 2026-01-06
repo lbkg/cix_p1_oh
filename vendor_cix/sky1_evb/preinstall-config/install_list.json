@@ -215,6 +215,10 @@
         {
             "app_dir": "/system/app/com.ohos.security.privacycenter",
             "removable": true
+        },
+        {
+            "app_dir": "/system/app/com.samples.ndkvulkan",
+            "removable": true
         }
     ]
 }

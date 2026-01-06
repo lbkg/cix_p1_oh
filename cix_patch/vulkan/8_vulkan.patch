@@ -1,0 +1,11 @@
+--- a/build/ohos/packages/rules/categorized-libraries.json	2025-12-29 10:13:12.582650611 +0800
++++ b/build/ohos/packages/rules/categorized-libraries.json	2026-01-05 14:40:45.669816800 +0800
+@@ -96,7 +96,7 @@
+     "categories": [ "ndk" ]
+   },
+   "//third_party/vulkan-loader:vulkan_loader": {
+-    "so_file_name": "libvulkan.so",
++    "so_file_name": "libvulkan_oh.so",
+     "categories": [ "platformsdk" ]
+   },
+   "//foundation/filemanagement/file_api/interfaces/kits/rust:rust_file": {
