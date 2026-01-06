@@ -15,6 +15,9 @@ bash ./cix_patch/patch.sh
 ./build/build_scripts/env_setup.sh
 source ~/.bashrc
 
+# 下载OpenHarmony 6.0r vulkansdk
+git clone -b 6.0_tag https://gitee.com/cix_oh/oh_vulkansdk.git device/soc/cix/sky1/resources/vulkansdk/oh_vulkansdk
+
 rm -rf out && ./build.sh --product-name sky1_evb --ccache
 ```
 
@@ -36,4 +39,9 @@ bash build-storage.sh
 生成的镜像在out/images下
 ```
 
+## vulkansdk使用
 
+```
+sh /system/bin/vulkan_file.sh 
+vulkaninfo
+```
