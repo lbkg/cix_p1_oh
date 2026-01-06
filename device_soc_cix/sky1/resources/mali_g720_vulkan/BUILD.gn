@@ -1,0 +1,24 @@
+import("//build/ohos.gni")
+
+# vulkan_file.sh脚本放置在/system/bin/
+ohos_prebuilt_executable("vulkan_file1") {
+  source = "etc/vulkan_file.sh"
+  part_name = "sky1_soc"
+  install_images = [ "system" ]
+  install_enable = true
+}
+
+ohos_prebuilt_etc("vulkan_file2") {
+  install_enable = true
+  source = "etc/vulkan"
+  module_install_dir = "etc/vulkan_file"
+  install_images = [ vendor_base_dir ]
+  part_name = "sky1_soc"
+}
+
+group("mali_g720_vulkan") {
+  deps = [
+    ":vulkan_file1",
+    ":vulkan_file2",
+  ]
+}

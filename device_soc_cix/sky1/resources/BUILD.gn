@@ -23,5 +23,7 @@ group("resources") {
   deps = [
     "libcplusplus_shared:libcplusplus_shared",
     ":vulkan_test_hap",
+    "mali_g720_vulkan:mali_g720_vulkan",
+    "vulkansdk:vulkansdk",
   ]
 }

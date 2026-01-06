@@ -3,10 +3,34 @@ import("//build/config/clang/clang.gni")
 
 # 定义需要安装的 Python 工具列表
 vulkansdk_bins = [
+  "dxa",
+  "dxa-3.7",
+  "dxc",
+  "dxc-3.7",
+  "dxl",
+  "dxl-3.7",
+  "dxopt",
+  "dxopt-3.7",
+  "dxr",
+  "dxr-3.7",
+  "dxv",
+  "dxv-3.7",
+  "gfxrecon-capture.py",
+  "gfxrecon-capture-vulkan.py",
+  "gfxrecon-compress",
+  "gfxrecon-convert",
+  "gfxrecon-extract",
+  "gfxrecon-info",
+  "gfxrecon-optimize",
+  "gfxrecon.py",
+  "gfxrecon-replay",
   "glslang",
   "glslangValidator",
+  "glslc",
+  "llvm-tblgen",
   "spirv-as",
   "spirv-cfg",
+  "spirv-cross",
   "spirv-dis",
   "spirv-lesspipe.sh",
   "spirv-link",
@@ -14,6 +38,8 @@ vulkansdk_bins = [
   "spirv-objdump",
   "spirv-opt",
   "spirv-reduce",
+  "spirv-reflect",
+  "spirv-reflect-pp",
   "spirv-remap",
   "spirv-val",
   "vulkaninfo",
@@ -23,92 +49,36 @@ vulkansdk_bins = [
 foreach(tool, vulkansdk_bins) {
   ohos_prebuilt_executable(tool) {
 
-    source = "vulkansdk_aarch64/bin/${tool}"
+    source = "oh_vulkansdk/bin/${tool}"
 
     install_images = [
       "system",
     ]
-    part_name = "device_sky1_evb"
+    part_name = "sky1_soc"
 
     install_enable = true
   }
 }
 
-ohos_prebuilt_shared_library("vulkansdk_lib64") {
+# oh_vulkansdk/lib是目录，也可以使用ohos_prebuilt_shared_library模版安装到system/lib(lib64)
+ohos_prebuilt_shared_library("oh_vulkansdk_lib") {
 
-  source = "vulkansdk_aarch64/vulkansdk_lib64"
-
+  source = "oh_vulkansdk/lib"
+  
   # 公共属性配置
   install_images = [
       "system",
   ]
-  part_name = "device_sky1_evb"
+  part_name = "sky1_soc"
   install_enable = true
-}
-
-
-ohos_prebuilt_etc("vulkan_oh_arm64") {
-
-  source = "vulkan_oh_arm64.cfg"
-
-  install_images = [
-      "system",
-  ]
-  relative_install_dir = "init"
-  part_name = "device_sky1_evb"
-  install_enable = true
-}
-
-
-
-
-
-
-
-
-
-
-# libvulkan_radeon.so放在系统/lib目录中
-ohos_prebuilt_shared_library("vulkan_radeon") {
-  source = "libvulkan_radeon.so"
-  part_name = "device_sky1_evb"
-  install_images = [ system_base_dir ]
-  module_install_dir = "lib"
-  install_enable = true
-}
-
-
-
-vulkansdk_lib = [
-  "libSPIRV-Tools-shared.so",
-  "libVkLayer_khronos_shader_object.so",
-  "libVkLayer_khronos_synchronization2.so",
-  "libVkLayer_khronos_validation.so",
-  "libvulkan.so",
-  "libvulkan.so.1",
-  "libvulkan.so.1.4.313",
-]
-
-foreach(lib, vulkansdk_lib) {
-  ohos_prebuilt_executable(lib) {
-    source = "vulkansdk_aarch64/vulkansdk_lib64/${lib}"
-    part_name = "device_sky1_evb"
-    install_images = [ system_base_dir ]
-    module_install_dir = "lib"
-    install_enable = true
-  }
 }
 
 group("vulkansdk") {
   deps = [ 
-    ":vulkansdk_lib64",
-    ":vulkan_oh_arm64",
+    ":oh_vulkansdk_lib",
   ]
   # 添加可执行文件目标
   foreach(tool, vulkansdk_bins) {
     deps += [ ":${tool}" ]
-  }
-  foreach(lib, vulkansdk_lib) {
-    deps += [ ":${lib}" ]
   }
 }
